@@ -15,17 +15,14 @@ class ProgramKerjaCategory extends Model
         'urutan',
     ];
 
-    public static function defaultCategories(): array
-    {
-        return [
-            'Bidang Pendampingan & Inklusi',
-            'Bidang Konseling & Advokasi',
-            'Bidang Pengembangan Relawan',
-            'Bidang Edukasi & Intelek Tuli',
-            'Bidang Advokasi & Fasilitas',
-            'Bidang Advokasi & Sosialisasi',
-        ];
-    }
+    public const DEFAULTS = [
+        'Bidang Pendampingan & Inklusi',
+        'Bidang Konseling & Advokasi',
+        'Bidang Pengembangan Relawan',
+        'Bidang Edukasi & Intelek Tuli',
+        'Bidang Advokasi & Fasilitas',
+        'Bidang Advokasi & Sosialisasi',
+    ];
 
     public static function ensureTable(): void
     {
@@ -38,12 +35,8 @@ class ProgramKerjaCategory extends Model
                     $table->timestamps();
                 });
 
-                $defaults = static::defaultCategories();
-                foreach ($defaults as $idx => $name) {
-                    static::create([
-                        'name'   => $name,
-                        'urutan' => $idx + 1,
-                    ]);
+                foreach (static::DEFAULTS as $idx => $name) {
+                    static::create(['name' => $name, 'urutan' => $idx + 1]);
                 }
             }
         } catch (\Throwable $e) {
@@ -56,10 +49,9 @@ class ProgramKerjaCategory extends Model
         static::ensureTable();
 
         try {
-            $list = static::orderBy('urutan')->orderBy('id')->pluck('name')->toArray();
-            return !empty($list) ? $list : static::defaultCategories();
+            return static::orderBy('urutan')->orderBy('id')->pluck('name')->toArray();
         } catch (\Throwable $e) {
-            return static::defaultCategories();
+            return static::DEFAULTS;
         }
     }
 }

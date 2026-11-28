@@ -171,8 +171,8 @@ Route::middleware(['auth', 'checkrole'])->group(function () {
     Route::resource('admin-topbar', TopbarController::class)
         ->parameters(['admin-topbar' => 'topbar'])
         ->names('topbar');
-    Route::post('admin-program-kerja/categories', [ProgramKerjaController::class, 'storeCategory'])->name('program-kerja.categories.store');
-    Route::post('admin-program-kerja/categories/delete', [ProgramKerjaController::class, 'destroyCategory'])->name('program-kerja.categories.destroy');
+    Route::post('admin-program-kerja-categories', [ProgramKerjaController::class, 'storeCategory'])->name('program-kerja.categories.store');
+    Route::post('admin-program-kerja-categories/delete', [ProgramKerjaController::class, 'destroyCategory'])->name('program-kerja.categories.destroy');
     Route::resource('admin-program-kerja', ProgramKerjaController::class)
         ->parameters(['admin-program-kerja' => 'program_kerja'])
         ->names('program-kerja');
