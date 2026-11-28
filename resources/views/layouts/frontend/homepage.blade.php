@@ -770,10 +770,9 @@
         </p>
       </div>
       <div class="d-flex flex-wrap gap-2">
-        <a href="{{ route('homepage.news', ['category' => 'Berita']) }}" class="cat-pill-item" style="font-size: 12.5px; padding: 6px 14px;">Berita</a>
-        <a href="{{ route('homepage.news', ['category' => 'Pengumuman']) }}" class="cat-pill-item" style="font-size: 12.5px; padding: 6px 14px;">Pengumuman</a>
-        <a href="{{ route('homepage.news', ['category' => 'Agenda']) }}" class="cat-pill-item" style="font-size: 12.5px; padding: 6px 14px;">Agenda</a>
-        <a href="{{ route('homepage.news', ['category' => 'Intelek Tuli']) }}" class="cat-pill-item" style="font-size: 12.5px; padding: 6px 14px;">Akademik Inklusif</a>
+        @foreach(\App\Models\NewsCategory::getList() as $hCat)
+          <a href="{{ route('homepage.news', ['category' => $hCat]) }}" class="cat-pill-item" style="font-size: 12.5px; padding: 6px 14px;">{{ $hCat }}</a>
+        @endforeach
       </div>
     </div>
 

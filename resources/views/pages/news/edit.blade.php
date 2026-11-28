@@ -105,55 +105,128 @@
                             @enderror
                         </div>
 
-                        {{-- Kategori (Bisa Pilih atau Ketik Custom) --}}
+                        {{-- Kategori (Bisa Pilih, Tambah Custom, atau Hapus Kategori) --}}
                         <div class="col-md-4 mb-3 mb-md-0">
                             <label for="category_select" class="form-label fw-semibold">
                                 Kategori Berita <span class="text-danger">*</span>
                             </label>
                             @php
-                                $defaultCats = ['Berita', 'Pengumuman', 'Agenda', 'Informasi Akademik Inklusif', 'Intelek Tuli'];
-                                $dbCats = \App\Models\News::whereNotNull('category')->distinct()->pluck('category')->filter()->toArray();
-                                $allCatOptions = array_values(array_unique(array_merge($defaultCats, $dbCats)));
-                                $cat = old('category', $news->category ?: 'Berita');
-                                $isCustomCat = !empty($cat) && !in_array($cat, $allCatOptions, true);
+                                $allCatOptions = \App\Models\NewsCategory::getList();
+                                $cat = old('category', $news->category ?: ($allCatOptions[0] ?? 'Berita'));
+                                if (!empty($cat) && !in_array($cat, $allCatOptions, true)) {
+                                    $allCatOptions[] = $cat;
+                                }
                             @endphp
-                            <select id="category_select"
-                                    class="form-select @error('category') is-invalid @enderror"
-                                    onchange="handleNewsCatChange(this)">
-                                @foreach($allCatOptions as $opt)
-                                    <option value="{{ $opt }}" {{ (!$isCustomCat && $cat === $opt) ? 'selected' : '' }}>{{ $opt }}</option>
-                                @endforeach
-                                <option value="__custom__" {{ $isCustomCat ? 'selected' : '' }}>+ Tambah Kategori Custom...</option>
-                            </select>
+                            <div class="input-group">
+                                <select id="category_select"
+                                        class="form-select @error('category') is-invalid @enderror"
+                                        onchange="document.getElementById('category').value = this.value">
+                                    @foreach($allCatOptions as $opt)
+                                        <option value="{{ $opt }}" {{ $cat === $opt ? 'selected' : '' }}>{{ $opt }}</option>
+                                    @endforeach
+                                </select>
+                                <button type="button" class="btn btn-outline-primary" onclick="toggleAddCatBox()" title="Tambah Kategori Baru">
+                                    <i class="bi bi-plus-lg"></i>
+                                </button>
+                                <button type="button" class="btn btn-outline-danger" onclick="deleteSelectedNewsCat()" title="Hapus Kategori yang Dipilih">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </div>
 
                             <input type="hidden" id="category" name="category" value="{{ $cat }}">
 
-                            <div id="custom_cat_wrap" class="mt-2" style="display: {{ $isCustomCat ? 'block' : 'none' }};">
-                                <input type="text"
-                                       id="custom_cat_input"
-                                       class="form-control form-control-sm"
-                                       placeholder="Ketik nama kategori custom..."
-                                       value="{{ $isCustomCat ? $cat : '' }}"
-                                       oninput="document.getElementById('category').value = this.value">
-                                <div class="form-text small text-muted">Tuliskan nama kategori baru sesuai kebutuhan.</div>
+                            <div id="custom_cat_wrap" class="mt-2 p-2 rounded border bg-light" style="display: none;">
+                                <div class="input-group input-group-sm">
+                                    <input type="text"
+                                           id="custom_cat_input"
+                                           class="form-control"
+                                           placeholder="Ketik nama kategori baru...">
+                                    <button type="button" class="btn btn-primary fw-semibold" onclick="saveNewNewsCat()">
+                                        Simpan
+                                    </button>
+                                    <button type="button" class="btn btn-secondary" onclick="toggleAddCatBox(false)">
+                                        Batal
+                                    </button>
+                                </div>
+                            </div>
+
+                            <div class="form-text small text-muted">
+                                Klik <strong>+</strong> untuk menambah kategori baru, atau ikon <strong>tempat sampah</strong> untuk menghapus kategori terpilih.
                             </div>
 
                             @error('category')
                                 <div class="invalid-feedback d-block">{{ $message }}</div>
                             @enderror
                             <script>
-                                function handleNewsCatChange(sel) {
+                                function toggleAddCatBox(forceState) {
                                     const wrap = document.getElementById('custom_cat_wrap');
-                                    const customInp = document.getElementById('custom_cat_input');
-                                    const hiddenInp = document.getElementById('category');
-                                    if (sel.value === '__custom__') {
-                                        wrap.style.display = 'block';
-                                        hiddenInp.value = customInp.value;
-                                        customInp.focus();
-                                    } else {
-                                        wrap.style.display = 'none';
-                                        hiddenInp.value = sel.value;
+                                    const inp = document.getElementById('custom_cat_input');
+                                    const show = typeof forceState === 'boolean' ? forceState : (wrap.style.display === 'none');
+                                    wrap.style.display = show ? 'block' : 'none';
+                                    if (show) {
+                                        inp.value = '';
+                                        inp.focus();
                                     }
+                                }
+
+                                function rebuildCategorySelect(categories, selectedVal) {
+                                    const sel = document.getElementById('category_select');
+                                    const hiddenInp = document.getElementById('category');
+                                    sel.innerHTML = '';
+                                    categories.forEach(function (c) {
+                                        const opt = document.createElement('option');
+                                        opt.value = c;
+                                        opt.textContent = c;
+                                        if (c === selectedVal) opt.selected = true;
+                                        sel.appendChild(opt);
+                                    });
+                                    hiddenInp.value = sel.value || (categories[0] || 'Berita');
+                                }
+
+                                function saveNewNewsCat() {
+                                    const inp = document.getElementById('custom_cat_input');
+                                    const name = (inp.value || '').trim();
+                                    if (!name) return;
+
+                                    fetch('{{ route("news.categories.store") }}', {
+                                        method: 'POST',
+                                        headers: {
+                                            'Content-Type': 'application/json',
+                                            'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                                            'Accept': 'application/json'
+                                        },
+                                        body: JSON.stringify({ name: name })
+                                    })
+                                    .then(r => r.json())
+                                    .then(data => {
+                                        if (data.success) {
+                                            rebuildCategorySelect(data.categories, data.name);
+                                            toggleAddCatBox(false);
+                                        }
+                                    });
+                                }
+
+                                function deleteSelectedNewsCat() {
+                                    const sel = document.getElementById('category_select');
+                                    const current = sel.value;
+                                    if (!current) return;
+                                    if (!confirm('Hapus kategori "' + current + '" dari daftar pilihan kategori?')) return;
+
+                                    fetch('{{ route("news.categories.destroy") }}', {
+                                        method: 'POST',
+                                        headers: {
+                                            'Content-Type': 'application/json',
+                                            'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                                            'Accept': 'application/json'
+                                        },
+                                        body: JSON.stringify({ name: current })
+                                    })
+                                    .then(r => r.json())
+                                    .then(data => {
+                                        if (data.success) {
+                                            rebuildCategorySelect(data.categories, data.categories[0] || '');
+                                        }
+                                    });
                                 }
                             </script>
                         </div>

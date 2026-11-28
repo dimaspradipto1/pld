@@ -85,10 +85,18 @@
             Informasi <i class="bi bi-chevron-down ms-1" style="font-size: 10px;"></i>
           </a>
           <ul class="dropdown-menu dropdown-menu-custom">
-            <li><a class="dropdown-item dropdown-item-custom" href="{{ route('homepage.news', ['category' => 'Berita']) }}"><i class="bi bi-newspaper"></i> Berita</a></li>
-            <li><a class="dropdown-item dropdown-item-custom" href="{{ route('homepage.news', ['category' => 'Pengumuman']) }}"><i class="bi bi-megaphone"></i> Pengumuman</a></li>
-            <li><a class="dropdown-item dropdown-item-custom" href="{{ route('homepage.news', ['category' => 'Agenda']) }}"><i class="bi bi-journal-check"></i> Agenda</a></li>
-            <li><a class="dropdown-item dropdown-item-custom" href="{{ route('homepage.news', ['category' => 'Intelek Tuli']) }}"><i class="bi bi-lightbulb-fill"></i> Informasi Akademik Inklusif</a></li>
+            @php
+              $navNewsCats = \App\Models\NewsCategory::getList();
+              $navCatIcons = [
+                'Berita' => 'bi-newspaper',
+                'Pengumuman' => 'bi-megaphone',
+                'Agenda' => 'bi-journal-check',
+                'Informasi Akademik Inklusif' => 'bi-lightbulb-fill',
+              ];
+            @endphp
+            @foreach($navNewsCats as $nc)
+              <li><a class="dropdown-item dropdown-item-custom" href="{{ route('homepage.news', ['category' => $nc]) }}"><i class="bi {{ $navCatIcons[$nc] ?? 'bi-bookmark-star' }}"></i> {{ $nc }}</a></li>
+            @endforeach
             <li><a class="dropdown-item dropdown-item-custom" href="{{ route('homepage.faq') }}"><i class="bi bi-question-circle"></i> FAQ Informasi</a></li>
           </ul>
         </li>

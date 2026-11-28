@@ -116,6 +116,8 @@ Route::middleware(['auth', 'checkrole'])->group(function () {
     Route::resource('profil', ProfilController::class);
     Route::resource('contact', ContactController::class);
     Route::post('news/upload-image', [NewsController::class, 'uploadImage'])->name('news.upload-image');
+    Route::post('news/categories', [NewsController::class, 'storeCategory'])->name('news.categories.store');
+    Route::post('news/categories/delete', [NewsController::class, 'destroyCategory'])->name('news.categories.destroy');
     Route::resource('news', NewsController::class);
     Route::resource('admin-faq', FaqController::class)
         ->parameters(['admin-faq' => 'faq'])

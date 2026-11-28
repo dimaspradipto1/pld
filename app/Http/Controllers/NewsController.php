@@ -36,6 +36,14 @@ class NewsController extends Controller
             }
         }
 
+        if (!empty($request->category)) {
+            \App\Models\NewsCategory::ensureTable();
+            \App\Models\NewsCategory::firstOrCreate(
+                ['name' => trim($request->category)],
+                ['urutan' => (\App\Models\NewsCategory::max('urutan') ?? 0) + 1]
+            );
+        }
+
         News::create([
             'user_id'     => Auth::id(),
             'thumbnail'   => $thumbnailPath,
@@ -44,7 +52,7 @@ class NewsController extends Controller
             'description' => $request->description,
             'content'     => $request->content,
             'status'      => $request->status,
-            'category'    => $request->category,
+            'category'    => trim($request->category),
             'is_featured' => $request->boolean('is_featured'),
         ]);
 
@@ -97,6 +105,14 @@ class NewsController extends Controller
             }
         }
 
+        if (!empty($request->category)) {
+            \App\Models\NewsCategory::ensureTable();
+            \App\Models\NewsCategory::firstOrCreate(
+                ['name' => trim($request->category)],
+                ['urutan' => (\App\Models\NewsCategory::max('urutan') ?? 0) + 1]
+            );
+        }
+
         $news->update([
             'thumbnail'   => $thumbnailPath,
             'gallery'     => !empty($currentGallery) ? array_values($currentGallery) : null,
@@ -104,7 +120,7 @@ class NewsController extends Controller
             'description' => $request->description,
             'content'     => $request->content,
             'status'      => $request->status,
-            'category'    => $request->category,
+            'category'    => trim($request->category),
             'is_featured' => $request->boolean('is_featured'),
         ]);
 
@@ -164,5 +180,50 @@ class NewsController extends Controller
         }
 
         return response()->json(['error' => 'Gagal mengunggah gambar'], 400);
+    }
+
+    public function storeCategory(\Illuminate\Http\Request $request): \Illuminate\Http\JsonResponse
+    {
+        $request->validate([
+            'name' => ['required', 'string', 'max:100'],
+        ]);
+
+        \App\Models\NewsCategory::ensureTable();
+        $name = trim($request->input('name'));
+
+        $cat = \App\Models\NewsCategory::firstOrCreate(
+            ['name' => $name],
+            ['urutan' => (\App\Models\NewsCategory::max('urutan') ?? 0) + 1]
+        );
+
+        return response()->json([
+            'success'    => true,
+            'name'       => $cat->name,
+            'categories' => \App\Models\NewsCategory::getList(),
+        ]);
+    }
+
+    public function destroyCategory(\Illuminate\Http\Request $request): \Illuminate\Http\JsonResponse
+    {
+        $request->validate([
+            'name' => ['required', 'string', 'max:100'],
+        ]);
+
+        \App\Models\NewsCategory::ensureTable();
+        $name = trim($request->input('name'));
+
+        \App\Models\NewsCategory::where('name', $name)->delete();
+
+        $remaining = \App\Models\NewsCategory::getList();
+        if (empty($remaining)) {
+            \App\Models\NewsCategory::create(['name' => 'Berita', 'urutan' => 1]);
+            $remaining = ['Berita'];
+        }
+
+        return response()->json([
+            'success'    => true,
+            'deleted'    => $name,
+            'categories' => $remaining,
+        ]);
     }
 }

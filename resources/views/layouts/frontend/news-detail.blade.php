@@ -183,18 +183,17 @@
           </h5>
           <div class="category-widget-list">
             @php
-              $allCategories = [
+              $defaultIconMap = [
                 'Berita'       => 'bi-newspaper',
                 'Pengumuman'   => 'bi-megaphone',
                 'Agenda'       => 'bi-calendar-event',
-                'Intelek Tuli' => 'bi-lightbulb-fill',
+                'Informasi Akademik Inklusif' => 'bi-lightbulb-fill',
               ];
-              $counts = isset($categories) ? $categories->pluck('total', 'category')->toArray() : [];
-              foreach (array_keys($counts) as $cName) {
-                  if (!empty($cName) && !isset($allCategories[$cName])) {
-                      $allCategories[$cName] = 'bi-bookmark-star';
-                  }
+              $allCategories = [];
+              foreach (\App\Models\NewsCategory::getList() as $cName) {
+                  $allCategories[$cName] = $defaultIconMap[$cName] ?? 'bi-bookmark-star';
               }
+              $counts = isset($categories) ? $categories->pluck('total', 'category')->toArray() : [];
             @endphp
 
             @foreach($allCategories as $catName => $icon)

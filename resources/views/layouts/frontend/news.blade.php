@@ -28,19 +28,15 @@
       }
   }
 
-  $portalCategories = [
+  $defaultIconMap = [
     'Berita'       => 'bi-newspaper',
     'Pengumuman'   => 'bi-megaphone',
     'Agenda'       => 'bi-calendar-event',
-    'Intelek Tuli' => 'bi-lightbulb-fill',
+    'Informasi Akademik Inklusif' => 'bi-lightbulb-fill',
   ];
-  if (isset($categories)) {
-      foreach ($categories as $cItem) {
-          $cName = is_object($cItem) ? ($cItem->category ?? '') : (string) $cItem;
-          if (!empty($cName) && !isset($portalCategories[$cName])) {
-              $portalCategories[$cName] = 'bi-bookmark-star';
-          }
-      }
+  $portalCategories = [];
+  foreach (\App\Models\NewsCategory::getList() as $cName) {
+      $portalCategories[$cName] = $defaultIconMap[$cName] ?? 'bi-bookmark-star';
   }
 @endphp
 
