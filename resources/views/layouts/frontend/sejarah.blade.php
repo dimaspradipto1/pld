@@ -30,20 +30,28 @@
 <!-- ═══════════════════════════════════════════════
      SEJARAH NARASI SECTION
 ═══════════════════════════════════════════════ -->
+@php
+  $sejarahSetting = $sejarahSetting ?? \App\Models\SejarahSetting::current();
+@endphp
 <section class="section-bg-white py-5">
   <div class="container">
     <div class="row align-items-center g-5">
       <div class="col-lg-6" data-aos="fade-right">
-        <div class="section-label">Jejak Langkah PLD UIS</div>
-        <h2 class="section-title">Perjalanan Berkelanjutan <em>Mewujudkan Kampus Inklusif</em></h2>
+        <div class="section-label">{{ $sejarahSetting->label_seksi ?: 'Jejak Langkah PLD UIS' }}</div>
+        <h2 class="section-title">
+          {{ $sejarahSetting->judul_utama ?: 'Perjalanan Berkelanjutan' }}
+          @if(!empty($sejarahSetting->judul_sorotan))
+            <em>{{ $sejarahSetting->judul_sorotan }}</em>
+          @endif
+        </h2>
         <div class="divider-line"></div>
         <div class="section-desc" style="text-align: justify; line-height: 1.8; color: #4a5568;">
-          <p>
-            Pusat Layanan Disabilitas (PLD) Universitas Ibnu Sina didirikan sebagai unit kelembagaan strategis yang berfokus memberikan pendampingan akademik, advokasi, fasilitasi akomodasi yang layak, serta layanan psikologis bagi sivitas akademika berkebutuhan khusus.
-          </p>
-          <p>
-            Berlandaskan amanat Undang-Undang No. 8 Tahun 2016 tentang Penyandang Disabilitas dan Permenristekdikti No. 46 Tahun 2017 tentang Pendidikan Khusus dan Pendidikan Layanan Khusus di Perguruan Tinggi, PLD UIS berkomitmen menghadirkan iklim kampus yang ramah, aksesibel, dan berkesetaraan tanpa diskriminasi.
-          </p>
+          @if(!empty($sejarahSetting->paragraf_1))
+            <p>{{ trim(strip_tags(html_entity_decode($sejarahSetting->paragraf_1))) }}</p>
+          @endif
+          @if(!empty($sejarahSetting->paragraf_2))
+            <p class="mb-0">{{ trim(strip_tags(html_entity_decode($sejarahSetting->paragraf_2))) }}</p>
+          @endif
         </div>
       </div>
 
@@ -54,12 +62,14 @@
               <i class="bi bi-hourglass-split fs-2"></i>
             </div>
             <div>
-              <h5 class="fw-bold text-white mb-0">Komitmen Pendidikan Inklusif Terpadu</h5>
-              <div class="text-white-50 small">Aksesibilitas, Kesetaraan &amp; Kemandirian</div>
+              <h5 class="fw-bold text-white mb-0">{{ $sejarahSetting->komitmen_judul ?: 'Komitmen Pendidikan Inklusif Terpadu' }}</h5>
+              @if(!empty($sejarahSetting->komitmen_subjudul))
+                <div class="text-white-50 small">{{ trim(strip_tags(html_entity_decode($sejarahSetting->komitmen_subjudul))) }}</div>
+              @endif
             </div>
           </div>
           <p class="text-white-50 small mb-0" style="line-height: 1.8;">
-            Setiap fase perkembangan PLD UIS diarahkan untuk memperkuat mutu pendampingan belajar, penyediaan teknologi asistif, pelatihan juru bahasa isyarat, serta membangun budaya empati civitas akademika UIS.
+            {{ trim(strip_tags(html_entity_decode($sejarahSetting->komitmen_deskripsi ?? ''))) }}
           </p>
         </div>
       </div>
@@ -90,7 +100,7 @@
             </div>
             <div class="timeline-content">
               <span class="timeline-year-tag"><i class="bi bi-calendar-event me-1"></i> {{ $m->tahun }}</span>
-              <h4 class="fw-bold text-dark mb-2">{{ $m->judul }}</h4>
+              <h4 class="fw-bold text-dark mb-2">{{ trim(strip_tags(html_entity_decode($m->judul ?? ''))) }}</h4>
               <p class="text-muted small mb-0" style="line-height: 1.7; text-align: justify;">
                 {{ trim(strip_tags(html_entity_decode($m->deskripsi ?? ''))) }}
               </p>

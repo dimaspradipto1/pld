@@ -5,14 +5,38 @@ namespace App\Http\Controllers;
 use App\DataTables\MilestoneDataTable;
 use App\Http\Requests\MilestoneRequest;
 use App\Models\Milestone;
+use App\Models\SejarahSetting;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class MilestoneController extends Controller
 {
     public function index(MilestoneDataTable $dataTable)
     {
-        return $dataTable->render('pages.milistone.index');
+        $setting = SejarahSetting::current();
+        return $dataTable->render('pages.milistone.index', compact('setting'));
+    }
+
+    public function updateSetting(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'label_seksi'        => ['required', 'string', 'max:120'],
+            'judul_utama'        => ['required', 'string', 'max:255'],
+            'judul_sorotan'      => ['nullable', 'string', 'max:255'],
+            'paragraf_1'         => ['required', 'string'],
+            'paragraf_2'         => ['nullable', 'string'],
+            'komitmen_judul'     => ['required', 'string', 'max:255'],
+            'komitmen_subjudul'  => ['nullable', 'string', 'max:255'],
+            'komitmen_deskripsi' => ['required', 'string'],
+        ]);
+
+        $setting = SejarahSetting::current();
+        $setting->update($validated);
+
+        return redirect()
+            ->route('milestone.index')
+            ->with('success', 'Pengaturan Narasi Sejarah & Kartu Komitmen berhasil diperbarui.');
     }
 
     public function create(): View

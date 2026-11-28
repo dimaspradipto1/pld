@@ -310,9 +310,10 @@ class FrontendController extends Controller
 
     public function sejarah()
     {
-        $about      = \App\Models\About::first();
-        $milestones = \App\Models\Milestone::orderBy('tahun')->get();
-        return view('layouts.frontend.sejarah', compact('about', 'milestones'));
+        $about          = \App\Models\About::first();
+        $sejarahSetting = \App\Models\SejarahSetting::current();
+        $milestones     = \App\Models\Milestone::orderBy('tahun')->get();
+        return view('layouts.frontend.sejarah', compact('about', 'sejarahSetting', 'milestones'));
     }
 
     public function faq()
