@@ -2,11 +2,11 @@
 
 @section('content')
 <div class="pagetitle">
-    <h1>Pengaturan Program Studi</h1>
+    <h1>Pengaturan Layanan Utama ULD</h1>
     <nav>
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
-            <li class="breadcrumb-item active">Program Studi</li>
+            <li class="breadcrumb-item active">2. Layanan Utama</li>
         </ol>
     </nav>
 </div>
@@ -30,9 +30,9 @@
         <div class="alert alert-info d-flex align-items-start gap-3 shadow-sm rounded-3 mb-4" role="alert">
             <i class="bi bi-info-circle-fill fs-4 text-primary mt-1"></i>
             <div>
-                <h6 class="fw-bold mb-1">Pengaturan Program Studi (Header Website & Kartu Beranda)</h6>
+                <h6 class="fw-bold mb-1">Pengaturan Layanan Utama ULD (Bagian 2 Beranda &amp; Menu Header)</h6>
                 <p class="mb-0 small text-muted">
-                    Halaman ini digunakan untuk mengelola menu <strong>Program Studi</strong> di header/navbar frontend dan bagian <strong>Program Studi Unggulan</strong> di Beranda. Gunakan editor <strong>TinyMCE</strong> pada kolom Deskripsi & Keunggulan untuk mempercantik format teks.
+                    Halaman ini digunakan untuk mengelola 4 pilar <strong>Layanan Utama ULD</strong> (<em>Pendampingan Mahasiswa, Asesmen Kebutuhan, Teknologi Asistif, serta Konsultasi dan Pengaduan</em>) yang tampil pada Bagian 2 Beranda dan menu dropdown Layanan Utama di Header.
                 </p>
             </div>
         </div>
@@ -43,14 +43,14 @@
             <div class="card shadow-sm border-0 mb-4">
                 <div class="card-header bg-white py-3 d-flex align-items-center justify-content-between">
                     <h5 class="mb-0 fw-semibold text-dark">
-                        <i class="bi bi-mortarboard-fill text-primary me-2"></i>Daftar Program Studi
+                        <i class="bi bi-person-raised-hand text-primary me-2"></i>Daftar Layanan Utama ULD
                     </h5>
                     <div class="d-flex gap-2">
-                        <a href="{{ route('homepage') }}" target="_blank" class="btn btn-sm btn-outline-secondary">
+                        <a href="{{ route('homepage') }}#layanan-utama" target="_blank" class="btn btn-sm btn-outline-secondary">
                             <i class="bi bi-box-arrow-up-right me-1"></i> Lihat di Website
                         </a>
-                        <button type="button" class="btn btn-sm btn-primary" id="btn-add-prodi" style="background: #D99032; border-color: #D99032;">
-                            <i class="bi bi-plus-circle-fill me-1"></i> Tambah Menu Prodi
+                        <button type="button" class="btn btn-sm btn-primary" id="btn-add-prodi" style="background: #2563A6; border-color: #2563A6;">
+                            <i class="bi bi-plus-circle-fill me-1"></i> Tambah Layanan
                         </button>
                     </div>
                 </div>
@@ -77,16 +77,16 @@
                                     <input type="hidden" name="prodis[{{ $index }}][id]" value="{{ $prodi->id }}">
 
                                     <div class="row g-3">
-                                        <!-- Nama Program Studi -->
+                                        <!-- Nama Layanan Utama -->
                                         <div class="col-md-7">
                                             <label class="form-label fw-semibold small text-dark">
-                                                Nama Program Studi <span class="text-danger">*</span>
+                                                Nama Layanan Utama <span class="text-danger">*</span>
                                             </label>
                                             <input type="text"
                                                    name="prodis[{{ $index }}][judul]"
                                                    class="form-control form-control-sm prodi-judul-input"
                                                    value="{{ old("prodis.{$index}.judul", $prodi->judul) }}"
-                                                   placeholder="Contoh: Program Magister (S2) Kesehatan Masyarakat"
+                                                   placeholder="Contoh: Pendampingan Mahasiswa / Asesmen Kebutuhan"
                                                    required>
                                         </div>
 
@@ -197,8 +197,8 @@
                     <a href="{{ route('dashboard') }}" class="btn btn-outline-secondary px-4 rounded-3">
                         <i class="bi bi-arrow-left me-1"></i> Kembali ke Dashboard
                     </a>
-                    <button type="submit" class="btn btn-primary px-4 rounded-3 fw-bold shadow-sm" style="background: #D99032; border-color: #D99032;">
-                        <i class="bi bi-check2-circle me-1"></i> Simpan Pengaturan Program Studi
+                    <button type="submit" class="btn btn-primary px-4 rounded-3 fw-bold shadow-sm" style="background: #2563A6; border-color: #2563A6;">
+                        <i class="bi bi-check2-circle me-1"></i> Simpan Pengaturan Layanan Utama
                     </button>
                 </div>
             </div>

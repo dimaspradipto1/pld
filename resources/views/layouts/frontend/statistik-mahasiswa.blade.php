@@ -159,14 +159,21 @@
     </div>
 
     <!-- ═══════════════════════════════════════════════
-         SECTION 4: DIREKTORI MAHASISWA & PENDAMPINGAN
+         SECTION 4: REKAPITULASI LAYANAN & AKOMODASI (PRIVASI TERJAGA)
     ═══════════════════════════════════════════════ -->
     <div class="chart-section-card" id="direktori-mahasiswa" data-aos="fade-up">
       <div class="chart-header">
-        <h3 class="chart-title">Direktori Mahasiswa &amp; <em>Akomodasi Pendampingan</em></h3>
-        <p class="chart-subtitle">
-          Daftar mahasiswa berkebutuhan khusus yang tercatat dalam layanan pendampingan PLD UIS beserta catatan kebutuhan asistif
-        </p>
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+          <div>
+            <h3 class="chart-title">Rekapitulasi Layanan &amp; <em>Kebutuhan Dukungan</em></h3>
+            <p class="chart-subtitle mb-0">
+              Data kategori kebutuhan dukungan, program studi, dan perkembangan akomodasi layanan yang disajikan dengan menjaga privasi identitas mahasiswa
+            </p>
+          </div>
+          <span class="badge px-3 py-2" style="background: #E6F4F3; color: #168C83; border: 1px solid #C7E8E5; font-size: 12px;">
+            <i class="bi bi-shield-lock-fill me-1"></i> Privasi Identitas Terlindungi
+          </span>
+        </div>
       </div>
 
       <!-- ── Search & Filter Info Bar ── -->
@@ -187,7 +194,7 @@
                   <span class="visually-hidden">Loading...</span>
                 </div>
               </span>
-              <input type="text" name="search" id="search-mhs-input" class="form-control ps-1" placeholder="Ketik untuk cari otomatis nama, NIM, prodi..." value="{{ $search ?? '' }}" autocomplete="off">
+              <input type="text" name="search" id="search-mhs-input" class="form-control ps-1" placeholder="Ketik untuk cari kategori dukungan, prodi, fakultas..." value="{{ $search ?? '' }}" autocomplete="off">
               <button type="button" id="search-mhs-clear" class="btn btn-link text-secondary text-decoration-none px-2 {{ empty($search) ? 'd-none' : '' }}" title="Hapus Pencarian">
                 <i class="bi bi-x-circle-fill"></i>
               </button>

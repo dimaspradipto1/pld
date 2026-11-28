@@ -9,56 +9,76 @@ use Illuminate\View\View;
 
 class LayananController extends Controller
 {
+    /**
+     * Pastikan 4 Layanan Utama ULD tersedia di database.
+     */
+    public static function ensureDefaultLayanans(): void
+    {
+        try {
+            $first = Layanan::orderBy('urutan')->first();
+            $hasOldFikesDefault = $first && str_contains(strtolower((string) $first->judul), 'kesehatan');
+
+            if (Layanan::count() === 0 || $hasOldFikesDefault) {
+                if ($hasOldFikesDefault) {
+                    Layanan::query()->delete();
+                }
+
+                $defaults = [
+                    [
+                        'icon'        => 'bi-person-raised-hand',
+                        'judul'       => 'Pendampingan Mahasiswa',
+                        'dasar_hukum' => 'Pendampingan Akademik & Mobilitas',
+                        'link'        => '',
+                        'deskripsi'   => 'Layanan pendampingan akademik dan non-akademik bagi mahasiswa disabilitas melalui dukungan notetaker, reader, juru bahasa isyarat (BISINDO), serta pendampingan mobilitas di lingkungan kampus.',
+                        'rincian'     => "Pendampingan pencatatan materi kuliah (Notetaker)\nJuru Bahasa Isyarat (BISINDO) perkuliahan & kegiatan kampus\nPendamping pembaca (Reader) & orientasi mobilitas\nPendampingan sebaya (Peer Support & Volunteer Inklusif)",
+                        'urutan'      => 1,
+                        'aktif'       => true,
+                    ],
+                    [
+                        'icon'        => 'bi-clipboard2-pulse-fill',
+                        'judul'       => 'Asesmen Kebutuhan',
+                        'dasar_hukum' => 'Identifikasi & Akomodasi Layak',
+                        'link'        => '',
+                        'deskripsi'   => 'Proses identifikasi dan pemetaan profil kebutuhan fungsional serta akademik mahasiswa disabilitas sejak awal perkuliahan guna merancang akomodasi pembelajaran dan ujian yang layak.',
+                        'rincian'     => "Asesmen awal kebutuhan belajar mahasiswa baru disabilitas\nRekomendasi akomodasi metode pembelajaran bagi dosen\nPenyesuaian waktu, format, dan ruang ujian (Akomodasi Ujian)\nEvaluasi berkala perkembangan akademik mahasiswa",
+                        'urutan'      => 2,
+                        'aktif'       => true,
+                    ],
+                    [
+                        'icon'        => 'bi-laptop-fill',
+                        'judul'       => 'Teknologi Asistif',
+                        'dasar_hukum' => 'Perangkat & Media Aksesibel',
+                        'link'        => '',
+                        'deskripsi'   => 'Penyediaan perangkat keras dan perangkat lunak bantu (assistive technology) serta konversi materi ajar ke dalam format digital yang aksesibel untuk menunjang kemandirian belajar mahasiswa.',
+                        'rincian'     => "Perangkat lunak pembaca layar (Screen Reader) & pembesar layar\nKonversi bahan ajar ke format audio, digital aksesibel, & Braille\nAlat bantu dengar & transkripsi suara-ke-teks (Speech-to-Text)\nPeminjaman perangkat bantu belajar di Resource Center ULD",
+                        'urutan'      => 3,
+                        'aktif'       => true,
+                    ],
+                    [
+                        'icon'        => 'bi-chat-heart-fill',
+                        'judul'       => 'Konsultasi dan Pengaduan',
+                        'dasar_hukum' => 'Konseling & Advokasi Hak',
+                        'link'        => '',
+                        'deskripsi'   => 'Layanan konsultasi akademik, konseling psikososial, serta kanal pengaduan resmi terkait hambatan aksesibilitas fisik maupun non-fisik dengan jaminan kerahasiaan dan tindak lanjut responsif.',
+                        'rincian'     => "Konseling psikologis & dukungan kesehatan mental mahasiswa\nKonsultasi bagi dosen & tendik terkait layanan inklusif\nKanal pengaduan hambatan fasilitas & perlakuan diskriminatif\nAdvokasi pemenuhan hak belajar mahasiswa disabilitas",
+                        'urutan'      => 4,
+                        'aktif'       => true,
+                    ],
+                ];
+
+                foreach ($defaults as $d) {
+                    Layanan::create($d);
+                }
+            }
+        } catch (\Throwable $e) {
+            // Abaikan jika tabel belum siap
+        }
+    }
+
     public function index(): View
     {
+        static::ensureDefaultLayanans();
         $prodis = Layanan::orderBy('urutan')->get();
-
-        if ($prodis->isEmpty()) {
-            $defaults = [
-                [
-                    'icon'        => 'bi-mortarboard-fill',
-                    'judul'       => 'Program Magister (S2) Kesehatan Masyarakat',
-                    'dasar_hukum' => 'SK LAM-PTKes & Kemendikbudristek',
-                    'link'        => '',
-                    'deskripsi'   => 'Program Magister Kesehatan Masyarakat (M.Kes) yang berfokus pada manajemen kebijakan publik, epidemiologi terapan, dan kepemimpinan kesehatan.',
-                    'urutan'      => 1,
-                    'aktif'       => true,
-                ],
-                [
-                    'icon'        => 'bi-shield-plus',
-                    'judul'       => 'Program Sarjana (S1) Kesehatan dan Keselamatan Kerja',
-                    'dasar_hukum' => 'SK LAM-PTKes & Kemendikbudristek',
-                    'link'        => '',
-                    'deskripsi'   => 'Menghasilkan sarjana K3 yang kompeten dalam manajemen risiko, higiene industri, ergonomi, dan SMK3.',
-                    'urutan'      => 2,
-                    'aktif'       => true,
-                ],
-                [
-                    'icon'        => 'bi-tree-fill',
-                    'judul'       => 'Program Sarjana (S1) Kesehatan Lingkungan',
-                    'dasar_hukum' => 'SK LAM-PTKes & Kemendikbudristek',
-                    'link'        => '',
-                    'deskripsi'   => 'Mendidik sarjana kesehatan lingkungan yang ahli dalam AMDAL, pengelolaan limbah B3 industri, dan sanitasi rumah sakit.',
-                    'urutan'      => 3,
-                    'aktif'       => true,
-                ],
-                [
-                    'icon'        => 'bi-hospital',
-                    'judul'       => 'Laboratorium Terpadu & Layanan Pengujian',
-                    'dasar_hukum' => 'Standar Sarpras Dikti',
-                    'link'        => '',
-                    'deskripsi'   => 'Fasilitas laboratorium terpadu untuk praktikum, riset dosen, dan layanan pengujian lingkungan kerja.',
-                    'urutan'      => 4,
-                    'aktif'       => true,
-                ],
-            ];
-
-            foreach ($defaults as $d) {
-                Layanan::create($d);
-            }
-
-            $prodis = Layanan::orderBy('urutan')->get();
-        }
 
         return view('pages.layanan.index', compact('prodis'));
     }

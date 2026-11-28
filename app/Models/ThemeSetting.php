@@ -59,138 +59,74 @@ class ThemeSetting extends Model
     ];
 
     /**
-     * Definisi default urutan dan status seluruh section di beranda PLD UIS.
+     * Definisi default urutan dan status 8 section utama di beranda ULD / PLD UIS.
      */
     public static function defaultSections(): array
     {
         return [
             [
-                'key' => 'hero_banner',
-                'name' => 'Banner Hero Promosi',
-                'desc' => 'Slider carousel banner promosi utama di bagian paling atas beranda',
+                'key' => 'hero_section',
+                'name' => 'Bagian 1. Hero Section',
+                'desc' => 'Banner utama pengenalan Unit Layanan Disabilitas dan akses cepat permohonan layanan',
                 'icon' => 'bi-image',
                 'is_active' => true,
                 'order' => 1,
             ],
             [
-                'key' => 'profil_sambutan',
-                'name' => 'Profil Singkat & Sambutan Pimpinan',
-                'desc' => 'Informasi profil singkat PLD UIS dan kutipan sambutan Kepala PLD',
-                'icon' => 'bi-person-badge',
+                'key' => 'layanan_utama',
+                'name' => 'Bagian 2. Layanan Utama',
+                'desc' => 'Pendampingan mahasiswa, Asesmen kebutuhan, Teknologi asistif, serta Konsultasi dan pengaduan',
+                'icon' => 'bi-person-raised-hand',
                 'is_active' => true,
                 'order' => 2,
             ],
             [
-                'key' => 'statistik',
-                'name' => 'Statistik & Data Layanan PLD',
-                'desc' => 'Ringkasan angka statistik mahasiswa disabilitas, layanan, dan pendamping',
-                'icon' => 'bi-bar-chart-line-fill',
+                'key' => 'profil_uld',
+                'name' => 'Bagian 3. Profil ULD',
+                'desc' => 'Sejarah pembentukan, Visi dan misi, Struktur organisasi, serta Tugas dan fungsi ULD',
+                'icon' => 'bi-building-check',
                 'is_active' => true,
                 'order' => 3,
             ],
             [
-                'key' => 'layanan',
-                'name' => 'Layanan Pendampingan & Konseling',
-                'desc' => 'Daftar kartu layanan pendampingan akademik, konseling, dan akomodasi',
-                'icon' => 'bi-person-raised-hand',
+                'key' => 'fasilitas_aksesibilitas',
+                'name' => 'Bagian 4. Fasilitas dan Aksesibilitas Kampus',
+                'desc' => 'Sarana prasarana dan fasilitas aksesibilitas fisik maupun digital ramah disabilitas di kampus',
+                'icon' => 'bi-universal-access-circle',
                 'is_active' => true,
                 'order' => 4,
             ],
             [
-                'key' => 'fasilitas',
-                'name' => 'Fasilitas & Resource Center Inklusif',
-                'desc' => 'Sarana prasarana dan teknologi asistif ramah disabilitas',
-                'icon' => 'bi-universal-access-circle',
+                'key' => 'program_kegiatan',
+                'name' => 'Bagian 5. Program Kerja dan Kegiatan',
+                'desc' => 'Dokumentasi kegiatan, pelatihan, sosialisasi, pendampingan, dan kolaborasi inklusif',
+                'icon' => 'bi-briefcase-fill',
                 'is_active' => true,
                 'order' => 5,
             ],
             [
-                'key' => 'program_kerja',
-                'name' => 'Program Kerja Strategis PLD',
-                'desc' => 'Daftar program kerja dan agenda aksi Pusat Layanan Disabilitas',
-                'icon' => 'bi-briefcase-fill',
+                'key' => 'data_statistik',
+                'name' => 'Bagian 6. Data dan Statistik',
+                'desc' => 'Informasi agregat jumlah mahasiswa disabilitas, kategori kebutuhan dukungan, program, dan perkembangan layanan',
+                'icon' => 'bi-bar-chart-line-fill',
                 'is_active' => true,
                 'order' => 6,
             ],
             [
-                'key' => 'volunteer',
-                'name' => 'Program Volunteer & Relawan Inklusif',
-                'desc' => 'Banner ajakan pendaftaran relawan pendamping mahasiswa disabilitas',
-                'icon' => 'bi-people-fill',
+                'key' => 'berita_informasi',
+                'name' => 'Bagian 7. Berita dan Informasi',
+                'desc' => 'Kegiatan terbaru, pengumuman, kebijakan, serta informasi akademik inklusif',
+                'icon' => 'bi-newspaper',
                 'is_active' => true,
                 'order' => 7,
             ],
             [
-                'key' => 'prestasi',
-                'name' => 'Prestasi Mahasiswa',
-                'desc' => 'Showcase pencapaian dan prestasi mahasiswa di berbagai tingkat',
-                'icon' => 'bi-trophy-fill',
+                'key' => 'hubungi_uld',
+                'name' => 'Bagian 8. Hubungi ULD',
+                'desc' => 'Alamat, email, telepon, jam operasional, dan formulir permohonan layanan ULD',
+                'icon' => 'bi-envelope-paper-heart-fill',
                 'is_active' => true,
                 'order' => 8,
-            ],
-            [
-                'key' => 'ormawa',
-                'name' => 'Organisasi & Kegiatan Mahasiswa',
-                'desc' => 'Daftar organisasi kemahasiswaan dan komunitas inklusif kampus',
-                'icon' => 'bi-diagram-3-fill',
-                'is_active' => true,
-                'order' => 9,
-            ],
-            [
-                'key' => 'galeri',
-                'name' => 'Galeri Dokumentasi & Kegiatan',
-                'desc' => 'Dokumentasi visual kegiatan workshop, pelatihan BISINDO, dan kampus',
-                'icon' => 'bi-images',
-                'is_active' => true,
-                'order' => 10,
-            ],
-            [
-                'key' => 'testimoni',
-                'name' => 'Testimoni Mahasiswa & Relawan',
-                'desc' => 'Kesan, pesan, dan pengalaman mahasiswa serta alumni bersama PLD UIS',
-                'icon' => 'bi-chat-quote-fill',
-                'is_active' => true,
-                'order' => 11,
-            ],
-            [
-                'key' => 'berita',
-                'name' => 'Berita, Pengumuman & Agenda',
-                'desc' => 'Artikel berita terbaru, pengumuman, agenda, dan rubrik Intelek Tuli',
-                'icon' => 'bi-newspaper',
-                'is_active' => true,
-                'order' => 12,
-            ],
-            [
-                'key' => 'pmb_banner',
-                'name' => 'Banner Penerimaan Mahasiswa Baru (PMB)',
-                'desc' => 'Informasi gelombang pendaftaran mahasiswa baru jalur inklusif',
-                'icon' => 'bi-mortarboard-fill',
-                'is_active' => true,
-                'order' => 13,
-            ],
-            [
-                'key' => 'layanan_terkait',
-                'name' => 'Sistem & Layanan Terkait',
-                'desc' => 'Akses cepat ke portal SIAKAD, SINERGI, EDLINK, SINTA, dan BIMA',
-                'icon' => 'bi-collection-play-fill',
-                'is_active' => true,
-                'order' => 14,
-            ],
-            [
-                'key' => 'mitra',
-                'name' => 'Mitra Kerjasama Inklusi & Komunitas',
-                'desc' => 'Slider logo mitra kerjasama industri, komunitas disabilitas, dan instansi',
-                'icon' => 'bi-building-check',
-                'is_active' => true,
-                'order' => 15,
-            ],
-            [
-                'key' => 'faq',
-                'name' => 'Tanya Jawab (FAQ)',
-                'desc' => 'Pertanyaan yang sering diajukan seputar layanan dan fasilitas PLD UIS',
-                'icon' => 'bi-question-circle-fill',
-                'is_active' => true,
-                'order' => 16,
             ],
         ];
     }
@@ -301,11 +237,15 @@ class ThemeSetting extends Model
         $setting = static::first();
         if (!$setting) {
             $setting = static::create(static::defaultAttributes());
-        } elseif (strtoupper((string) $setting->header_bg_color) === '#56823D') {
-            // Otomatis migrasikan tema hijau lama ke palet PA – Professional Accessibility (#173B65)
-            $defaults = static::defaultAttributes();
-            unset($defaults['header_logo'], $defaults['sections_order']);
-            $setting->update($defaults);
+        } else {
+            $savedKeys = is_array($setting->sections_order) ? array_column($setting->sections_order, 'key') : [];
+            if (strtoupper((string) $setting->header_bg_color) === '#56823D') {
+                $defaults = static::defaultAttributes();
+                unset($defaults['header_logo']);
+                $setting->update($defaults);
+            } elseif (!in_array('layanan_utama', $savedKeys, true)) {
+                $setting->update(['sections_order' => static::defaultSections()]);
+            }
         }
         return $setting;
     }

@@ -79,6 +79,7 @@ Route::controller(FrontendController::class)->group(function () {
     Route::post('/volunteer/daftar', 'storeVolunteer')->name('homepage.volunteer.store');
     Route::get('/faq', 'faq')->name('homepage.faq');
     Route::get('/kontak', 'kontak')->name('homepage.kontak');
+    Route::post('/permohonan-layanan', 'storePermohonanLayanan')->name('homepage.permohonan.store');
 });
 
 /*

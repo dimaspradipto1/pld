@@ -555,19 +555,25 @@
               Beranda
             </span>
             <span class="mockup-link" id="mockupLinkNormal1" style="color: {{ $setting->header_text_color }};">
-              Profil <i class="bi bi-chevron-down" style="font-size: 9px;"></i>
+              Layanan Utama <i class="bi bi-chevron-down" style="font-size: 9px;"></i>
             </span>
             <span class="mockup-link" id="mockupLinkNormal2" style="color: {{ $setting->header_text_color }};">
-              Layanan <i class="bi bi-chevron-down" style="font-size: 9px;"></i>
+              Profil ULD <i class="bi bi-chevron-down" style="font-size: 9px;"></i>
             </span>
             <span class="mockup-link" id="mockupLinkNormal3" style="color: {{ $setting->header_text_color }};">
-              Kemahasiswaan <i class="bi bi-chevron-down" style="font-size: 9px;"></i>
+              Fasilitas
             </span>
             <span class="mockup-link" id="mockupLinkNormal4" style="color: {{ $setting->header_text_color }};">
-              Informasi <i class="bi bi-chevron-down" style="font-size: 9px;"></i>
+              Program &amp; Kegiatan <i class="bi bi-chevron-down" style="font-size: 9px;"></i>
             </span>
             <span class="mockup-link" id="mockupLinkNormal5" style="color: {{ $setting->header_text_color }};">
-              Kontak
+              Data &amp; Statistik
+            </span>
+            <span class="mockup-link" id="mockupLinkNormal6" style="color: {{ $setting->header_text_color }};">
+              Berita &amp; Informasi <i class="bi bi-chevron-down" style="font-size: 9px;"></i>
+            </span>
+            <span class="mockup-link" id="mockupLinkNormal7" style="color: {{ $setting->header_text_color }};">
+              Hubungi ULD
             </span>
           </div>
 
@@ -1629,7 +1635,7 @@ function refreshPreview() {
     mockupActive.style.color = actText;
   }
 
-  for (let i = 1; i <= 5; i++) {
+  for (let i = 1; i <= 7; i++) {
     const el = document.getElementById('mockupLinkNormal' + i);
     if (el) el.style.color = text;
   }

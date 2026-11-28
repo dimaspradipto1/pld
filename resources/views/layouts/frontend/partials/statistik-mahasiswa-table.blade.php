@@ -25,11 +25,11 @@
       <thead style="background: #173B65; color: #ffffff;">
         <tr>
           <th class="py-3 px-3 text-center" style="width: 50px;">No</th>
-          <th class="py-3 px-3">Mahasiswa / NIM</th>
-          <th class="py-3 px-3">Ragam Disabilitas</th>
+          <th class="py-3 px-3">Kode Layanan (Anonim)</th>
+          <th class="py-3 px-3">Kategori Kebutuhan Dukungan</th>
           <th class="py-3 px-3">Program Studi &amp; Fakultas</th>
-          <th class="py-3 px-3 text-center">Status</th>
-          <th class="py-3 px-3">Catatan Pendampingan</th>
+          <th class="py-3 px-3 text-center">Perkembangan Layanan</th>
+          <th class="py-3 px-3">Bentuk Dukungan &amp; Akomodasi</th>
         </tr>
       </thead>
       <tbody class="border-top-0">
@@ -37,8 +37,10 @@
           <tr>
             <td class="text-center fw-bold text-muted">{{ ($mahasiswaList->currentPage() - 1) * $mahasiswaList->perPage() + $loop->iteration }}</td>
             <td>
-              <div class="fw-bold text-dark">{{ $mhs->nama }}</div>
-              <small class="text-muted"><i class="bi bi-person-badge me-1"></i>NIM: {{ $mhs->nim ?: '-' }}</small>
+              <div class="fw-bold text-dark">
+                <i class="bi bi-shield-check me-1" style="color: #168C83;"></i>ULD-{{ $mhs->angkatan ?: date('Y') }}-{{ str_pad($mhs->id, 3, '0', STR_PAD_LEFT) }}
+              </div>
+              <small class="text-muted"><i class="bi bi-lock-fill me-1"></i>Identitas Dirahasiakan</small>
             </td>
             <td>
               <span class="badge" style="background:#2563A6; color:#fff; font-size:12px; font-weight:600;">

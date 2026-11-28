@@ -1,14 +1,14 @@
 <!-- ═══════════════════════════════════════════════
-     NAVBAR HEADER UTAMA — PLD UIS
+     NAVBAR HEADER UTAMA — ULD / PLD UIS
 ═══════════════════════════════════════════════ -->
 <nav class="navbar navbar-expand-xl navbar-main">
-  <div class="container-fluid px-lg-4 px-xl-5">
+  <div class="container-fluid px-lg-3 px-xl-4">
     <!-- Logo PLD UIS -->
-    <a class="navbar-brand navbar-brand-custom me-2 me-xl-4" href="{{ route('homepage') }}">
-      <img src="{{ $themeSetting?->logo_url ?? asset('assets/img/logouis.png') }}" alt="{{ $themeSetting?->header_title ?: 'Logo PLD UIS' }}" class="brand-logo-img" style="height: 48px; max-height: 48px; width: auto; object-fit: contain;">
+    <a class="navbar-brand navbar-brand-custom me-2 me-xl-3" href="{{ route('homepage') }}">
+      <img src="{{ $themeSetting?->logo_url ?? asset('assets/img/logouis.png') }}" alt="{{ $themeSetting?->header_title ?: 'Logo ULD UIS' }}" class="brand-logo-img" style="height: 46px; max-height: 46px; width: auto; object-fit: contain;">
       <div class="d-flex flex-column ms-2 justify-content-center">
-        <span class="brand-title-main" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 15.5px; line-height: 1.15; letter-spacing: 0.4px;">{{ $themeSetting?->header_title ?: 'PUSAT LAYANAN DISABILITAS' }}</span>
-        <span class="brand-subtitle-main" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 11px; line-height: 1.2; letter-spacing: 0.3px;">{{ $themeSetting?->header_subtitle ?: 'UNIVERSITAS IBNU SINA' }}</span>
+        <span class="brand-title-main" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 15px; line-height: 1.15; letter-spacing: 0.4px;">{{ $themeSetting?->header_title ?: 'PUSAT LAYANAN DISABILITAS' }}</span>
+        <span class="brand-subtitle-main" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 10.5px; line-height: 1.2; letter-spacing: 0.3px;">{{ $themeSetting?->header_subtitle ?: 'UNIVERSITAS IBNU SINA' }}</span>
       </div>
     </a>
 
@@ -18,66 +18,83 @@
 
     <div class="collapse navbar-collapse" id="navMain">
       <ul class="navbar-nav mx-auto gap-1 align-items-center">
-        <!-- Beranda -->
+        <!-- 1. Beranda -->
         <li class="nav-item">
           <a href="{{ route('homepage') }}" class="nav-link nav-link-custom {{ request()->routeIs('homepage') ? 'active' : '' }}">Beranda</a>
         </li>
 
-        <!-- Profil Dropdown -->
-        <li class="nav-item dropdown">
-          <a class="nav-link nav-link-custom dropdown-toggle {{ request()->routeIs('homepage.sejarah') || request()->routeIs('homepage.visi-misi') || request()->routeIs('homepage.struktur-organisasi') || request()->routeIs('homepage.program-kerja') || request()->routeIs('homepage.tentang') || request()->routeIs('homepage.sambutan-dekan') ? 'active' : '' }}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Profil <i class="bi bi-chevron-down ms-1" style="font-size: 10px;"></i>
-          </a>
-          <ul class="dropdown-menu dropdown-menu-custom">
-            <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.sejarah') ? 'active' : '' }}" href="{{ route('homepage.sejarah') }}"><i class="bi bi-hourglass-split"></i> 1. Sejarah</a></li>
-            <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.visi-misi') ? 'active' : '' }}" href="{{ route('homepage.visi-misi') }}"><i class="bi bi-bullseye"></i> 2. Visi Misi</a></li>
-            <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.struktur-organisasi') ? 'active' : '' }}" href="{{ route('homepage.struktur-organisasi') }}"><i class="bi bi-diagram-3"></i> 3. Struktur Organisasi</a></li>
-            <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.program-kerja') ? 'active' : '' }}" href="{{ route('homepage.program-kerja') }}"><i class="bi bi-briefcase"></i> 4. Program Kerja</a></li>
-          </ul>
-        </li>
-
-        <!-- Layanan Dropdown -->
+        <!-- 2. Layanan Utama Dropdown -->
         <li class="nav-item dropdown">
           <a class="nav-link nav-link-custom dropdown-toggle {{ request()->routeIs('homepage.layanan*') || request()->routeIs('homepage.volunteer*') ? 'active' : '' }}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Layanan <i class="bi bi-chevron-down ms-1" style="font-size: 10px;"></i>
+            Layanan Utama <i class="bi bi-chevron-down ms-1" style="font-size: 10px;"></i>
           </a>
           <ul class="dropdown-menu dropdown-menu-custom">
-            <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.layanan*') ? 'active' : '' }}" href="{{ route('homepage.layanan') }}"><i class="bi bi-person-raised-hand"></i> Layanan Pendamping dan Konseling</a></li>
-            <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.volunteer*') ? 'active' : '' }}" href="{{ route('homepage.volunteer') }}"><i class="bi bi-people-fill"></i> Volunteer</a></li>
+            @if(isset($navProdis) && $navProdis->count() > 0)
+              @foreach($navProdis->take(4) as $navLayanan)
+                <li>
+                  <a class="dropdown-item dropdown-item-custom {{ request()->is('layanan/' . $navLayanan->id) ? 'active' : '' }}" href="{{ route('homepage.layanan.detail', $navLayanan->id) }}">
+                    <i class="bi {{ $navLayanan->icon ?: 'bi-person-raised-hand' }}"></i> {{ $navLayanan->judul }}
+                  </a>
+                </li>
+              @endforeach
+              <li><hr class="dropdown-divider my-1"></li>
+            @endif
+            <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.layanan') ? 'active' : '' }}" href="{{ route('homepage.layanan') }}"><i class="bi bi-grid-fill"></i> Semua Layanan Utama</a></li>
+            <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.volunteer*') ? 'active' : '' }}" href="{{ route('homepage.volunteer') }}"><i class="bi bi-people-fill"></i> Relawan / Volunteer</a></li>
           </ul>
         </li>
 
-        <!-- Kemahasiswaan Dropdown -->
+        <!-- 3. Profil ULD Dropdown -->
         <li class="nav-item dropdown">
-          <a class="nav-link nav-link-custom dropdown-toggle {{ request()->routeIs('homepage.statistik-mahasiswa') ? 'active' : '' }}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Kemahasiswaan <i class="bi bi-chevron-down ms-1" style="font-size: 10px;"></i>
+          <a class="nav-link nav-link-custom dropdown-toggle {{ request()->routeIs('homepage.sejarah') || request()->routeIs('homepage.visi-misi') || request()->routeIs('homepage.struktur-organisasi') || request()->routeIs('homepage.tentang') || request()->routeIs('homepage.sambutan-dekan') ? 'active' : '' }}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Profil ULD <i class="bi bi-chevron-down ms-1" style="font-size: 10px;"></i>
           </a>
           <ul class="dropdown-menu dropdown-menu-custom">
-            <li>
-              <a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.statistik-mahasiswa') ? 'active' : '' }}" href="{{ route('homepage.statistik-mahasiswa') }}">
-                <i class="bi bi-bar-chart-line-fill"></i> Statistik Mahasiswa
-              </a>
-            </li>
+            <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.sejarah') ? 'active' : '' }}" href="{{ route('homepage.sejarah') }}"><i class="bi bi-hourglass-split"></i> 1. Sejarah Pembentukan</a></li>
+            <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.visi-misi') ? 'active' : '' }}" href="{{ route('homepage.visi-misi') }}"><i class="bi bi-bullseye"></i> 2. Visi dan Misi</a></li>
+            <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.struktur-organisasi') ? 'active' : '' }}" href="{{ route('homepage.struktur-organisasi') }}"><i class="bi bi-diagram-3"></i> 3. Struktur Organisasi</a></li>
+            <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.tentang') ? 'active' : '' }}" href="{{ route('homepage.tentang') }}"><i class="bi bi-clipboard2-check"></i> 4. Tugas dan Fungsi</a></li>
           </ul>
         </li>
 
-        <!-- Informasi Dropdown -->
+        <!-- 4. Fasilitas & Aksesibilitas -->
+        <li class="nav-item">
+          <a href="{{ route('homepage') }}#fasilitas-aksesibilitas" class="nav-link nav-link-custom">Fasilitas</a>
+        </li>
+
+        <!-- 5. Program & Kegiatan Dropdown -->
+        <li class="nav-item dropdown">
+          <a class="nav-link nav-link-custom dropdown-toggle {{ request()->routeIs('homepage.program-kerja*') || request()->routeIs('homepage.galeri*') ? 'active' : '' }}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+            Program &amp; Kegiatan <i class="bi bi-chevron-down ms-1" style="font-size: 10px;"></i>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-custom">
+            <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.program-kerja*') ? 'active' : '' }}" href="{{ route('homepage.program-kerja') }}"><i class="bi bi-briefcase-fill"></i> Program Kerja ULD</a></li>
+            <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.galeri*') ? 'active' : '' }}" href="{{ route('homepage.galeri') }}"><i class="bi bi-images"></i> Dokumentasi Kegiatan</a></li>
+          </ul>
+        </li>
+
+        <!-- 6. Data & Statistik -->
+        <li class="nav-item">
+          <a href="{{ route('homepage.statistik-mahasiswa') }}" class="nav-link nav-link-custom {{ request()->routeIs('homepage.statistik-mahasiswa') ? 'active' : '' }}">Data &amp; Statistik</a>
+        </li>
+
+        <!-- 7. Berita & Informasi Dropdown -->
         <li class="nav-item dropdown">
           <a class="nav-link nav-link-custom dropdown-toggle {{ request()->routeIs('homepage.news*') || request()->routeIs('homepage.faq') ? 'active' : '' }}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Informasi <i class="bi bi-chevron-down ms-1" style="font-size: 10px;"></i>
+            Berita &amp; Informasi <i class="bi bi-chevron-down ms-1" style="font-size: 10px;"></i>
           </a>
           <ul class="dropdown-menu dropdown-menu-custom">
-            <li><a class="dropdown-item dropdown-item-custom" href="{{ route('homepage.news', ['category' => 'Berita']) }}"><i class="bi bi-newspaper"></i> Berita</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="{{ route('homepage.news', ['category' => 'Berita']) }}"><i class="bi bi-newspaper"></i> Kegiatan Terbaru</a></li>
             <li><a class="dropdown-item dropdown-item-custom" href="{{ route('homepage.news', ['category' => 'Pengumuman']) }}"><i class="bi bi-megaphone"></i> Pengumuman</a></li>
-            <li><a class="dropdown-item dropdown-item-custom" href="{{ route('homepage.news', ['category' => 'Agenda']) }}"><i class="bi bi-calendar-event"></i> Agenda</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="{{ route('homepage.news', ['category' => 'Agenda']) }}"><i class="bi bi-journal-check"></i> Kebijakan &amp; Agenda</a></li>
+            <li><a class="dropdown-item dropdown-item-custom" href="{{ route('homepage.news', ['category' => 'Intelek Tuli']) }}"><i class="bi bi-lightbulb-fill"></i> Informasi Akademik Inklusif</a></li>
             <li><a class="dropdown-item dropdown-item-custom" href="{{ route('homepage.faq') }}"><i class="bi bi-question-circle"></i> FAQ Informasi</a></li>
-            <li><a class="dropdown-item dropdown-item-custom" href="{{ route('homepage.news', ['category' => 'Intelek Tuli']) }}"><i class="bi bi-lightbulb-fill" style="color: var(--pld-orange);"></i> Intelek Tuli</a></li>
           </ul>
         </li>
 
-        <!-- Kontak -->
+        <!-- 8. Hubungi ULD -->
         <li class="nav-item">
-          <a href="{{ route('homepage.kontak') }}" class="nav-link nav-link-custom {{ request()->routeIs('homepage.kontak') ? 'active' : '' }}">Kontak</a>
+          <a href="{{ route('homepage.kontak') }}" class="nav-link nav-link-custom {{ request()->routeIs('homepage.kontak') ? 'active' : '' }}">Hubungi ULD</a>
         </li>
       </ul>
 

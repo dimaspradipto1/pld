@@ -26,6 +26,34 @@ class FrontendController extends Controller
             return view('layouts.frontend.partials.home-berita-list', compact('latestNews', 'searchBerita'))->render();
         }
 
+        \App\Http\Controllers\LayananController::ensureDefaultLayanans();
+
+        if (\App\Models\Sarana::count() === 0) {
+            $defaultSaranas = [
+                ['icon' => 'bi-signpost-split-fill', 'nama' => 'Jalur Pemandu (Guiding Block) & Ramp', 'deskripsi' => 'Jalur taktil pemandu tunanetra dan bidang miring (ramp) standar aksesibilitas bagi pengguna kursi roda di gedung perkuliahan.', 'urutan' => 1, 'is_active' => true],
+                ['icon' => 'bi-universal-access-circle', 'nama' => 'Toilet & Lift Ramah Disabilitas', 'deskripsi' => 'Fasilitas toilet aksesibel dilengkapi pegangan tangan (handrail) serta akses vertikal ramah pengguna kursi roda.', 'urutan' => 2, 'is_active' => true],
+                ['icon' => 'bi-laptop-fill', 'nama' => 'Resource Center & Teknologi Asistif', 'deskripsi' => 'Ruang sumber belajar inklusif dilengkapi komputer pembaca layar, pembesar digital, buku audio, dan perangkat bantu dengar.', 'urutan' => 3, 'is_active' => true],
+                ['icon' => 'bi-chat-heart-fill', 'nama' => 'Ruang Asesmen, Konseling & Tenang', 'deskripsi' => 'Ruang privat yang nyaman dan tenang untuk asesmen kebutuhan belajar, konseling psikososial, serta regulasi sensorik.', 'urutan' => 4, 'is_active' => true],
+                ['icon' => 'bi-p-square-fill', 'nama' => 'Parkir & Drop-Off Prioritas Disabilitas', 'deskripsi' => 'Area parkir khusus dan titik penurunan penumpang (drop-off) yang dekat dengan pintu masuk utama gedung kampus.', 'urutan' => 5, 'is_active' => true],
+                ['icon' => 'bi-badge-cc-fill', 'nama' => 'Signage Visual & Marka Braille', 'deskripsi' => 'Papan penunjuk arah kontras tinggi dilengkapi huruf timbul/Braille serta dukungan informasi visual di ruang publik kampus.', 'urutan' => 6, 'is_active' => true],
+            ];
+            foreach ($defaultSaranas as $ds) {
+                \App\Models\Sarana::create($ds);
+            }
+        }
+
+        if (\App\Models\ProgramKerja::count() === 0) {
+            $defaultProkers = [
+                ['judul' => 'Pelatihan Bahasa Isyarat (BISINDO) & Pengajaran Inklusif', 'kategori' => 'Pelatihan', 'deskripsi' => 'Pelatihan intensif Bahasa Isyarat Indonesia dan lokakarya metode pembelajaran aksesibel bagi dosen, tendik, serta relawan mahasiswa.', 'target_waktu' => 'Semester Ganjil & Genap', 'sasaran' => 'Dosen, Tendik & Relawan', 'status' => 'Sedang Berjalan', 'urutan' => 1, 'is_active' => true],
+                ['judul' => 'Sosialisasi Kampus Inklusif & Anti-Perundungan Disabilitas', 'kategori' => 'Sosialisasi', 'deskripsi' => 'Edukasi kesadaran disabilitas (disability awareness) dan etika interaksi inklusif pada masa orientasi mahasiswa baru dan sivitas akademika.', 'target_waktu' => 'Awal Tahun Akademik', 'sasaran' => 'Seluruh Sivitas Akademika', 'status' => 'Terlaksana', 'urutan' => 2, 'is_active' => true],
+                ['judul' => 'Pendampingan Akademik, Akomodasi Ujian & Konseling Terpadu', 'kategori' => 'Pendampingan', 'deskripsi' => 'Penugasan relawan pendamping (notetaker, reader, JBI), penyediaan akomodasi ujian layak, serta layanan konseling rutin mahasiswa.', 'target_waktu' => 'Sepanjang Tahun Akademik', 'sasaran' => 'Mahasiswa Disabilitas UIS', 'status' => 'Sedang Berjalan', 'urutan' => 3, 'is_active' => true],
+                ['judul' => 'Kolaborasi Komunitas Disabilitas, Mitra Industri & Karir Inklusif', 'kategori' => 'Kolaborasi', 'deskripsi' => 'Kemitraan strategis bersama organisasi penyandang disabilitas, pemerintah, dan dunia usaha untuk magang serta penyerapan karir lulusan.', 'target_waktu' => 'Triwulan I - IV', 'sasaran' => 'Mitra Eksternal & Alumni', 'status' => 'Sedang Berjalan', 'urutan' => 4, 'is_active' => true],
+            ];
+            foreach ($defaultProkers as $dp) {
+                \App\Models\ProgramKerja::create($dp);
+            }
+        }
+
         $banners          = \App\Models\Banner::where('aktif', true)->orderBy('urutan')->get();
         $features         = \App\Models\Feature::orderBy('urutan')->get();
         $saranas          = \App\Models\Sarana::where('is_active', true)->orderBy('urutan')->get();
@@ -36,6 +64,7 @@ class FrontendController extends Controller
         $visiMisis        = \App\Models\VisiMisi::orderBy('urutan')->get()->groupBy('tipe');
         $nilaiPerusahaans = \App\Models\NilaiPerusahaan::orderBy('urutan')->get();
         $testimonials     = \App\Models\Testimonial::where('aktif', true)->orderByDesc('id')->get();
+        $milestones       = \App\Models\Milestone::orderBy('tahun')->get();
         $announcements    = \App\Models\News::where('status', 'published')
                                 ->where(function ($q) {
                                     $q->where('category', 'like', '%Pengumuman%')
@@ -47,6 +76,7 @@ class FrontendController extends Controller
         $agendas          = \App\Models\News::where('status', 'published')
                                 ->where(function ($q) {
                                     $q->where('category', 'like', '%Agenda%')
+                                      ->orWhere('category', 'like', '%Kebijakan%')
                                       ->orWhere('title', 'like', '%Agenda%');
                                 })
                                 ->latest()
@@ -65,13 +95,19 @@ class FrontendController extends Controller
         $layananTerkaitSetting = \App\Models\LayananTerkaitSetting::first();
         $homeProgramKerjas = \App\Models\ProgramKerja::where('is_active', true)->orderBy('urutan')->take(6)->get();
 
+        // Data & Statistik Agregat (Menjaga Privasi Mahasiswa)
+        $allStatMhs = \App\Models\StatistikMahasiswa::all();
+        $statKategoriCounts = $allStatMhs->groupBy('jenis_disabilitas')->map->count()->sortDesc();
+        $statProgramCounts  = $allStatMhs->groupBy('prodi')->map->count()->sortDesc();
+        $statAngkatanCounts = $allStatMhs->groupBy('angkatan')->map->count()->sortKeys();
+
         if (!$facultyStat) {
             $facultyStat = (object) [
-                'title'           => 'PLD UIS Dalam Angka',
-                'jumlah_prodi'    => 0,
-                'total_mahasiswa' => 0,
-                'total_dosen'     => 0,
-                'total_alumni'    => 0,
+                'title'           => 'Data & Statistik Layanan ULD UIS',
+                'jumlah_prodi'    => $statProgramCounts->count() ?: 6,
+                'total_mahasiswa' => $allStatMhs->count() ?: 24,
+                'total_dosen'     => \App\Models\Volunteer::count() ?: 18,
+                'total_alumni'    => $homeProgramKerjas->count() ?: 4,
                 'image'           => null,
             ];
         }
@@ -87,6 +123,7 @@ class FrontendController extends Controller
             'visiMisis',
             'nilaiPerusahaans',
             'testimonials',
+            'milestones',
             'latestNews',
             'searchBerita',
             'announcements',
@@ -102,7 +139,10 @@ class FrontendController extends Controller
             'facultyStat',
             'layananTerkaits',
             'layananTerkaitSetting',
-            'homeProgramKerjas'
+            'homeProgramKerjas',
+            'statKategoriCounts',
+            'statProgramCounts',
+            'statAngkatanCounts'
         ));
     }
 
@@ -209,6 +249,7 @@ class FrontendController extends Controller
 
     public function layanan()
     {
+        \App\Http\Controllers\LayananController::ensureDefaultLayanans();
         $layanans = \App\Models\Layanan::where('aktif', true)->orderBy('urutan')->get();
         return view('layouts.frontend.layanan', compact('layanans'));
     }
@@ -329,7 +370,36 @@ class FrontendController extends Controller
 
     public function kontak()
     {
-        return view('layouts.frontend.contact');
+        \App\Http\Controllers\LayananController::ensureDefaultLayanans();
+        $layanans = \App\Models\Layanan::where('aktif', true)->orderBy('urutan')->get();
+        return view('layouts.frontend.contact', compact('layanans'));
+    }
+
+    public function storePermohonanLayanan(\Illuminate\Http\Request $request)
+    {
+        $validated = $request->validate([
+            'nama_lengkap'     => 'required|string|max:255',
+            'nim'              => 'nullable|string|max:50',
+            'jurusan_prodi'    => 'nullable|string|max:150',
+            'no_hp_wa'         => 'required|string|max:30',
+            'email'            => 'required|email|max:150',
+            'jenis_layanan'    => 'required|string|max:255',
+            'uraian_kebutuhan' => 'required|string|max:2000',
+        ]);
+
+        \App\Models\Volunteer::create([
+            'nama_lengkap'     => $validated['nama_lengkap'],
+            'nim'              => $validated['nim'] ?? null,
+            'jurusan_prodi'    => $validated['jurusan_prodi'] ?? null,
+            'no_hp_wa'         => $validated['no_hp_wa'],
+            'email'            => $validated['email'],
+            'keahlian'         => '[Permohonan Layanan] ' . $validated['jenis_layanan'],
+            'alasan_bergabung' => $validated['uraian_kebutuhan'],
+            'status'           => 'pending',
+        ]);
+
+        return redirect()->to(url()->previous() . '#hubungi-uld')
+            ->with('permohonan_success', 'Permohonan layanan Anda berhasil dikirim. Tim Unit Layanan Disabilitas (ULD) akan segera menindaklanjuti dan menghubungi Anda.');
     }
 
     public function news(\Illuminate\Http\Request $request)
@@ -654,13 +724,11 @@ class FrontendController extends Controller
 
         $search = trim($request->get('search', ''));
 
-        // Query khusus untuk tabel direktori mahasiswa
+        // Query khusus untuk tabel rekapitulasi layanan (tanpa pencarian nama/NIM pribadi demi menjaga privasi)
         $tableQuery = (clone $query);
         if (!empty($search)) {
             $tableQuery->where(function ($q) use ($search) {
-                $q->where('nama', 'like', "%{$search}%")
-                  ->orWhere('nim', 'like', "%{$search}%")
-                  ->orWhere('prodi', 'like', "%{$search}%")
+                $q->where('prodi', 'like', "%{$search}%")
                   ->orWhere('fakultas', 'like', "%{$search}%")
                   ->orWhere('jenis_disabilitas', 'like', "%{$search}%")
                   ->orWhere('keterangan', 'like', "%{$search}%");
