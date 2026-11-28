@@ -254,6 +254,17 @@ class ThemeSetting extends Model
             } elseif (!in_array('layanan_utama', $savedKeys, true) || !in_array('tentang_uld', $savedKeys, true)) {
                 $setting->update(['sections_order' => static::defaultSections()]);
             }
+
+            try {
+                if (Schema::hasTable('layanans')) {
+                    $firstLayanan = \App\Models\Layanan::orderBy('urutan')->first();
+                    if ($firstLayanan && $firstLayanan->dasar_hukum !== 'Permendikbudristek 48/2023') {
+                        (new \Database\Seeders\LayananSeeder())->run();
+                    }
+                }
+            } catch (\Throwable $e) {
+                // Ignore if layanans table is not ready
+            }
         }
         return $setting;
     }

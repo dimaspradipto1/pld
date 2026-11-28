@@ -60,7 +60,7 @@
                   @endif
                 </div>
               </div>
-              <div class="layanan-card-desc mb-3" style="line-height: 1.65; text-align: justify;">
+              <div class="layanan-card-desc mb-3" style="line-height: 1.65; text-align: left;">
                 {!! $layanan->deskripsi !!}
               </div>
               @if(!empty($layanan->rincian))

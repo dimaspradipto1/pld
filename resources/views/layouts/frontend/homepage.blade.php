@@ -247,42 +247,60 @@
             $rincianItems = $l->rincian ? array_filter(array_map('trim', explode("\n", $l->rincian))) : [];
             $layananUrl = !empty($l->link) ? $l->link : route('homepage.layanan.detail', $l->id);
             $isExternal = !empty($l->link) && (str_starts_with($l->link, 'http://') || str_starts_with($l->link, 'https://'));
+            $badgeText = trim(strip_tags(html_entity_decode($l->dasar_hukum ?? 'Standar Layanan ULD')));
+            if (mb_strlen($badgeText) > 28) {
+                $fallbackBadges = [
+                    0 => 'Permendikbudristek 48/2023',
+                    1 => 'Standar PDDikti & SN-Dikti',
+                    2 => 'Standar Aksesibilitas Dikti',
+                    3 => 'UU 8/2016 & SOP ULD UIS',
+                ];
+                $badgeText = $fallbackBadges[$index] ?? \Illuminate\Support\Str::limit($badgeText, 26);
+            }
+            $cleanDesc = trim(strip_tags(html_entity_decode($l->deskripsi ?? '')));
           @endphp
           <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="{{ ($index + 1) * 100 }}">
-            <div class="prodi-card h-100 d-flex flex-column justify-content-between" style="padding: 28px 24px; border-radius: 20px;">
+            <div class="prodi-card h-100 d-flex flex-column justify-content-between" style="padding: 24px 20px; border-radius: 18px; border: 1px solid #DCE7F3; border-top: 4px solid #2563A6; background: #FFFFFF; box-shadow: 0 6px 20px rgba(23, 59, 101, 0.05); overflow: hidden;">
               <div>
-                <div class="d-flex align-items-center justify-content-between mb-3">
-                  <div class="d-inline-flex align-items-center justify-content-center rounded-3" style="width: 52px; height: 52px; background: #EAF2FA; color: #2563A6; font-size: 24px; border: 1px solid #D5E4F3;">
+                <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+                  <div class="d-inline-flex align-items-center justify-content-center rounded-3 flex-shrink-0" style="width: 44px; height: 44px; background: #EAF2FA; color: #2563A6; font-size: 20px; border: 1px solid #D5E4F3;">
                     <i class="bi {{ $l->icon ?: 'bi-person-raised-hand' }}"></i>
                   </div>
-                  @if($l->dasar_hukum)
-                    <span class="badge px-2 py-1" style="background: #E6F4F3; color: #168C83; font-size: 10.5px; font-weight: 700; border-radius: 6px; border: 1px solid #C7E8E5;">
-                      {{ $l->dasar_hukum }}
+                  @if($badgeText)
+                    <span class="d-inline-flex align-items-center px-2.5 py-1 text-truncate" style="max-width: calc(100% - 52px); background: #E6F4F3; color: #168C83; font-size: 10.5px; font-weight: 700; border-radius: 6px; border: 1px solid #C7E8E5; padding: 4px 9px; letter-spacing: 0.1px;">
+                      <i class="bi bi-patch-check-fill me-1" style="font-size: 10px;"></i>{{ $badgeText }}
                     </span>
                   @endif
                 </div>
 
-                <h3 class="prodi-title" style="font-size: 18.5px; color: #263238;">{{ $l->judul }}</h3>
-                <div class="small mb-3" style="color: #64748B; line-height: 1.65; text-align: justify;">
-                  {{ trim(strip_tags(html_entity_decode($l->deskripsi ?? ''))) }}
-                </div>
+                <h3 class="prodi-title mb-2" style="font-size: 16.5px; font-weight: 800; color: #173B65; line-height: 1.35; min-height: 44px;">
+                  {{ $l->judul }}
+                </h3>
+                <p class="mb-3" style="color: #64748B; font-size: 12.8px; line-height: 1.55; text-align: left; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; min-height: 59px;">
+                  {{ $cleanDesc }}
+                </p>
 
                 @if(!empty($rincianItems))
-                  <div class="prodi-subhead mb-2" style="font-size: 12.5px; color: #168C83;">
-                    <i class="bi bi-check2-square me-1"></i> Cakupan Layanan:
+                  <div class="p-2.5 rounded-3" style="background: #F8FAFC; border: 1px solid #E2E8F0; padding: 12px;">
+                    <div class="fw-bold mb-2 d-flex align-items-center" style="font-size: 11px; color: #168C83; text-transform: uppercase; letter-spacing: 0.4px;">
+                      <i class="bi bi-check2-square me-1.5" style="font-size: 12px;"></i> Cakupan Layanan
+                    </div>
+                    <ul class="prodi-list mb-0" style="display: flex; flex-direction: column; gap: 7px;">
+                      @foreach(array_slice($rincianItems, 0, 4) as $point)
+                        <li class="d-flex align-items-start gap-2" style="font-size: 12px; line-height: 1.4; color: #263238; margin: 0;">
+                          <i class="bi bi-check-circle-fill flex-shrink-0" style="color: #168C83; font-size: 11.5px; margin-top: 2px;"></i>
+                          <span>{{ \Illuminate\Support\Str::limit(trim(strip_tags(html_entity_decode($point))), 48) }}</span>
+                        </li>
+                      @endforeach
+                    </ul>
                   </div>
-                  <ul class="prodi-list mb-0">
-                    @foreach(array_slice($rincianItems, 0, 4) as $point)
-                      <li style="font-size: 12.5px;"><i class="bi bi-check-circle-fill" style="color: #168C83;"></i> {{ trim(strip_tags(html_entity_decode($point))) }}</li>
-                    @endforeach
-                  </ul>
                 @endif
               </div>
 
-              <div class="mt-4 pt-3 border-top">
-                <a href="{{ $layananUrl }}" @if($isExternal) target="_blank" rel="noopener noreferrer" @endif class="btn-primary-hero w-100 justify-content-center" style="font-size: 13px; padding: 10px 16px;">
+              <div class="mt-3 pt-3 border-top" style="border-color: #EBF1F8 !important;">
+                <a href="{{ $layananUrl }}" @if($isExternal) target="_blank" rel="noopener noreferrer" @endif class="btn-primary-hero w-100 justify-content-center" style="font-size: 12.5px; padding: 9px 14px; border-radius: 10px;">
                   <span>Detail Layanan</span>
-                  @if($isExternal)<i class="bi bi-box-arrow-up-right"></i>@else<i class="bi bi-arrow-right"></i>@endif
+                  @if($isExternal)<i class="bi bi-box-arrow-up-right" style="font-size: 12px;"></i>@else<i class="bi bi-arrow-right" style="font-size: 12px;"></i>@endif
                 </a>
               </div>
             </div>
