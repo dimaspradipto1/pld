@@ -63,7 +63,7 @@ class DosenDataTable extends DataTable
 
                 $btn .= '<form action="' . route('dosen.destroy', $d->id) . '"
                               method="POST" class="m-0"
-                              onsubmit="return confirm(\'Yakin ingin menghapus data dosen ini?\')">'
+                              data-confirm="Yakin ingin menghapus data dosen ini?">'
                         . csrf_field() . method_field('DELETE')
                         . '<button type="submit"
                                    class="btn btn-sm btn-danger"

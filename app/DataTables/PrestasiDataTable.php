@@ -82,7 +82,7 @@ class PrestasiDataTable extends DataTable
                 // Tombol Hapus
                 $btn .= '<form action="' . route('prestasi.destroy', $prestasi->id) . '"
                               method="POST" class="m-0"
-                              onsubmit="return confirm(\'Yakin ingin menghapus data prestasi mahasiswa ini?\')">'
+                              data-confirm="Yakin ingin menghapus data prestasi mahasiswa ini?">'
                         . csrf_field() . method_field('DELETE')
                         . '<button type="submit"
                                    class="btn btn-sm btn-danger"

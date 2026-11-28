@@ -79,7 +79,7 @@ class OrganisasiMahasiswaDataTable extends DataTable
 
                 $btn .= '<form action="' . route('organisasi-mahasiswa.destroy', $o->id) . '"
                               method="POST" class="m-0"
-                              onsubmit="return confirm(\'Yakin ingin menghapus data organisasi mahasiswa ini?\')">'
+                              data-confirm="Yakin ingin menghapus data organisasi mahasiswa ini?">'
                         . csrf_field() . method_field('DELETE')
                         . '<button type="submit"
                                    class="btn btn-sm btn-danger"

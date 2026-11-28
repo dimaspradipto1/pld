@@ -52,7 +52,7 @@ class FaqDataTable extends DataTable
                 // Tombol Hapus
                 $btn .= '<form action="' . route('faq.destroy', $faq->id) . '"
                               method="POST" class="m-0"
-                              onsubmit="return confirm(\'Yakin ingin menghapus FAQ ini?\')">'
+                              data-confirm="Yakin ingin menghapus FAQ ini?">'
                         . csrf_field() . method_field('DELETE')
                         . '<button type="submit"
                                    class="btn btn-sm btn-danger"

@@ -53,7 +53,7 @@ class FeatureDataTable extends DataTable
                 // Tombol Hapus
                 $btn .= '<form action="' . route('feature.destroy', $feature->id) . '"
                               method="POST" class="m-0"
-                              onsubmit="return confirm(\'Yakin ingin menghapus keunggulan ini?\')">'
+                              data-confirm="Yakin ingin menghapus keunggulan ini?">'
                         . csrf_field() . method_field('DELETE')
                         . '<button type="submit"
                                    class="btn btn-sm btn-danger"

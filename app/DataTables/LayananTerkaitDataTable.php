@@ -74,7 +74,7 @@ class LayananTerkaitDataTable extends DataTable
                          </a>';
                 $btn .= '<form action="' . route('layanan-terkait.destroy', $item->id) . '"
                                method="POST" class="m-0"
-                               onsubmit="return confirm(\'Yakin ingin menghapus layanan terkait ini?\')">'
+                               data-confirm="Yakin ingin menghapus layanan terkait ini?">'
                         . csrf_field() . method_field('DELETE')
                         . '<button type="submit"
                                    class="btn btn-sm"

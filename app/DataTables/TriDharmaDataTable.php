@@ -63,7 +63,7 @@ class TriDharmaDataTable extends DataTable
                 // Tombol Hapus
                 $btn .= '<form action="' . route('tridharma.destroy', $item->id) . '"
                               method="POST" class="m-0"
-                              onsubmit="return confirm(\'Yakin ingin menghapus item Tri Dharma ini?\')">'
+                              data-confirm="Yakin ingin menghapus item Tri Dharma ini?">'
                         . csrf_field() . method_field('DELETE')
                         . '<button type="submit"
                                    class="btn btn-sm btn-danger"

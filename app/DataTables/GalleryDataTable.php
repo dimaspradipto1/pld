@@ -57,7 +57,7 @@ class GalleryDataTable extends DataTable
                 // Tombol Hapus
                 $btn .= '<form action="' . route('gallery.destroy', $gallery->id) . '"
                               method="POST" class="m-0"
-                              onsubmit="return confirm(\'Yakin ingin menghapus foto ini?\')">'
+                              data-confirm="Yakin ingin menghapus foto ini?">'
                         . csrf_field() . method_field('DELETE')
                         . '<button type="submit"
                                    class="btn btn-sm btn-danger"

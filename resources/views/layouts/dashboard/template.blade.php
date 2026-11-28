@@ -114,11 +114,13 @@
         };
 
         // Intercept DataTables & Form Deletions with SweetAlert2
-        $(document).on('submit', 'form', function (e) {
-            const form = this;
-            const isDelete = $(form).find('input[name="_method"][value="DELETE"]').length > 0;
+        // Capture phase: runs BEFORE any inline onsubmit="return confirm(...)" so the native browser dialog never appears
+        document.addEventListener('submit', function (e) {
+            const form = e.target;
+            if (!(form instanceof HTMLFormElement)) return;
+            const isDelete = form.querySelector('input[name="_method"][value="DELETE"]') !== null;
             const onsubmitAttr = form.getAttribute('onsubmit') || '';
-            const hasConfirm = onsubmitAttr.includes('confirm');
+            const hasConfirm = form.hasAttribute('data-confirm') || onsubmitAttr.includes('confirm');
             
             if ((isDelete || hasConfirm) && !form.dataset.swalConfirmed) {
                 e.preventDefault();
@@ -127,9 +129,11 @@
                 let title = 'Apakah Anda yakin?';
                 let text = 'Data yang dihapus tidak dapat dikembalikan!';
 
-                // Extract custom message if present in onsubmit="return confirm('...')"
-                const match = onsubmitAttr.match(/confirm\(['"](.*?)['"]\)/);
-                if (match && match[1]) {
+                // Custom message from data-confirm="..." or legacy onsubmit="return confirm('...')"
+                const match = onsubmitAttr.match(/confirm\(\\?['"](.*?)\\?['"]\)/);
+                if (form.dataset.confirm) {
+                    title = form.dataset.confirm;
+                } else if (match && match[1]) {
                     title = match[1];
                 }
 
@@ -158,7 +162,33 @@
 
                 return false;
             }
-        });
+        }, true);
+
+        // Safety net: any remaining native window.confirm() inside inline click handlers is routed to SweetAlert2
+        document.addEventListener('click', function (e) {
+            const el = e.target.closest('[onclick*="confirm("]');
+            if (!el || el.dataset.swalConfirmed) return;
+            const m = (el.getAttribute('onclick') || '').match(/confirm\(\\?['"](.*?)\\?['"]\)/);
+            e.preventDefault();
+            e.stopImmediatePropagation();
+            Swal.fire({
+                title: (m && m[1]) || 'Apakah Anda yakin?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#dc3545',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: 'Ya, Lanjutkan',
+                cancelButtonText: 'Batal',
+                reverseButtons: true,
+                customClass: { popup: 'rounded-4 shadow-lg border-0' }
+            }).then((r) => {
+                if (r.isConfirmed) {
+                    el.dataset.swalConfirmed = 'true';
+                    el.setAttribute('onclick', (el.getAttribute('onclick') || '').replace(/(return\s+)?confirm\([^)]*\)\s*(&&)?/g, ''));
+                    el.click();
+                }
+            });
+        }, true);
     </script>
 
     <!-- TinyMCE CDN & Global Initialization -->

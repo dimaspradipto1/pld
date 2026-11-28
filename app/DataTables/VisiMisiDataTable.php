@@ -38,7 +38,7 @@ class VisiMisiDataTable extends DataTable
                          </a>';
                 $btn .= '<form action="' . route('visimisi.destroy', $visimisi->id) . '"
                               method="POST" class="m-0"
-                              onsubmit="return confirm(\'Yakin ingin menghapus data ini?\')">'
+                              data-confirm="Yakin ingin menghapus data ini?">'
                         . csrf_field() . method_field('DELETE')
                         . '<button type="submit"
                                    class="btn btn-sm btn-danger"

@@ -57,7 +57,7 @@ class ContactDataTable extends DataTable
                 // Tombol Hapus
                 $btn .= '<form action="' . route('contact.destroy', $contact->id) . '"
                               method="POST" class="m-0"
-                              onsubmit="return confirm(\'Yakin ingin menghapus kontak ini?\')">'
+                              data-confirm="Yakin ingin menghapus kontak ini?">'
                         . csrf_field() . method_field('DELETE')
                         . '<button type="submit"
                                    class="btn btn-sm btn-danger"

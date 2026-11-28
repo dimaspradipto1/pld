@@ -59,7 +59,7 @@ class BannerDataTable extends DataTable
                 // Tombol Hapus
                 $btn .= '<form action="' . route('banner.destroy', $banner->id) . '"
                               method="POST" class="m-0"
-                              onsubmit="return confirm(\'Yakin ingin menghapus banner ini?\')">'
+                              data-confirm="Yakin ingin menghapus banner ini?">'
                         . csrf_field() . method_field('DELETE')
                         . '<button type="submit"
                                    class="btn btn-sm btn-danger"

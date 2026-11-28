@@ -65,7 +65,7 @@ class ProfilDataTable extends DataTable
                 // Tombol Hapus
                 $btn .= '<form action="' . route('profil.destroy', $profil->id) . '"
                               method="POST" class="m-0"
-                              onsubmit="return confirm(\'Yakin ingin menghapus profil ini?\')">'
+                              data-confirm="Yakin ingin menghapus profil ini?">'
                         . csrf_field() . method_field('DELETE')
                         . '<button type="submit"
                                    class="btn btn-sm btn-danger"

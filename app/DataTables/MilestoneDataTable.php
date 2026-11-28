@@ -33,7 +33,7 @@ class MilestoneDataTable extends DataTable
 
                 $btn .= '<form action="' . route('milestone.destroy', $milestone->id) . '"
                               method="POST" class="m-0"
-                              onsubmit="return confirm(\'Yakin ingin menghapus milestone ini?\')">'
+                              data-confirm="Yakin ingin menghapus milestone ini?">'
                         . csrf_field() . method_field('DELETE')
                         . '<button type="submit"
                                    class="btn btn-sm btn-danger"

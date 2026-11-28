@@ -67,7 +67,7 @@ class NewsDataTable extends DataTable
                 // Tombol Hapus
                 $btn .= '<form action="' . route('news.destroy', $news->id) . '"
                               method="POST" class="m-0"
-                              onsubmit="return confirm(\'Yakin ingin menghapus berita ini?\')">'
+                              data-confirm="Yakin ingin menghapus berita ini?">'
                         . csrf_field() . method_field('DELETE')
                         . '<button type="submit"
                                    class="btn btn-sm btn-danger"

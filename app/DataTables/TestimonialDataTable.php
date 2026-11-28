@@ -77,7 +77,7 @@ class TestimonialDataTable extends DataTable
                 // Tombol Hapus
                 $btn .= '<form action="' . route('testimonial.destroy', $testimonial->id) . '"
                               method="POST" class="m-0"
-                              onsubmit="return confirm(\'Yakin ingin menghapus ulasan ini?\')">'
+                              data-confirm="Yakin ingin menghapus ulasan ini?">'
                         . csrf_field() . method_field('DELETE')
                         . '<button type="submit"
                                    class="btn btn-sm btn-danger"

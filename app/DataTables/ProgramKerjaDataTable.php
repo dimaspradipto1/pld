@@ -62,7 +62,7 @@ class ProgramKerjaDataTable extends DataTable
                          </a>';
                 $btn .= '<form action="' . route('program-kerja.destroy', $pk->id) . '"
                                method="POST" class="m-0"
-                               onsubmit="return confirm(\'Yakin ingin menghapus program kerja ini?\')">'
+                               data-confirm="Yakin ingin menghapus program kerja ini?">'
                         . csrf_field() . method_field('DELETE')
                         . '<button type="submit"
                                    class="btn btn-sm btn-danger"

@@ -69,7 +69,7 @@ class StatistikMahasiswaDataTable extends DataTable
                          </a>';
                 $btn .= '<form action="' . route('admin-statistik-mahasiswa.destroy', $mhs->id) . '"
                                method="POST" class="m-0"
-                               onsubmit="return confirm(\'Yakin ingin menghapus data mahasiswa ini?\')">'
+                               data-confirm="Yakin ingin menghapus data mahasiswa ini?">'
                         . csrf_field() . method_field('DELETE')
                         . '<button type="submit"
                                    class="btn btn-sm btn-danger"

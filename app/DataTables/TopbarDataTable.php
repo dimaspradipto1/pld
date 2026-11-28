@@ -73,7 +73,7 @@ class TopbarDataTable extends DataTable
 
                 $btn .= '<form action="' . route('topbar.destroy', $t->id) . '"
                               method="POST" class="m-0"
-                              onsubmit="return confirm(\'Yakin ingin menghapus pengaturan topbar ini?\')">'
+                              data-confirm="Yakin ingin menghapus pengaturan topbar ini?">'
                         . csrf_field() . method_field('DELETE')
                         . '<button type="submit"
                                    class="btn btn-sm btn-danger"

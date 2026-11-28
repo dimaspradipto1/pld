@@ -56,7 +56,7 @@ class KurikulumDataTable extends DataTable
 
                 $btn .= '<form action="' . route('kurikulum.destroy', $k->id) . '"
                               method="POST" class="m-0"
-                              onsubmit="return confirm(\'Yakin ingin menghapus matakuliah ini?\')">'
+                              data-confirm="Yakin ingin menghapus matakuliah ini?">'
                         . csrf_field() . method_field('DELETE')
                         . '<button type="submit"
                                    class="btn btn-sm btn-danger"

@@ -61,7 +61,7 @@ class UserDataTable extends DataTable
                 // Tombol Hapus
                 $btn .= '<form action="' . route('user.destroy', $user->id) . '"
                               method="POST" class="m-0"
-                              onsubmit="return confirm(\'Yakin ingin menghapus pengguna ini?\')">'
+                              data-confirm="Yakin ingin menghapus pengguna ini?">'
                         . csrf_field() . method_field('DELETE')
                         . '<button type="submit"
                                    class="btn btn-sm btn-danger"

@@ -64,7 +64,7 @@ class FacultyStatDataTable extends DataTable
                 // Tombol Hapus
                 $btn .= '<form action="' . route('faculty-stat.destroy', $stat->id) . '"
                               method="POST" class="m-0"
-                              onsubmit="return confirm(\'Yakin ingin menghapus data statistik ini?\')">'
+                              data-confirm="Yakin ingin menghapus data statistik ini?">'
                         . csrf_field() . method_field('DELETE')
                         . '<button type="submit"
                                    class="btn btn-sm btn-danger"
