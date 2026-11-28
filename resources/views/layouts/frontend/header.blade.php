@@ -92,9 +92,9 @@
           </ul>
         </li>
 
-        <!-- 8. Hubungi ULD -->
+        <!-- 8. Kontak -->
         <li class="nav-item">
-          <a href="{{ route('homepage.kontak') }}" class="nav-link nav-link-custom {{ request()->routeIs('homepage.kontak') ? 'active' : '' }}">Hubungi ULD</a>
+          <a href="{{ route('homepage.kontak') }}" class="nav-link nav-link-custom {{ request()->routeIs('homepage.kontak') ? 'active' : '' }}">Kontak</a>
         </li>
       </ul>
 
