@@ -90,8 +90,8 @@ class ThemeSetting extends Model
             ],
             [
                 'key' => 'profil_uld',
-                'name' => 'Bagian 3. Profil ULD',
-                'desc' => 'Sejarah pembentukan, Visi dan misi, Struktur organisasi, serta Tugas dan fungsi ULD',
+                'name' => 'Bagian 3. Profil',
+                'desc' => 'Sejarah pembentukan, Visi dan misi, serta Struktur organisasi ULD',
                 'icon' => 'bi-building-check',
                 'is_active' => true,
                 'order' => 4,

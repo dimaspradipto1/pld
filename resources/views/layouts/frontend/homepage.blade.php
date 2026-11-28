@@ -326,7 +326,6 @@
      - Sejarah pembentukan
      - Visi dan misi
      - Struktur organisasi
-     - Tugas dan fungsi
 ═══════════════════════════════════════════════ -->
 <section class="section-bg-sand py-5" id="profil-uld">
   <div class="container py-2">
@@ -335,14 +334,14 @@
       <h2 class="section-title">Profil &amp; Mandat <em>Unit Layanan Disabilitas</em></h2>
       <div class="divider-line centered"></div>
       <p class="section-desc mx-auto">
-        Landasan kelembagaan, arah kebijakan strategis, struktur koordinasi, serta tugas dan fungsi ULD Universitas Ibnu Sina sesuai standar nasional pendidikan tinggi inklusif.
+        Landasan sejarah pembentukan, arah kebijakan strategis, serta struktur koordinasi ULD Universitas Ibnu Sina sesuai standar nasional pendidikan tinggi inklusif.
       </p>
     </div>
 
-    <!-- 4 Kartu Pilar Profil ULD -->
+    <!-- 3 Kartu Pilar Profil ULD -->
     <div class="row g-4 mb-4">
       <!-- 1. Sejarah Pembentukan -->
-      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
         <div class="value-card h-100 d-flex flex-column justify-content-between p-4" style="border-top: 4px solid #173B65; border-radius: 18px;">
           <div>
             <div class="d-flex align-items-center justify-content-between mb-3">
@@ -365,7 +364,7 @@
       </div>
 
       <!-- 2. Visi dan Misi -->
-      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="200">
         <div class="value-card h-100 d-flex flex-column justify-content-between p-4" style="border-top: 4px solid #2563A6; border-radius: 18px;">
           <div>
             <div class="d-flex align-items-center justify-content-between mb-3">
@@ -388,7 +387,7 @@
       </div>
 
       <!-- 3. Struktur Organisasi -->
-      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
+      <div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
         <div class="value-card h-100 d-flex flex-column justify-content-between p-4" style="border-top: 4px solid #168C83; border-radius: 18px;">
           <div>
             <div class="d-flex align-items-center justify-content-between mb-3">
@@ -405,29 +404,6 @@
           <div class="pt-3 border-top" style="border-color: #EBF1F8 !important;">
             <a href="{{ route('homepage.struktur-organisasi') }}" class="fw-bold text-decoration-none small d-inline-flex align-items-center gap-1" style="color: #2563A6;">
               <span>Bagan Struktur ULD</span> <i class="bi bi-arrow-right"></i>
-            </a>
-          </div>
-        </div>
-      </div>
-
-      <!-- 4. Tugas dan Fungsi -->
-      <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
-        <div class="value-card h-100 d-flex flex-column justify-content-between p-4" style="border-top: 4px solid #F2C14E; border-radius: 18px;">
-          <div>
-            <div class="d-flex align-items-center justify-content-between mb-3">
-              <div class="value-icon-wrap mb-0" style="width: 48px; height: 48px; font-size: 22px; background: #FEF9EC; color: #173B65;">
-                <i class="bi bi-clipboard2-check-fill"></i>
-              </div>
-              <span class="badge" style="background: #FEF9EC; color: #173B65; font-size: 10.5px; font-weight: 700;">Permendikbud 48/2023</span>
-            </div>
-            <h4 class="fw-bold mb-2" style="font-size: 17px; color: #173B65;">Tugas dan Fungsi</h4>
-            <p class="mb-3" style="color: #64748B; font-size: 13px; line-height: 1.6; text-align: left;">
-              Melaksanakan asesmen kebutuhan, penyediaan akomodasi layak, pelatihan dosen &amp; tendik, pendampingan belajar, hingga fasilitasi karier inklusif.
-            </p>
-          </div>
-          <div class="pt-3 border-top" style="border-color: #EBF1F8 !important;">
-            <a href="{{ route('homepage.tentang') }}" class="fw-bold text-decoration-none small d-inline-flex align-items-center gap-1" style="color: #2563A6;">
-              <span>Rincian Tugas &amp; Fungsi</span> <i class="bi bi-arrow-right"></i>
             </a>
           </div>
         </div>

@@ -48,12 +48,12 @@
               </ul>
           </li>
 
-          <!-- Bagian 3. Profil ULD -->
+          <!-- Bagian 3. Profil -->
           <li class="nav-item">
-              <a class="nav-link {{ Route::is('milestone.*') || Route::is('visimisi.*') || Route::is('struktur-organisasi.*') || Route::is('about.*') || Route::is('feature.*') || Route::is('sambutan-dekan.*') ? '' : 'collapsed' }}" data-bs-target="#profil-nav" data-bs-toggle="collapse" href="#">
-                  <i class="bi bi-building-check"></i><span>3. Profil ULD</span><i class="bi bi-chevron-down ms-auto"></i>
+              <a class="nav-link {{ Route::is('milestone.*') || Route::is('visimisi.*') || Route::is('struktur-organisasi.*') || Route::is('sambutan-dekan.*') ? '' : 'collapsed' }}" data-bs-target="#profil-nav" data-bs-toggle="collapse" href="#">
+                  <i class="bi bi-building-check"></i><span>3. Profil</span><i class="bi bi-chevron-down ms-auto"></i>
               </a>
-              <ul id="profil-nav" class="nav-content collapse {{ Route::is('milestone.*') || Route::is('visimisi.*') || Route::is('struktur-organisasi.*') || Route::is('about.*') || Route::is('feature.*') || Route::is('sambutan-dekan.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
+              <ul id="profil-nav" class="nav-content collapse {{ Route::is('milestone.*') || Route::is('visimisi.*') || Route::is('struktur-organisasi.*') || Route::is('sambutan-dekan.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
                   <li>
                       <a href="{{ route('milestone.index') }}" class="{{ Route::is('milestone.*') ? 'active' : '' }}">
                           <i class="bi bi-circle"></i><span>Sejarah Pembentukan</span>
@@ -67,16 +67,6 @@
                   <li>
                       <a href="{{ route('struktur-organisasi.index') }}" class="{{ Route::is('struktur-organisasi.*') ? 'active' : '' }}">
                           <i class="bi bi-circle"></i><span>Struktur Organisasi</span>
-                      </a>
-                  </li>
-                  <li>
-                      <a href="{{ route('about.index') }}" class="{{ Route::is('about.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Tugas dan Fungsi (Profil)</span>
-                      </a>
-                  </li>
-                  <li>
-                      <a href="{{ route('feature.index') }}" class="{{ Route::is('feature.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Poin Tugas &amp; Fungsi</span>
                       </a>
                   </li>
                   <li>
