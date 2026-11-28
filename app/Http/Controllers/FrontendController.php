@@ -339,10 +339,15 @@ class FrontendController extends Controller
 
         $programKerjas = $query->orderBy('urutan')->orderBy('id')->paginate(9)->withQueryString();
         $totalPrograms = \App\Models\ProgramKerja::where('is_active', true)->count();
-        $categories = \App\Models\ProgramKerja::where('is_active', true)
+
+        $configuredCats = \App\Models\ProgramKerjaCategory::getList();
+        $usedCats = \App\Models\ProgramKerja::where('is_active', true)
             ->whereNotNull('kategori')
             ->distinct()
-            ->pluck('kategori');
+            ->pluck('kategori')
+            ->toArray();
+
+        $categories = collect(array_values(array_unique(array_merge($configuredCats, $usedCats))));
 
         return view('layouts.frontend.program-kerja', compact('programKerjas', 'totalPrograms', 'categories', 'selectedCat'));
     }
