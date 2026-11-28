@@ -2,13 +2,13 @@
      NAVBAR HEADER UTAMA — ULD / PLD UIS
 ═══════════════════════════════════════════════ -->
 <nav class="navbar navbar-expand-xl navbar-main">
-  <div class="container-fluid px-lg-3 px-xl-4">
+  <div class="container-fluid px-2 px-lg-3 px-xl-3">
     <!-- Logo PLD UIS -->
-    <a class="navbar-brand navbar-brand-custom me-2 me-xl-3" href="{{ route('homepage') }}">
-      <img src="{{ $themeSetting?->logo_url ?? asset('assets/img/logouis.png') }}" alt="{{ $themeSetting?->header_title ?: 'Logo ULD UIS' }}" class="brand-logo-img" style="height: 46px; max-height: 46px; width: auto; object-fit: contain;">
+    <a class="navbar-brand navbar-brand-custom me-2 flex-shrink-0" href="{{ route('homepage') }}">
+      <img src="{{ $themeSetting?->logo_url ?? asset('assets/img/logouis.png') }}" alt="{{ $themeSetting?->header_title ?: 'Logo ULD UIS' }}" class="brand-logo-img" style="height: 40px; max-height: 40px; width: auto; object-fit: contain;">
       <div class="d-flex flex-column ms-2 justify-content-center">
-        <span class="brand-title-main" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 15px; line-height: 1.15; letter-spacing: 0.4px;">{{ $themeSetting?->header_title ?: 'PUSAT LAYANAN DISABILITAS' }}</span>
-        <span class="brand-subtitle-main" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 10.5px; line-height: 1.2; letter-spacing: 0.3px;">{{ $themeSetting?->header_subtitle ?: 'UNIVERSITAS IBNU SINA' }}</span>
+        <span class="brand-title-main" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 13px; line-height: 1.15; letter-spacing: 0.3px;">{{ $themeSetting?->header_title ?: 'PUSAT LAYANAN DISABILITAS' }}</span>
+        <span class="brand-subtitle-main" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 9.5px; line-height: 1.2; letter-spacing: 0.25px;">{{ $themeSetting?->header_subtitle ?: 'UNIVERSITAS IBNU SINA' }}</span>
       </div>
     </a>
 
@@ -17,7 +17,7 @@
     </button>
 
     <div class="collapse navbar-collapse" id="navMain">
-      <ul class="navbar-nav mx-auto gap-1 align-items-center">
+      <ul class="navbar-nav mx-auto align-items-center" style="gap: 2px;">
         <!-- 1. Beranda -->
         <li class="nav-item">
           <a href="{{ route('homepage') }}" class="nav-link nav-link-custom {{ request()->routeIs('homepage') ? 'active' : '' }}">Beranda</a>
