@@ -1008,7 +1008,7 @@
               </div>
 
               <div class="col-md-6">
-                <label class="form-label fw-semibold small" style="color: #263238;">Nomor Telepon / WhatsApp <span class="text-danger">*</span></label>
+                <label class="form-label fw-semibold small" style="color: #263238;">Nomor WhatsApp <span class="text-danger">*</span></label>
                 <input type="tel" name="no_hp_wa" class="form-control" placeholder="Contoh: 081234567890" value="{{ old('no_hp_wa') }}" required style="border-color: #D5E4F3; border-radius: 10px;">
               </div>
 
