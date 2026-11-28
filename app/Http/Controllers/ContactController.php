@@ -38,13 +38,27 @@ class ContactController extends Controller
         return view('pages.contact.index', compact('contact'));
     }
 
+    private function resolveMapValue(ContactRequest $request, ?string $currentMap = null): ?string
+    {
+        if ($request->filled('map_b64')) {
+            $decoded = base64_decode((string) $request->input('map_b64'), true);
+            if ($decoded !== false) {
+                return $decoded;
+            }
+        }
+        if ($request->has('map')) {
+            return $request->input('map');
+        }
+        return $currentMap;
+    }
+
     public function store(ContactRequest $request): RedirectResponse
     {
         $contact = $this->currentContact();
         $contact->update([
             'latitude'  => $request->latitude,
             'longitude' => $request->longitude,
-            'map'       => $request->map,
+            'map'       => $this->resolveMapValue($request, $contact->map),
             'no_wa'     => $request->no_wa,
             'email'     => $request->email,
             'alamat'    => $request->alamat,
@@ -65,7 +79,7 @@ class ContactController extends Controller
         $contact->update([
             'latitude'  => $request->latitude,
             'longitude' => $request->longitude,
-            'map'       => $request->map,
+            'map'       => $this->resolveMapValue($request, $contact->map),
             'no_wa'     => $request->no_wa,
             'email'     => $request->email,
             'alamat'    => $request->alamat,

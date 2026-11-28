@@ -41,9 +41,9 @@
                 <span class="badge" style="background: #173B65; color: #ffffff; font-size: 11px;">Sinkron Beranda &amp; Footer</span>
             </div>
             <div class="card-body pt-4">
-                <form action="{{ route('contact.update', $contact->id) }}" method="POST">
+                <form id="contactForm" action="{{ route('contact.store') }}" method="POST">
                     @csrf
-                    @method('PUT')
+                    <input type="hidden" name="map_b64" id="map_b64" value="">
 
                     <div class="row g-3">
                         {{-- No WhatsApp --}}
@@ -184,4 +184,22 @@
         </div>
     </div>
 </div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+    const form = document.getElementById('contactForm');
+    const mapTextarea = document.getElementById('map');
+    const mapB64Input = document.getElementById('map_b64');
+
+    if (form && mapTextarea && mapB64Input) {
+        form.addEventListener('submit', function () {
+            const rawVal = mapTextarea.value || '';
+            if (rawVal.trim() !== '') {
+                mapB64Input.value = btoa(unescape(encodeURIComponent(rawVal)));
+                mapTextarea.value = '';
+            }
+        });
+    }
+});
+</script>
 @endsection
