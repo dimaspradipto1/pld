@@ -105,7 +105,7 @@
                         <ol class="small text-muted mb-2 ps-3">
                             <li>Unduh template Excel resmi terlebih dahulu agar susunan kolom sesuai.</li>
                             <li>Kolom bertanda (*) Nama, Jenis Kelamin (L/P), Jenis Disabilitas, Fakultas, Prodi, Angkatan, dan Status wajib diisi.</li>
-                            <li>File yang didukung: <code>.xlsx</code>, <code>.xls</code>, atau <code>.csv</code> (Maks. 10MB).</li>
+                            <li>File yang didukung: <code>.xlsx</code>, <code>.xls</code>, atau <code>.csv</code> (Maks. 20 MB).</li>
                         </ol>
                         <a href="{{ route('admin-statistik-mahasiswa.download-template') }}" class="btn btn-sm btn-outline-success fw-semibold">
                             <i class="bi bi-download me-1"></i> Download Template Excel (.xlsx)

@@ -157,7 +157,7 @@
                                onchange="previewImage(this)">
                         <div class="form-text">
                             <i class="bi bi-info-circle me-1"></i>
-                            Foto gedung/kampus untuk tampil di sisi kanan section. Format: JPG, PNG, WebP. Maks 2MB.
+                            Foto gedung/kampus untuk tampil di sisi kanan section. Format: JPG, PNG, WebP. Maks 20 MB.
                             Resolusi disarankan: 600 × 400 px.
                         </div>
                         @error('image')

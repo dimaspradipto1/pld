@@ -190,7 +190,7 @@
                                accept="image/*"
                                onchange="previewThumbnail(this)"
                                required>
-                        <div class="form-text text-muted">Format: JPG, JPEG, PNG, WebP. Maks: 5 MB.</div>
+                        <div class="form-text text-muted">Format: JPG, JPEG, PNG, WebP. Maks: 20 MB.</div>
                         @error('thumbnail')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -223,7 +223,7 @@
                                multiple
                                accept="image/*"
                                onchange="previewGallery(this)">
-                        <div class="form-text text-muted">Format: JPG, JPEG, PNG, WebP. Maks: 5 MB per gambar.</div>
+                        <div class="form-text text-muted">Format: JPG, JPEG, PNG, WebP. Maks: 20 MB per gambar.</div>
                         @error('gallery')
                             <div class="invalid-feedback d-block">{{ $message }}</div>
                         @enderror

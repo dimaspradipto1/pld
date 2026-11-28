@@ -67,7 +67,7 @@ class LayananTerkaitController extends Controller
             'nama'      => ['required', 'string', 'max:255'],
             'deskripsi' => ['nullable', 'string', 'max:1000'],
             'url'       => ['required', 'string', 'max:500'],
-            'logo'      => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,svg', 'max:2048'],
+            'logo'      => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,svg', 'max:20480'],
             'icon'      => ['nullable', 'string', 'max:100'],
             'urutan'    => ['nullable', 'integer', 'min:0'],
             'is_active' => ['nullable', 'boolean'],
@@ -75,7 +75,7 @@ class LayananTerkaitController extends Controller
             'nama.required' => 'Nama Layanan wajib diisi.',
             'url.required'  => 'Tautan / URL wajib diisi.',
             'logo.mimes'    => 'Logo harus berupa file bertipe: jpg, jpeg, png, webp, atau svg.',
-            'logo.max'      => 'Ukuran file logo maksimal 2MB.',
+            'logo.max'      => 'Ukuran file logo maksimal 20 MB.',
         ]);
 
         $url = trim($validated['url']);
@@ -124,7 +124,7 @@ class LayananTerkaitController extends Controller
             'nama'      => ['required', 'string', 'max:255'],
             'deskripsi' => ['nullable', 'string', 'max:1000'],
             'url'       => ['required', 'string', 'max:500'],
-            'logo'      => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,svg', 'max:2048'],
+            'logo'      => ['nullable', 'file', 'mimes:jpg,jpeg,png,webp,svg', 'max:20480'],
             'icon'      => ['nullable', 'string', 'max:100'],
             'urutan'    => ['nullable', 'integer', 'min:0'],
             'is_active' => ['nullable', 'boolean'],
@@ -132,7 +132,7 @@ class LayananTerkaitController extends Controller
             'nama.required' => 'Nama Layanan wajib diisi.',
             'url.required'  => 'Tautan / URL wajib diisi.',
             'logo.mimes'    => 'Logo harus berupa file bertipe: jpg, jpeg, png, webp, atau svg.',
-            'logo.max'      => 'Ukuran file logo maksimal 2MB.',
+            'logo.max'      => 'Ukuran file logo maksimal 20 MB.',
         ]);
 
         $url = trim($validated['url']);

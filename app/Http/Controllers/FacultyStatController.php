@@ -34,7 +34,7 @@ class FacultyStatController extends Controller
     {
         $validated = $request->validate([
             'title'           => ['required', 'string', 'max:255'],
-            'image'           => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'image'           => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:20480'],
             'jumlah_prodi'    => ['required', 'integer', 'min:0'],
             'total_mahasiswa' => ['required', 'integer', 'min:0'],
             'total_dosen'     => ['required', 'integer', 'min:0'],
@@ -43,7 +43,7 @@ class FacultyStatController extends Controller
         ], [
             'title.required'           => 'Judul section wajib diisi.',
             'image.image'              => 'File harus berupa gambar.',
-            'image.max'                => 'Ukuran gambar maksimal 2MB.',
+            'image.max'                => 'Ukuran gambar maksimal 20 MB.',
             'jumlah_prodi.required'    => 'Jumlah Program Studi wajib diisi.',
             'total_mahasiswa.required' => 'Total Mahasiswa wajib diisi.',
             'total_dosen.required'     => 'Total Dosen wajib diisi.',
@@ -85,7 +85,7 @@ class FacultyStatController extends Controller
     {
         $validated = $request->validate([
             'title'           => ['required', 'string', 'max:255'],
-            'image'           => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:2048'],
+            'image'           => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:20480'],
             'jumlah_prodi'    => ['required', 'integer', 'min:0'],
             'total_mahasiswa' => ['required', 'integer', 'min:0'],
             'total_dosen'     => ['required', 'integer', 'min:0'],
@@ -94,7 +94,7 @@ class FacultyStatController extends Controller
         ], [
             'title.required'           => 'Judul section wajib diisi.',
             'image.image'              => 'File harus berupa gambar.',
-            'image.max'                => 'Ukuran gambar maksimal 2MB.',
+            'image.max'                => 'Ukuran gambar maksimal 20 MB.',
             'jumlah_prodi.required'    => 'Jumlah Program Studi wajib diisi.',
             'total_mahasiswa.required' => 'Total Mahasiswa wajib diisi.',
             'total_dosen.required'     => 'Total Dosen wajib diisi.',

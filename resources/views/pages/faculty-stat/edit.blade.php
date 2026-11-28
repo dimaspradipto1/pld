@@ -171,7 +171,7 @@
                                onchange="previewImage(this)">
                         <div class="form-text">
                             <i class="bi bi-info-circle me-1"></i>
-                            Upload gambar baru untuk mengganti gambar lama. Format: JPG, PNG, WebP. Maks 2MB.
+                            Upload gambar baru untuk mengganti gambar lama. Format: JPG, PNG, WebP. Maks 20 MB.
                         </div>
                         @error('image')
                             <div class="invalid-feedback">{{ $message }}</div>
