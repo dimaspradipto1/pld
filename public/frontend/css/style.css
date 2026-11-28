@@ -4602,3 +4602,70 @@
     line-height: 1.75;
     padding: 20px 24px;
   }
+
+/* ============================================================================
+   14. GLOBAL DARK SURFACE & HERO CONTRAST ENFORCEMENT (PA PALETTE)
+   Ensures all headings, subtitles, accents, and badges on dark navy containers
+   remain 100% bright, legible, and accessible (WCAG 2.1 AA/AAA).
+   ============================================================================ */
+.text-white h1, .text-white h2, .text-white h3, .text-white h4, .text-white h5, .text-white h6,
+[style*="obsidian-dark"] h1, [style*="obsidian-dark"] h2, [style*="obsidian-dark"] h3, [style*="obsidian-dark"] h4, [style*="obsidian-dark"] h5, [style*="obsidian-dark"] h6,
+[style*="#173B65"] h1, [style*="#173B65"] h2, [style*="#173B65"] h3, [style*="#173B65"] h4, [style*="#173B65"] h5, [style*="#173B65"] h6,
+[style*="#0F2947"] h1, [style*="#0F2947"] h2, [style*="#0F2947"] h3, [style*="#0F2947"] h4, [style*="#0F2947"] h5, [style*="#0F2947"] h6,
+[style*="color: white"] h1, [style*="color: white"] h2, [style*="color: white"] h3, [style*="color: white"] h4, [style*="color: white"] h5, [style*="color: white"] h6,
+[style*="color: #fff"] h1, [style*="color: #fff"] h2, [style*="color: #fff"] h3, [style*="color: #fff"] h4, [style*="color: #fff"] h5, [style*="color: #fff"] h6,
+[style*="color: #FFFFFF"] h1, [style*="color: #FFFFFF"] h2, [style*="color: #FFFFFF"] h3, [style*="color: #FFFFFF"] h4, [style*="color: #FFFFFF"] h5, [style*="color: #FFFFFF"] h6,
+.news-hero h1, .article-hero h1, .ormawa-hero h1, .prestasi-hero h1, .detail-hero h1,
+.layanan-hero h1, .galeri-hero h1, .stats-hero h1, .akademik-hero h1, .kurikulum-hero h1,
+.dosen-hero h1, .dekan-hero h1, .sejarah-hero h1, .visimisi-hero h1, .about-hero h1,
+.program-hero h1, .volunteer-hero h1, .contact-hero h1, .faq-hero h1, .rating-score-box h4 {
+  color: #FFFFFF !important;
+}
+
+.text-white .text-white-50,
+[style*="obsidian-dark"] .text-white-50,
+[style*="#173B65"] .text-white-50,
+[style*="#0F2947"] .text-white-50,
+[style*="color: white"] .text-white-50,
+[style*="color: #FFFFFF"] .text-white-50,
+.rating-score-box .text-white-50 {
+  color: rgba(255, 255, 255, 0.88) !important;
+}
+
+.news-hero-title em,
+.layanan-hero-title em,
+.galeri-hero-title em,
+.stats-hero-title em,
+.dekan-hero-title em,
+.sejarah-hero-title em,
+.visimisi-hero-title em,
+.about-hero-title em,
+.program-hero-title em,
+.volunteer-hero-title em,
+.contact-hero-title em,
+.faq-hero-title em {
+  color: #F2C14E !important;
+}
+
+.breadcrumb-custom {
+  color: rgba(255, 255, 255, 0.78) !important;
+}
+.breadcrumb-custom a {
+  color: rgba(255, 255, 255, 0.92) !important;
+}
+.breadcrumb-custom a:hover,
+.breadcrumb-custom .active {
+  color: #F2C14E !important;
+}
+
+.article-meta-badge,
+.news-gallery-badge {
+  color: #F2C14E !important;
+  border-color: rgba(242, 193, 78, 0.45) !important;
+}
+
+.prestasi-rank-badge,
+.btn-ormawa-detail:hover {
+  color: #173B65 !important;
+}
+

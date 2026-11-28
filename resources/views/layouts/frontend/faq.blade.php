@@ -75,9 +75,9 @@
           @endif
         </div>
 
-        <div class="card border-0 shadow-sm p-4 text-center mt-5" style="border-radius: 20px; background: var(--obsidian-dark); color: white;">
-          <h4 class="fw-bold mb-2">Masih Memiliki Pertanyaan Lain?</h4>
-          <p class="text-white-50 small mb-3">Tim Pusat Layanan Disabilitas UIS siap membantu menjawab segala pertanyaan Anda.</p>
+        <div class="card border-0 shadow-sm p-4 text-center mt-5 text-white" style="border-radius: 20px; background: var(--obsidian-dark); color: #FFFFFF;">
+          <h4 class="fw-bold text-white mb-2" style="color: #FFFFFF !important;">Masih Memiliki Pertanyaan Lain?</h4>
+          <p class="small mb-3" style="color: rgba(255, 255, 255, 0.9) !important;">Tim Pusat Layanan Disabilitas UIS siap membantu menjawab segala pertanyaan Anda.</p>
           <div class="d-flex justify-content-center gap-3">
             @if(!empty($cleanWa))
               <a href="https://wa.me/{{ $cleanWa }}" target="_blank" class="btn-primary-hero">

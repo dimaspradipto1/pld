@@ -207,9 +207,9 @@
 
         {{-- Banner PMB Mini --}}
         <div class="sidebar-box text-white" style="background: var(--obsidian-dark); border: 2px solid var(--pld-purple);">
-          <span class="badge mb-2" style="background: var(--pld-orange); color:#ffffff; font-weight:800;">PMB 2026/2027</span>
-          <h5 class="fw-bold mb-2">Ingin Kuliah di PLD UIS?</h5>
-          <p class="text-white-50 small mb-3">Tersedia Program Studi S2 Kesehatan Masyarakat, S1 K3, dan S1 Kesehatan Lingkungan.</p>
+          <span class="badge mb-2" style="background: #F2C14E; color:#173B65; font-weight:800;">PMB 2026/2027</span>
+          <h5 class="fw-bold text-white mb-2" style="color: #FFFFFF !important;">Ingin Kuliah di PLD UIS?</h5>
+          <p class="small mb-3" style="color: rgba(255, 255, 255, 0.9) !important;">Tersedia layanan pendampingan dan akomodasi inklusif di seluruh Program Studi Universitas Ibnu Sina.</p>
           <a href="{{ route('homepage.kontak') }}" class="btn-primary-hero w-100 justify-content-center" style="font-size:13px; padding:9px 14px;">
             Daftar Sekarang <i class="bi bi-arrow-right"></i>
           </a>
