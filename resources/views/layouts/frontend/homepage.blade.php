@@ -120,7 +120,7 @@
       <!-- Kolom Kiri: Pengantar Tentang ULD UIS -->
       <div class="col-lg-7" data-aos="fade-right">
         <div class="section-label"><i class="bi bi-universal-access-circle"></i> Tentang Kami</div>
-        <h2 class="section-title mb-2">Tentang ULD <em>Universitas Ibnu Sina</em></h2>
+        <h2 class="section-title mb-2">{{ !empty($about?->judul_profil) ? $about->judul_profil : 'Tentang ULD Universitas Ibnu Sina' }}</h2>
         <div class="divider-line mb-3"></div>
         <p class="mb-3" style="color: #263238; font-size: 15px; line-height: 1.8; font-weight: 500;">
           {{ !empty($about?->deskripsi_profil_1) ? strip_tags($about->deskripsi_profil_1) : 'Unit Layanan Disabilitas (ULD) Universitas Ibnu Sina adalah unit khusus yang berkomitmen mewujudkan ekosistem pendidikan tinggi yang inklusif, ramah, aksesibel, dan berkeadilan bagi seluruh sivitas akademika penyandang disabilitas.' }}
@@ -338,6 +338,13 @@
       </p>
     </div>
 
+    @php
+      $homeSejarahSetting = \App\Models\SejarahSetting::current();
+      $homeStrukturSetting = $struktur ?? \App\Models\StrukturOrganisasi::current();
+      $homeVisiText = (isset($visiMisis['visi']) && $visiMisis['visi']->count() > 0)
+          ? $visiMisis['visi']->first()->isi
+          : ($about->visi ?? 'Menjadi Unit Layanan Disabilitas perguruan tinggi yang unggul, adaptif, dan berdaya saing nasional dalam mewujudkan ekosistem akademik inklusif berlandaskan kesetaraan, kemandirian, dan integritas.');
+    @endphp
     <!-- 3 Kartu Pilar Profil ULD -->
     <div class="row g-4 mb-4">
       <!-- 1. Sejarah Pembentukan -->
@@ -348,11 +355,11 @@
               <div class="value-icon-wrap mb-0" style="width: 48px; height: 48px; font-size: 22px; background: #EAF2FA; color: #173B65;">
                 <i class="bi bi-hourglass-split"></i>
               </div>
-              <span class="badge" style="background: #EAF2FA; color: #173B65; font-size: 10.5px; font-weight: 700;">Mandat Institusi</span>
+              <span class="badge" style="background: #EAF2FA; color: #173B65; font-size: 10.5px; font-weight: 700;">{{ $homeSejarahSetting->label_seksi ?: 'Mandat Institusi' }}</span>
             </div>
             <h4 class="fw-bold mb-2" style="font-size: 17px; color: #173B65;">Sejarah Pembentukan</h4>
-            <p class="mb-3" style="color: #64748B; font-size: 13px; line-height: 1.6; text-align: left;">
-              Tonggak pendirian ULD Universitas Ibnu Sina sebagai unit pelaksana mandat UU No. 8/2016 dan Permendikbudristek No. 48/2023 di lingkungan pendidikan tinggi.
+            <p class="mb-3" style="color: #64748B; font-size: 13px; line-height: 1.6; text-align: left; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
+              {{ trim(strip_tags(html_entity_decode($homeSejarahSetting->paragraf_1 ?: 'Tonggak pendirian ULD Universitas Ibnu Sina sebagai unit pelaksana mandat UU No. 8/2016 dan Permendikbudristek No. 48/2023 di lingkungan pendidikan tinggi.'))) }}
             </p>
           </div>
           <div class="pt-3 border-top" style="border-color: #EBF1F8 !important;">
@@ -374,8 +381,8 @@
               <span class="badge" style="background: #EAF2FA; color: #2563A6; font-size: 10.5px; font-weight: 700;">Arah Strategis</span>
             </div>
             <h4 class="fw-bold mb-2" style="font-size: 17px; color: #173B65;">Visi dan Misi</h4>
-            <p class="mb-3" style="color: #64748B; font-size: 13px; line-height: 1.6; text-align: left;">
-              Menjadi ULD unggul dan adaptif dalam mewujudkan ekosistem akademik inklusif, aksesibel, bebas stigma, serta berdaya saing nasional.
+            <p class="mb-3" style="color: #64748B; font-size: 13px; line-height: 1.6; text-align: left; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
+              {{ trim(strip_tags(html_entity_decode($homeVisiText))) }}
             </p>
           </div>
           <div class="pt-3 border-top" style="border-color: #EBF1F8 !important;">
@@ -397,8 +404,8 @@
               <span class="badge" style="background: #E6F4F3; color: #168C83; font-size: 10.5px; font-weight: 700;">Koordinasi Unit</span>
             </div>
             <h4 class="fw-bold mb-2" style="font-size: 17px; color: #173B65;">Struktur Organisasi</h4>
-            <p class="mb-3" style="color: #64748B; font-size: 13px; line-height: 1.6; text-align: left;">
-              Sinergi pimpinan ULD bersama koordinator layanan akademik, teknologi adaptif, konseling &amp; advokasi, serta relawan mahasiswa (*Inclusive Buddy*).
+            <p class="mb-3" style="color: #64748B; font-size: 13px; line-height: 1.6; text-align: left; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
+              {{ trim(strip_tags(html_entity_decode($homeStrukturSetting->deskripsi ?: 'Sinergi pimpinan ULD bersama koordinator layanan akademik, teknologi adaptif, konseling & advokasi, serta relawan mahasiswa (Inclusive Buddy).'))) }}
             </p>
           </div>
           <div class="pt-3 border-top" style="border-color: #EBF1F8 !important;">

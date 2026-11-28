@@ -12,29 +12,31 @@ class StrukturOrganisasiController extends Controller
 {
     public function index(): View
     {
-        $struktur = StrukturOrganisasi::first();
+        $struktur = StrukturOrganisasi::current();
         return view('pages.struktur-organisasi.index', compact('struktur'));
     }
 
     public function store(StrukturOrganisasiRequest $request): RedirectResponse
     {
-        $struktur = StrukturOrganisasi::first() ?? new StrukturOrganisasi();
+        $struktur = StrukturOrganisasi::current();
+
+        $struktur->judul = $request->input('judul', $struktur->judul);
+        $struktur->deskripsi = $request->input('deskripsi', $struktur->deskripsi);
 
         if ($request->hasFile('url_struktur')) {
-            // Delete old file if exists
             if ($struktur->url_struktur) {
                 Storage::disk('public')->delete(str_replace('storage/', '', $struktur->url_struktur));
             }
 
-            // Upload new file
             $path = $request->file('url_struktur')->store('struktur-organisasi', 'public');
             $struktur->url_struktur = 'storage/' . $path;
-            $struktur->save();
         }
 
-        alert()->success('Berhasil!', 'Struktur organisasi berhasil diperbarui.');
+        $struktur->save();
 
-        return redirect()->route('struktur-organisasi.index');
+        return redirect()
+            ->route('struktur-organisasi.index')
+            ->with('success', 'Data & bagan Struktur Organisasi berhasil diperbarui.');
     }
 
     public function destroy(StrukturOrganisasi $strukturOrganisasi): RedirectResponse
@@ -42,10 +44,10 @@ class StrukturOrganisasiController extends Controller
         if ($strukturOrganisasi->url_struktur) {
             Storage::disk('public')->delete(str_replace('storage/', '', $strukturOrganisasi->url_struktur));
         }
-        $strukturOrganisasi->delete();
+        $strukturOrganisasi->update(['url_struktur' => null]);
 
-        alert()->success('Berhasil!', 'Struktur organisasi berhasil dihapus.');
-
-        return redirect()->route('struktur-organisasi.index');
+        return redirect()
+            ->route('struktur-organisasi.index')
+            ->with('success', 'Gambar struktur organisasi berhasil dihapus.');
     }
 }

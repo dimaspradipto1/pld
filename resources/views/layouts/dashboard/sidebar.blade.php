@@ -29,6 +29,25 @@
               </a>
           </li>
 
+          <!-- Tentang ULD & Sambutan (Bawah Hero) -->
+          <li class="nav-item">
+              <a class="nav-link {{ Route::is('about.*') || Route::is('sambutan-dekan.*') ? '' : 'collapsed' }}" data-bs-target="#tentang-uld-nav" data-bs-toggle="collapse" href="#">
+                  <i class="bi bi-info-circle"></i><span>Tentang ULD &amp; Sambutan</span><i class="bi bi-chevron-down ms-auto"></i>
+              </a>
+              <ul id="tentang-uld-nav" class="nav-content collapse {{ Route::is('about.*') || Route::is('sambutan-dekan.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
+                  <li>
+                      <a href="{{ route('about.index') }}" class="{{ Route::is('about.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Tentang ULD UIS</span>
+                      </a>
+                  </li>
+                  <li>
+                      <a href="{{ route('sambutan-dekan.index') }}" class="{{ Route::is('sambutan-dekan.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Sambutan Pimpinan ULD</span>
+                      </a>
+                  </li>
+              </ul>
+          </li>
+
           <!-- Bagian 2. Layanan Utama -->
           <li class="nav-item">
               <a class="nav-link {{ Route::is('layanan.*') || Route::is('volunteer.*') ? '' : 'collapsed' }}" data-bs-target="#layanan-nav" data-bs-toggle="collapse" href="#">
@@ -50,10 +69,10 @@
 
           <!-- Bagian 3. Profil -->
           <li class="nav-item">
-              <a class="nav-link {{ Route::is('milestone.*') || Route::is('visimisi.*') || Route::is('struktur-organisasi.*') || Route::is('sambutan-dekan.*') ? '' : 'collapsed' }}" data-bs-target="#profil-nav" data-bs-toggle="collapse" href="#">
+              <a class="nav-link {{ Route::is('milestone.*') || Route::is('visimisi.*') || Route::is('struktur-organisasi.*') ? '' : 'collapsed' }}" data-bs-target="#profil-nav" data-bs-toggle="collapse" href="#">
                   <i class="bi bi-building-check"></i><span>3. Profil</span><i class="bi bi-chevron-down ms-auto"></i>
               </a>
-              <ul id="profil-nav" class="nav-content collapse {{ Route::is('milestone.*') || Route::is('visimisi.*') || Route::is('struktur-organisasi.*') || Route::is('sambutan-dekan.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
+              <ul id="profil-nav" class="nav-content collapse {{ Route::is('milestone.*') || Route::is('visimisi.*') || Route::is('struktur-organisasi.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
                   <li>
                       <a href="{{ route('milestone.index') }}" class="{{ Route::is('milestone.*') ? 'active' : '' }}">
                           <i class="bi bi-circle"></i><span>Sejarah Pembentukan</span>
@@ -67,11 +86,6 @@
                   <li>
                       <a href="{{ route('struktur-organisasi.index') }}" class="{{ Route::is('struktur-organisasi.*') ? 'active' : '' }}">
                           <i class="bi bi-circle"></i><span>Struktur Organisasi</span>
-                      </a>
-                  </li>
-                  <li>
-                      <a href="{{ route('sambutan-dekan.index') }}" class="{{ Route::is('sambutan-dekan.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Sambutan Pimpinan ULD</span>
                       </a>
                   </li>
               </ul>

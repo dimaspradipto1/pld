@@ -30,14 +30,17 @@
 <!-- ═══════════════════════════════════════════════
      STRUKTUR ORGANISASI SECTION
 ═══════════════════════════════════════════════ -->
+@php
+  $struktur = $struktur ?? \App\Models\StrukturOrganisasi::current();
+@endphp
 <section class="section-bg-sand">
   <div class="container">
     <div class="text-center mb-5" data-aos="fade-up">
-      <div class="section-label mx-auto">Tata Kelola Unit PLD</div>
-      <h2 class="section-title">Bagan <em>Kepemimpinan &amp; Organisasi</em> PLD UIS</h2>
+      <div class="section-label mx-auto">Tata Kelola Unit Layanan Disabilitas</div>
+      <h2 class="section-title">{{ $struktur->judul ?: 'Bagan Kepemimpinan & Organisasi ULD UIS' }}</h2>
       <div class="divider-line centered"></div>
       <p class="section-desc mx-auto">
-        Tata kelola yang profesional, transparan, dan akuntabel di bawah pimpinan Kepala PLD UIS bersama koordinator divisi pendampingan, konseling, dan relawan mahasiswa.
+        {{ trim(strip_tags(html_entity_decode($struktur->deskripsi ?: 'Sinergi pimpinan ULD bersama koordinator layanan akademik, teknologi adaptif, konseling & advokasi, serta relawan mahasiswa (Inclusive Buddy) dalam tata kelola yang profesional dan akuntabel.'))) }}
       </p>
     </div>
 

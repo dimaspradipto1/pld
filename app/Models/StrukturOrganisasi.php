@@ -3,12 +3,50 @@
 namespace App\Models;
 
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\Schema;
 
 class StrukturOrganisasi extends Model
 {
     protected $table = 'struktur_organisasis';
 
     protected $fillable = [
+        'judul',
+        'deskripsi',
         'url_struktur',
     ];
+
+    public static function current(): self
+    {
+        try {
+            if (Schema::hasTable('struktur_organisasis')) {
+                Schema::table('struktur_organisasis', function (Blueprint $table) {
+                    if (!Schema::hasColumn('struktur_organisasis', 'judul')) {
+                        $table->string('judul')->nullable()->after('id');
+                    }
+                    if (!Schema::hasColumn('struktur_organisasis', 'deskripsi')) {
+                        $table->text('deskripsi')->nullable()->after('judul');
+                    }
+                });
+            }
+        } catch (\Throwable $e) {
+            // Ignore schema errors
+        }
+
+        $struktur = static::first();
+        if (!$struktur) {
+            $struktur = static::create([
+                'judul' => 'Bagan Kepemimpinan & Organisasi ULD UIS',
+                'deskripsi' => 'Sinergi pimpinan ULD bersama koordinator layanan akademik, teknologi adaptif, konseling & advokasi, serta relawan mahasiswa (Inclusive Buddy) dalam tata kelola yang profesional dan akuntabel.',
+                'url_struktur' => null,
+            ]);
+        } elseif (empty($struktur->judul) && empty($struktur->deskripsi)) {
+            $struktur->update([
+                'judul' => 'Bagan Kepemimpinan & Organisasi ULD UIS',
+                'deskripsi' => 'Sinergi pimpinan ULD bersama koordinator layanan akademik, teknologi adaptif, konseling & advokasi, serta relawan mahasiswa (Inclusive Buddy) dalam tata kelola yang profesional dan akuntabel.',
+            ]);
+        }
+
+        return $struktur;
+    }
 }

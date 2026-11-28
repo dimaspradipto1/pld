@@ -271,6 +271,12 @@ class ThemeSetting extends Model
                 if (Schema::hasTable('saranas') && \App\Models\Sarana::count() === 0) {
                     (new \Database\Seeders\SaranaSeeder())->run();
                 }
+                if (Schema::hasTable('visi_misis') && \App\Models\VisiMisi::count() === 0) {
+                    (new \Database\Seeders\VisiMisiSeeder())->run();
+                }
+                if (Schema::hasTable('struktur_organisasis')) {
+                    \App\Models\StrukturOrganisasi::current();
+                }
                 if (Schema::hasTable('program_kerjas')) {
                     $firstProker = \App\Models\ProgramKerja::orderBy('urutan')->first();
                     if (!$firstProker || $firstProker->kategori === 'Bidang Pengembangan Relawan') {
