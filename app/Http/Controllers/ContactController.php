@@ -11,15 +11,22 @@ class ContactController extends Controller
 {
     private function currentContact(): Contact
     {
+        Contact::ensureSchema();
+
         $contact = Contact::first();
         if (!$contact) {
             $contact = Contact::create([
-                'no_wa'     => '6281234567890',
-                'email'     => 'uld@uis.ac.id',
-                'alamat'    => 'Gedung Kampus Terpadu Universitas Ibnu Sina, Jl. Teuku Umar, Lubuk Baja, Kota Batam',
-                'latitude'  => '1.1419',
-                'longitude' => '104.0136',
-                'map'       => null,
+                'no_wa'           => '6281234567890',
+                'email'           => 'uld@uis.ac.id',
+                'alamat'          => 'Gedung Kampus Terpadu Universitas Ibnu Sina, Jl. Teuku Umar, Lubuk Baja, Kota Batam',
+                'jam_operasional' => "Senin - Jumat: 08.00 - 16.30 WIB\nSabtu: 08.00 - 13.00 WIB",
+                'latitude'        => '1.1419',
+                'longitude'       => '104.0136',
+                'map'             => null,
+            ]);
+        } elseif (empty($contact->jam_operasional)) {
+            $contact->update([
+                'jam_operasional' => "Senin - Jumat: 08.00 - 16.30 WIB\nSabtu: 08.00 - 13.00 WIB",
             ]);
         }
 
@@ -56,12 +63,13 @@ class ContactController extends Controller
     {
         $contact = $this->currentContact();
         $contact->update([
-            'latitude'  => $request->latitude,
-            'longitude' => $request->longitude,
-            'map'       => $this->resolveMapValue($request, $contact->map),
-            'no_wa'     => $request->no_wa,
-            'email'     => $request->email,
-            'alamat'    => $request->alamat,
+            'latitude'        => $request->latitude,
+            'longitude'       => $request->longitude,
+            'map'             => $this->resolveMapValue($request, $contact->map),
+            'no_wa'           => $request->no_wa,
+            'email'           => $request->email,
+            'alamat'          => $request->alamat,
+            'jam_operasional' => $request->jam_operasional,
         ]);
 
         return redirect()
@@ -71,18 +79,21 @@ class ContactController extends Controller
 
     public function edit(Contact $contact): View
     {
+        Contact::ensureSchema();
         return view('pages.contact.index', compact('contact'));
     }
 
     public function update(ContactRequest $request, Contact $contact): RedirectResponse
     {
+        Contact::ensureSchema();
         $contact->update([
-            'latitude'  => $request->latitude,
-            'longitude' => $request->longitude,
-            'map'       => $this->resolveMapValue($request, $contact->map),
-            'no_wa'     => $request->no_wa,
-            'email'     => $request->email,
-            'alamat'    => $request->alamat,
+            'latitude'        => $request->latitude,
+            'longitude'       => $request->longitude,
+            'map'             => $this->resolveMapValue($request, $contact->map),
+            'no_wa'           => $request->no_wa,
+            'email'           => $request->email,
+            'alamat'          => $request->alamat,
+            'jam_operasional' => $request->jam_operasional,
         ]);
 
         return redirect()

@@ -93,11 +93,30 @@
                             <textarea id="alamat"
                                       name="alamat"
                                       class="form-control @error('alamat') is-invalid @enderror"
-                                      rows="3"
+                                      rows="2"
                                       placeholder="Masukkan alamat lengkap sekretariat ULD">{{ old('alamat', $contact->alamat) }}</textarea>
                             @error('alamat')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
+                        </div>
+
+                        {{-- Jam Operasional --}}
+                        <div class="col-12">
+                            <label for="jam_operasional" class="form-label fw-semibold text-dark">
+                                Jam Operasional Layanan
+                            </label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-light"><i class="bi bi-clock text-primary"></i></span>
+                                <textarea id="jam_operasional"
+                                          name="jam_operasional"
+                                          class="form-control @error('jam_operasional') is-invalid @enderror"
+                                          rows="2"
+                                          placeholder="Contoh:&#10;Senin - Jumat: 08.00 - 16.30 WIB&#10;Sabtu: 08.00 - 13.00 WIB">{{ old('jam_operasional', $contact->jam_operasional ?: "Senin - Jumat: 08.00 - 16.30 WIB\nSabtu: 08.00 - 13.00 WIB") }}</textarea>
+                                @error('jam_operasional')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="form-text small">Gunakan baris baru (Enter) untuk memisahkan jadwal hari.</div>
                         </div>
 
                         {{-- Latitude & Longitude --}}
@@ -176,9 +195,14 @@
                     <div class="fw-semibold text-dark small">{{ $contact->no_wa ?: '-' }}</div>
                 </div>
 
-                <div class="p-3 rounded-3 mb-0" style="background: #F8FAFC; border: 1px solid #E2E8F0;">
+                <div class="p-3 rounded-3 mb-3" style="background: #F8FAFC; border: 1px solid #E2E8F0;">
                     <div class="small text-muted fw-semibold mb-1"><i class="bi bi-envelope-fill text-primary me-1"></i> Email Resmi</div>
                     <div class="fw-semibold text-dark small">{{ $contact->email ?: '-' }}</div>
+                </div>
+
+                <div class="p-3 rounded-3 mb-0" style="background: #F8FAFC; border: 1px solid #E2E8F0;">
+                    <div class="small text-muted fw-semibold mb-1"><i class="bi bi-clock-fill text-primary me-1"></i> Jam Operasional</div>
+                    <div class="fw-semibold text-dark small">{!! nl2br(e($contact->jam_operasional ?: "Senin - Jumat: 08.00 - 16.30 WIB\nSabtu: 08.00 - 13.00 WIB")) !!}</div>
                 </div>
             </div>
         </div>

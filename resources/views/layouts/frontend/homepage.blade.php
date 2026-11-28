@@ -947,7 +947,7 @@
                 </div>
                 <div>
                   <div class="fw-bold small" style="color: #F2C14E;">Jam Operasional Layanan</div>
-                  <div class="small text-white">Senin – Jumat: 08.00 – 16.30 WIB<br>Sabtu: 08.00 – 13.00 WIB</div>
+                  <div class="small text-white">{!! nl2br(e($contact->jam_operasional ?? "Senin - Jumat: 08.00 - 16.30 WIB\nSabtu: 08.00 - 13.00 WIB")) !!}</div>
                 </div>
               </div>
             </div>

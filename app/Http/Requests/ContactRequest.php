@@ -14,12 +14,13 @@ class ContactRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'latitude' => ['nullable', 'string', 'max:255'],
-            'longitude' => ['nullable', 'string', 'max:255'],
-            'map' => ['nullable', 'string'],
-            'no_wa' => ['nullable', 'string', 'max:20'],
-            'email' => ['nullable', 'email', 'max:255'],
-            'alamat' => ['nullable', 'string'],
+            'latitude'        => ['nullable', 'string', 'max:255'],
+            'longitude'       => ['nullable', 'string', 'max:255'],
+            'map'             => ['nullable', 'string'],
+            'no_wa'           => ['nullable', 'string', 'max:30'],
+            'email'           => ['nullable', 'email', 'max:255'],
+            'alamat'          => ['nullable', 'string'],
+            'jam_operasional' => ['nullable', 'string', 'max:500'],
         ];
     }
 
@@ -27,7 +28,7 @@ class ContactRequest extends FormRequest
     {
         return [
             'email.email' => 'Format email tidak valid.',
-            'no_wa.max' => 'Nomor WhatsApp maksimal 20 karakter.',
+            'no_wa.max'   => 'Nomor WhatsApp maksimal 30 karakter.',
         ];
     }
 }
