@@ -16,6 +16,7 @@
   $activeSectionsList = isset($themeSetting) ? $themeSetting->getActiveSectionsList() : \App\Models\ThemeSetting::defaultSections();
   $sectionSelectorMap = [
       'hero_section'            => '#hero-section',
+      'tentang_uld'             => '#tentang-uld',
       'layanan_utama'           => '#layanan-utama',
       'profil_uld'              => '#profil-uld',
       'fasilitas_aksesibilitas' => '#fasilitas-aksesibilitas',
@@ -107,6 +108,117 @@
       </button>
     @endif
 
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════
+     TENTANG ULD UNIVERSITAS IBNU SINA
+═══════════════════════════════════════════════ -->
+<section class="section-bg-sand py-5" id="tentang-uld">
+  <div class="container py-2">
+    <div class="row align-items-center g-4 g-lg-5">
+      <!-- Kolom Kiri: Pengantar Tentang ULD UIS -->
+      <div class="col-lg-7" data-aos="fade-right">
+        <div class="section-label"><i class="bi bi-universal-access-circle"></i> Tentang Kami</div>
+        <h2 class="section-title mb-2">Tentang ULD <em>Universitas Ibnu Sina</em></h2>
+        <div class="divider-line mb-3"></div>
+        <p class="mb-3" style="color: #263238; font-size: 15px; line-height: 1.8; font-weight: 500;">
+          {{ !empty($about?->deskripsi_profil_1) ? strip_tags($about->deskripsi_profil_1) : 'Unit Layanan Disabilitas (ULD) Universitas Ibnu Sina adalah unit khusus yang berkomitmen mewujudkan ekosistem pendidikan tinggi yang inklusif, ramah, aksesibel, dan berkeadilan bagi seluruh sivitas akademika penyandang disabilitas.' }}
+        </p>
+        <p class="mb-4" style="color: #64748B; font-size: 14.5px; line-height: 1.8;">
+          {{ !empty($about?->deskripsi_profil_2) ? strip_tags($about->deskripsi_profil_2) : 'Berlandaskan amanat Undang-Undang Nomor 8 Tahun 2016 tentang Penyandang Disabilitas dan Permendikbudristek Nomor 48 Tahun 2023 tentang Akomodasi yang Layak, ULD Universitas Ibnu Sina hadir mendampingi mahasiswa mulai dari proses penerimaan, asesmen kebutuhan, penyediaan teknologi asistif, hingga pendampingan akademik dan karier.' }}
+        </p>
+
+        <!-- 3 Pilar Komitmen Utama -->
+        <div class="row g-3 mb-4">
+          <div class="col-sm-4">
+            <div class="p-3 rounded-4 h-100 bg-white" style="border: 1px solid #D5E4F3; box-shadow: 0 4px 14px rgba(23, 59, 101, 0.04);">
+              <div class="d-inline-flex align-items-center justify-content-center rounded-3 mb-2" style="width: 38px; height: 38px; background: #EAF2FA; color: #2563A6; font-size: 18px;">
+                <i class="bi bi-shield-check"></i>
+              </div>
+              <h6 class="fw-bold mb-1" style="color: #173B65; font-size: 13.5px;">Akomodasi Layak</h6>
+              <p class="mb-0" style="color: #64748B; font-size: 12px; line-height: 1.5;">Penyesuaian pembelajaran dan ujian sesuai kebutuhan mahasiswa.</p>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="p-3 rounded-4 h-100 bg-white" style="border: 1px solid #D5E4F3; box-shadow: 0 4px 14px rgba(23, 59, 101, 0.04);">
+              <div class="d-inline-flex align-items-center justify-content-center rounded-3 mb-2" style="width: 38px; height: 38px; background: rgba(22, 140, 131, 0.12); color: #168C83; font-size: 18px;">
+                <i class="bi bi-people-fill"></i>
+              </div>
+              <h6 class="fw-bold mb-1" style="color: #173B65; font-size: 13.5px;">Pendampingan</h6>
+              <p class="mb-0" style="color: #64748B; font-size: 12px; line-height: 1.5;">Dukungan relawan pendamping sebaya, juru bahasa isyarat, &amp; konselor.</p>
+            </div>
+          </div>
+          <div class="col-sm-4">
+            <div class="p-3 rounded-4 h-100 bg-white" style="border: 1px solid #D5E4F3; box-shadow: 0 4px 14px rgba(23, 59, 101, 0.04);">
+              <div class="d-inline-flex align-items-center justify-content-center rounded-3 mb-2" style="width: 38px; height: 38px; background: rgba(242, 193, 78, 0.22); color: #173B65; font-size: 18px;">
+                <i class="bi bi-cpu-fill"></i>
+              </div>
+              <h6 class="fw-bold mb-1" style="color: #173B65; font-size: 13.5px;">Kampus Aksesibel</h6>
+              <p class="mb-0" style="color: #64748B; font-size: 12px; line-height: 1.5;">Sarana fisik dan teknologi asistif untuk kemandirian belajar.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-3 align-items-center">
+          <a href="#profil-uld" class="btn px-4 py-2.5 fw-bold rounded-3" style="background: #2563A6; color: #FFFFFF; font-size: 13.5px; padding-top: 10px; padding-bottom: 10px;">
+            <i class="bi bi-building-check me-1"></i> Lihat Profil Lengkap ULD
+          </a>
+          <a href="#hubungi-uld" class="btn px-4 py-2.5 fw-bold rounded-3" style="background: #FFFFFF; color: #173B65; border: 1.5px solid #2563A6; font-size: 13.5px; padding-top: 10px; padding-bottom: 10px;">
+            <i class="bi bi-send-check me-1"></i> Ajukan Permohonan Layanan
+          </a>
+        </div>
+      </div>
+
+      <!-- Kolom Kanan: Kartu Highlight & Sambutan / Identitas ULD UIS -->
+      <div class="col-lg-5" data-aos="fade-left">
+        <div class="p-4 p-xl-5 rounded-4 position-relative overflow-hidden shadow-sm" style="background: linear-gradient(145deg, #173B65 0%, #0F2947 100%); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.12);">
+          <div class="d-flex align-items-center gap-3 mb-4">
+            <img src="{{ asset('assets/img/logouis.png') }}" alt="Logo Universitas Ibnu Sina" style="width: 56px; height: 56px; object-fit: contain; background: #FFFFFF; padding: 6px; border-radius: 14px;">
+            <div>
+              <span class="badge rounded-pill px-2.5 py-1 mb-1" style="background: #F2C14E; color: #173B65; font-size: 10.5px; font-weight: 800;">KAMPUS INKLUSIF UIS</span>
+              <h5 class="fw-bold mb-0 text-white" style="font-size: 17px;">Unit Layanan Disabilitas</h5>
+              <div style="font-size: 12.5px; color: rgba(255,255,255,0.75);">Universitas Ibnu Sina (ULD UIS)</div>
+            </div>
+          </div>
+
+          <div class="p-3 rounded-3 mb-4" style="background: rgba(255,255,255,0.08); border-left: 4px solid #F2C14E;">
+            <p class="mb-2 fst-italic" style="font-size: 13.5px; color: rgba(255,255,255,0.92); line-height: 1.7;">
+              "{{ !empty($sambutanDekan?->kutipan) ? strip_tags($sambutanDekan->kutipan) : 'Setiap mahasiswa memiliki hak dan kesempatan yang setara untuk tumbuh, belajar, dan berprestasi tanpa hambatan di lingkungan Universitas Ibnu Sina.' }}"
+            </p>
+            @if(!empty($sambutanDekan?->nama_dekan))
+              <div class="fw-bold" style="font-size: 12.5px; color: #F2C14E;">
+                — {{ $sambutanDekan->nama_dekan }}
+                @if(!empty($sambutanDekan->jabatan))
+                  <span class="fw-normal" style="color: rgba(255,255,255,0.75);">({{ $sambutanDekan->jabatan }})</span>
+                @endif
+              </div>
+            @endif
+          </div>
+
+          <div class="row g-2 text-center">
+            <div class="col-4">
+              <div class="p-2.5 py-3 rounded-3" style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);">
+                <div class="fw-bold" style="font-size: 20px; color: #F2C14E;">4 Pilar</div>
+                <div style="font-size: 11px; color: rgba(255,255,255,0.8);">Layanan Utama</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="p-2.5 py-3 rounded-3" style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);">
+                <div class="fw-bold" style="font-size: 20px; color: #5EEAD4;">100%</div>
+                <div style="font-size: 11px; color: rgba(255,255,255,0.8);">Akomodasi Layak</div>
+              </div>
+            </div>
+            <div class="col-4">
+              <div class="p-2.5 py-3 rounded-3" style="background: rgba(255,255,255,0.07); border: 1px solid rgba(255,255,255,0.12);">
+                <div class="fw-bold" style="font-size: 20px; color: #FFFFFF;">Terpadu</div>
+                <div style="font-size: 11px; color: rgba(255,255,255,0.8);">Pendampingan</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
   </div>
 </section>
 

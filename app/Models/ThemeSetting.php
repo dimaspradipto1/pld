@@ -73,12 +73,20 @@ class ThemeSetting extends Model
                 'order' => 1,
             ],
             [
+                'key' => 'tentang_uld',
+                'name' => 'Tentang ULD Universitas Ibnu Sina',
+                'desc' => 'Pengenalan singkat Unit Layanan Disabilitas Universitas Ibnu Sina tepat di bawah Hero Section',
+                'icon' => 'bi-info-circle-fill',
+                'is_active' => true,
+                'order' => 2,
+            ],
+            [
                 'key' => 'layanan_utama',
                 'name' => 'Bagian 2. Layanan Utama',
                 'desc' => 'Pendampingan mahasiswa, Asesmen kebutuhan, Teknologi asistif, serta Konsultasi dan pengaduan',
                 'icon' => 'bi-person-raised-hand',
                 'is_active' => true,
-                'order' => 2,
+                'order' => 3,
             ],
             [
                 'key' => 'profil_uld',
@@ -86,7 +94,7 @@ class ThemeSetting extends Model
                 'desc' => 'Sejarah pembentukan, Visi dan misi, Struktur organisasi, serta Tugas dan fungsi ULD',
                 'icon' => 'bi-building-check',
                 'is_active' => true,
-                'order' => 3,
+                'order' => 4,
             ],
             [
                 'key' => 'fasilitas_aksesibilitas',
@@ -94,7 +102,7 @@ class ThemeSetting extends Model
                 'desc' => 'Sarana prasarana dan fasilitas aksesibilitas fisik maupun digital ramah disabilitas di kampus',
                 'icon' => 'bi-universal-access-circle',
                 'is_active' => true,
-                'order' => 4,
+                'order' => 5,
             ],
             [
                 'key' => 'program_kegiatan',
@@ -102,7 +110,7 @@ class ThemeSetting extends Model
                 'desc' => 'Dokumentasi kegiatan, pelatihan, sosialisasi, pendampingan, dan kolaborasi inklusif',
                 'icon' => 'bi-briefcase-fill',
                 'is_active' => true,
-                'order' => 5,
+                'order' => 6,
             ],
             [
                 'key' => 'data_statistik',
@@ -110,7 +118,7 @@ class ThemeSetting extends Model
                 'desc' => 'Informasi agregat jumlah mahasiswa disabilitas, kategori kebutuhan dukungan, program, dan perkembangan layanan',
                 'icon' => 'bi-bar-chart-line-fill',
                 'is_active' => true,
-                'order' => 6,
+                'order' => 7,
             ],
             [
                 'key' => 'berita_informasi',
@@ -118,7 +126,7 @@ class ThemeSetting extends Model
                 'desc' => 'Kegiatan terbaru, pengumuman, kebijakan, serta informasi akademik inklusif',
                 'icon' => 'bi-newspaper',
                 'is_active' => true,
-                'order' => 7,
+                'order' => 8,
             ],
             [
                 'key' => 'hubungi_uld',
@@ -126,7 +134,7 @@ class ThemeSetting extends Model
                 'desc' => 'Alamat, email, telepon, jam operasional, dan formulir permohonan layanan ULD',
                 'icon' => 'bi-envelope-paper-heart-fill',
                 'is_active' => true,
-                'order' => 8,
+                'order' => 9,
             ],
         ];
     }
@@ -243,7 +251,7 @@ class ThemeSetting extends Model
                 $defaults = static::defaultAttributes();
                 unset($defaults['header_logo']);
                 $setting->update($defaults);
-            } elseif (!in_array('layanan_utama', $savedKeys, true)) {
+            } elseif (!in_array('layanan_utama', $savedKeys, true) || !in_array('tentang_uld', $savedKeys, true)) {
                 $setting->update(['sections_order' => static::defaultSections()]);
             }
         }
