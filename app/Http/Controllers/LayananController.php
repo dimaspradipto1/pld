@@ -10,7 +10,7 @@ use Illuminate\View\View;
 class LayananController extends Controller
 {
     /**
-     * Pastikan 4 Layanan Utama ULD tersedia di database.
+     * Pastikan 4 Layanan Utama PLD tersedia di database.
      */
     public static function ensureDefaultLayanans(): void
     {
@@ -50,7 +50,7 @@ class LayananController extends Controller
                         'dasar_hukum' => 'Perangkat & Media Aksesibel',
                         'link'        => '',
                         'deskripsi'   => 'Penyediaan perangkat keras dan perangkat lunak bantu (assistive technology) serta konversi materi ajar ke dalam format digital yang aksesibel untuk menunjang kemandirian belajar mahasiswa.',
-                        'rincian'     => "Perangkat lunak pembaca layar (Screen Reader) & pembesar layar\nKonversi bahan ajar ke format audio, digital aksesibel, & Braille\nAlat bantu dengar & transkripsi suara-ke-teks (Speech-to-Text)\nPeminjaman perangkat bantu belajar di Resource Center ULD",
+                        'rincian'     => "Perangkat lunak pembaca layar (Screen Reader) & pembesar layar\nKonversi bahan ajar ke format audio, digital aksesibel, & Braille\nAlat bantu dengar & transkripsi suara-ke-teks (Speech-to-Text)\nPeminjaman perangkat bantu belajar di Resource Center PLD",
                         'urutan'      => 3,
                         'aktif'       => true,
                     ],

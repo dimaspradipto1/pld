@@ -558,7 +558,7 @@
               Layanan Utama <i class="bi bi-chevron-down" style="font-size: 9px;"></i>
             </span>
             <span class="mockup-link" id="mockupLinkNormal2" style="color: {{ $setting->header_text_color }};">
-              Profil ULD <i class="bi bi-chevron-down" style="font-size: 9px;"></i>
+              Profil PLD <i class="bi bi-chevron-down" style="font-size: 9px;"></i>
             </span>
             <span class="mockup-link" id="mockupLinkNormal3" style="color: {{ $setting->header_text_color }};">
               Fasilitas
@@ -573,7 +573,7 @@
               Berita &amp; Informasi <i class="bi bi-chevron-down" style="font-size: 9px;"></i>
             </span>
             <span class="mockup-link" id="mockupLinkNormal7" style="color: {{ $setting->header_text_color }};">
-              Hubungi ULD
+              Hubungi PLD
             </span>
           </div>
 

@@ -103,7 +103,7 @@ class FrontendController extends Controller
 
         if (!$facultyStat) {
             $facultyStat = (object) [
-                'title'           => 'Data & Statistik Layanan ULD UIS',
+                'title'           => 'Data & Statistik Layanan PLD UIS',
                 'jumlah_prodi'    => $statProgramCounts->count() ?: 6,
                 'total_mahasiswa' => $allStatMhs->count() ?: 24,
                 'total_dosen'     => \App\Models\Volunteer::count() ?: 18,
@@ -400,7 +400,7 @@ class FrontendController extends Controller
         ]);
 
         return redirect()->to(url()->previous() . '#hubungi-uld')
-            ->with('permohonan_success', 'Permohonan layanan Anda berhasil dikirim. Tim Unit Layanan Disabilitas (ULD) akan segera menindaklanjuti dan menghubungi Anda.');
+            ->with('permohonan_success', 'Permohonan layanan Anda berhasil dikirim. Tim Pusat Layanan Disabilitas (PLD) akan segera menindaklanjuti dan menghubungi Anda.');
     }
 
     public function news(\Illuminate\Http\Request $request)

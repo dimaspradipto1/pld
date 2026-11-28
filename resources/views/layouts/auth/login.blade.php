@@ -5,8 +5,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
-  <title>Login Administrator — Unit Layanan Disabilitas Universitas Ibnu Sina</title>
-  <meta name="description" content="Portal Login Administrasi Unit Layanan Disabilitas (ULD) Universitas Ibnu Sina">
+  <title>Login Administrator — Pusat Layanan Disabilitas Universitas Ibnu Sina</title>
+  <meta name="description" content="Portal Login Administrasi Pusat Layanan Disabilitas (PLD) Universitas Ibnu Sina">
 
   <!-- Favicon -->
   <link rel="icon" type="image/png" href="{{ asset('assets/img/logouis.png') }}">
@@ -326,7 +326,7 @@
       <!-- Header Institusi -->
       <div class="login-card-header">
         <img src="{{ asset('assets/img/logouis.png') }}" alt="Logo Universitas Ibnu Sina" class="institution-logo">
-        <div class="institution-name">Unit Layanan Disabilitas</div>
+        <div class="institution-name">Pusat Layanan Disabilitas</div>
         <div class="institution-sub">Universitas Ibnu Sina</div>
       </div>
 
@@ -334,7 +334,7 @@
       <div class="login-card-body">
         <div class="login-heading">
           <h1>Login Administrator</h1>
-          <p>Masukkan akun resmi untuk mengelola portal ULD</p>
+          <p>Masukkan akun resmi untuk mengelola portal PLD</p>
         </div>
 
         @if (session('success'))
@@ -427,7 +427,7 @@
     </div>
 
     <div class="copyright-text">
-      &copy; {{ date('Y') }} Unit Layanan Disabilitas &mdash; Universitas Ibnu Sina
+      &copy; {{ date('Y') }} Pusat Layanan Disabilitas &mdash; Universitas Ibnu Sina
     </div>
   </div>
 

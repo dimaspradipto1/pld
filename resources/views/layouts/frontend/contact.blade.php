@@ -1,7 +1,7 @@
 @extends('layouts.frontend.template')
 
-@section('title', 'Hubungi ULD & Permohonan Layanan — Unit Layanan Disabilitas (ULD UIS)')
-@section('meta_description', 'Hubungi Unit Layanan Disabilitas (ULD UIS) — alamat, email, telepon, jam operasional, dan formulir permohonan layanan pendampingan serta asesmen kebutuhan.')
+@section('title', 'Hubungi PLD & Permohonan Layanan — Pusat Layanan Disabilitas (PLD UIS)')
+@section('meta_description', 'Hubungi Pusat Layanan Disabilitas (PLD UIS) — alamat, email, telepon, jam operasional, dan formulir permohonan layanan pendampingan serta asesmen kebutuhan.')
 @section('meta_keywords', 'hubungi uld, kontak pld, formulir permohonan layanan disabilitas, alamat uld uis batam')
 
 @section('content')
@@ -22,12 +22,12 @@
   <div class="container">
     <div data-aos="fade-up">
       <h1 class="contact-hero-title">
-        Hubungi <em>ULD &amp; Permohonan Layanan</em>
+        Hubungi <em>PLD &amp; Permohonan Layanan</em>
       </h1>
       <div class="breadcrumb-custom">
         <a href="{{ route('homepage') }}"><i class="bi bi-house-fill me-1"></i>Beranda</a>
         <span>/</span>
-        <span class="active">Hubungi ULD</span>
+        <span class="active">Hubungi PLD</span>
       </div>
     </div>
   </div>
@@ -45,7 +45,7 @@
           <div class="contact-card-icon"><i class="bi bi-geo-alt-fill"></i></div>
           <h4 class="contact-card-title">Alamat Kampus</h4>
           <p class="contact-card-text">
-            {{ $contact->alamat ?? 'Gedung Rektorat Lt. 2, Unit Layanan Disabilitas, Universitas Ibnu Sina, Batam' }}
+            {{ $contact->alamat ?? 'Gedung Rektorat Lt. 2, Pusat Layanan Disabilitas, Universitas Ibnu Sina, Batam' }}
           </p>
         </div>
       </div>
@@ -89,16 +89,16 @@
       </div>
     </div>
 
-    <!-- FORMULIR PERMOHONAN LAYANAN ULD -->
+    <!-- FORMULIR PERMOHONAN LAYANAN PLD -->
     <div class="row justify-content-center mb-5" data-aos="fade-up">
       <div class="col-lg-10">
         <div class="p-4 p-md-5 rounded-4 shadow-sm" style="background: #EAF2FA; border: 1.5px solid #D5E4F3;">
           <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
             <div>
               <span class="badge px-3 py-1 rounded-pill mb-2" style="background: #168C83; color: #FFFFFF; font-weight: 700; font-size: 11px;">
-                LAYANAN TERPADU ULD
+                LAYANAN TERPADU PLD
               </span>
-              <h3 class="fw-bold mb-1" style="color: #173B65;">Formulir Permohonan Layanan ULD</h3>
+              <h3 class="fw-bold mb-1" style="color: #173B65;">Formulir Permohonan Layanan PLD</h3>
               <p class="small mb-0" style="color: #64748B;">
                 Silakan isi formulir berikut untuk mengajukan permohonan pendampingan mahasiswa, asesmen kebutuhan, peminjaman teknologi asistif, maupun konsultasi dan pengaduan.
               </p>
@@ -160,7 +160,7 @@
               <div class="col-12 pt-2">
                 <button type="submit" class="btn-primary-hero w-100 justify-content-center py-3">
                   <i class="bi bi-send-check-fill"></i>
-                  <span>Kirim Permohonan Layanan ULD</span>
+                  <span>Kirim Permohonan Layanan PLD</span>
                 </button>
               </div>
             </div>
@@ -175,7 +175,7 @@
         <div class="p-3 bg-light border-bottom fw-bold text-dark d-flex align-items-center justify-content-between">
           <div class="d-flex align-items-center">
             <i class="bi bi-pin-map-fill text-danger me-2 fs-5"></i>
-            <span>Lokasi Sekretariat ULD UIS di Google Maps</span>
+            <span>Lokasi Sekretariat PLD UIS di Google Maps</span>
           </div>
           @if(!empty($contact->latitude) && !empty($contact->longitude))
             <a href="https://www.google.com/maps/search/?api=1&query={{ $contact->latitude }},{{ $contact->longitude }}" target="_blank" class="btn btn-sm btn-outline-primary rounded-pill px-3 fw-semibold" style="font-size: 12.5px;">

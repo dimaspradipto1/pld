@@ -36,14 +36,14 @@ class StrukturOrganisasi extends Model
         $struktur = static::first();
         if (!$struktur) {
             $struktur = static::create([
-                'judul' => 'Bagan Kepemimpinan & Organisasi ULD UIS',
-                'deskripsi' => 'Sinergi pimpinan ULD bersama koordinator layanan akademik, teknologi adaptif, konseling & advokasi, serta relawan mahasiswa (Inclusive Buddy) dalam tata kelola yang profesional dan akuntabel.',
+                'judul' => 'Bagan Kepemimpinan & Organisasi PLD UIS',
+                'deskripsi' => 'Sinergi pimpinan PLD bersama koordinator layanan akademik, teknologi adaptif, konseling & advokasi, serta relawan mahasiswa (Inclusive Buddy) dalam tata kelola yang profesional dan akuntabel.',
                 'url_struktur' => null,
             ]);
-        } elseif (empty($struktur->judul) && empty($struktur->deskripsi)) {
+        } elseif ((empty($struktur->judul) && empty($struktur->deskripsi)) || str_contains((string) $struktur->judul, 'ULD')) {
             $struktur->update([
-                'judul' => 'Bagan Kepemimpinan & Organisasi ULD UIS',
-                'deskripsi' => 'Sinergi pimpinan ULD bersama koordinator layanan akademik, teknologi adaptif, konseling & advokasi, serta relawan mahasiswa (Inclusive Buddy) dalam tata kelola yang profesional dan akuntabel.',
+                'judul' => 'Bagan Kepemimpinan & Organisasi PLD UIS',
+                'deskripsi' => 'Sinergi pimpinan PLD bersama koordinator layanan akademik, teknologi adaptif, konseling & advokasi, serta relawan mahasiswa (Inclusive Buddy) dalam tata kelola yang profesional dan akuntabel.',
             ]);
         }
 

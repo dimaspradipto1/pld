@@ -15,18 +15,18 @@ class AboutSeeder extends Seeder
         About::truncate();
 
         About::create([
-            // Profil ULD
-            'judul_profil'       => 'Unit Layanan Disabilitas Universitas Ibnu Sina',
-            'deskripsi_profil_1' => '<p>Unit Layanan Disabilitas (ULD) Universitas Ibnu Sina adalah unit kelembagaan resmi yang berkomitmen mewujudkan ekosistem pendidikan tinggi yang inklusif, aksesibel, ramah, dan berkeadilan bagi seluruh mahasiswa penyandang disabilitas.</p>',
-            'deskripsi_profil_2' => '<p>Berlandaskan Undang-Undang Nomor 8 Tahun 2016 tentang Penyandang Disabilitas dan Permendikbudristek Nomor 48 Tahun 2023 tentang Akomodasi yang Layak, ULD Universitas Ibnu Sina menyelenggarakan asesmen kebutuhan terintegrasi PDDikti, pendampingan akademik (Inclusive Buddy & JBI BISINDO), penyediaan teknologi asistif, serta layanan konseling dan advokasi karier.</p>',
+            // Profil PLD
+            'judul_profil'       => 'Pusat Layanan Disabilitas Universitas Ibnu Sina',
+            'deskripsi_profil_1' => '<p>Pusat Layanan Disabilitas (PLD) Universitas Ibnu Sina adalah unit kelembagaan resmi yang berkomitmen mewujudkan ekosistem pendidikan tinggi yang inklusif, aksesibel, ramah, dan berkeadilan bagi seluruh mahasiswa penyandang disabilitas.</p>',
+            'deskripsi_profil_2' => '<p>Berlandaskan Undang-Undang Nomor 8 Tahun 2016 tentang Penyandang Disabilitas dan Permendikbudristek Nomor 48 Tahun 2023 tentang Akomodasi yang Layak, PLD Universitas Ibnu Sina menyelenggarakan asesmen kebutuhan terintegrasi PDDikti, pendampingan akademik (Inclusive Buddy & JBI BISINDO), penyediaan teknologi asistif, serta layanan konseling dan advokasi karier.</p>',
 
             // Visi
-            'visi_judul' => 'Visi ULD UIS',
+            'visi_judul' => 'Visi PLD UIS',
             'visi_icon'  => 'bi-eye',
-            'visi'       => 'Menjadi Unit Layanan Disabilitas perguruan tinggi yang unggul, adaptif, dan berdaya saing nasional dalam mewujudkan ekosistem akademik inklusif berlandaskan kesetaraan, kemandirian, dan integritas.',
+            'visi'       => 'Menjadi Pusat Layanan Disabilitas perguruan tinggi yang unggul, adaptif, dan berdaya saing nasional dalam mewujudkan ekosistem akademik inklusif berlandaskan kesetaraan, kemandirian, dan integritas.',
 
             // Misi
-            'misi_judul' => 'Misi ULD UIS',
+            'misi_judul' => 'Misi PLD UIS',
             'misi_icon'  => 'bi-rocket-takeoff',
             'misi'       => "Menyelenggarakan layanan asesmen fungsional, pendampingan akademik, dan konseling psikososial yang terstandar bagi mahasiswa penyandang disabilitas.\nMengembangkan infrastruktur aksesibilitas fisik, teknologi asistif pembelajaran (Assistive Learning Hub), dan penyesuaian evaluasi akademik yang layak.\nMeningkatkan kapasitas dosen, tenaga kependidikan, dan relawan mahasiswa (Inclusive Buddy) dalam pelayanan serta pengajaran inklusif.\nMenjalin kemitraan strategis dengan kementerian, organisasi disabilitas, dan dunia usaha/industri (DUDI) guna memperluas peluang magang serta karier lulusan.",
 

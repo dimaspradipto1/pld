@@ -1,11 +1,11 @@
 <!-- ═══════════════════════════════════════════════
-     NAVBAR HEADER UTAMA — ULD / PLD UIS
+     NAVBAR HEADER UTAMA — PLD UIS
 ═══════════════════════════════════════════════ -->
 <nav class="navbar navbar-expand-xl navbar-main">
   <div class="container-fluid px-2 px-lg-3 px-xl-3">
     <!-- Logo PLD UIS -->
     <a class="navbar-brand navbar-brand-custom me-2 flex-shrink-0" href="{{ route('homepage') }}">
-      <img src="{{ $themeSetting?->logo_url ?? asset('assets/img/logouis.png') }}" alt="{{ $themeSetting?->header_title ?: 'Logo ULD UIS' }}" class="brand-logo-img" style="height: 40px; max-height: 40px; width: auto; object-fit: contain;">
+      <img src="{{ $themeSetting?->logo_url ?? asset('assets/img/logouis.png') }}" alt="{{ $themeSetting?->header_title ?: 'Logo PLD UIS' }}" class="brand-logo-img" style="height: 40px; max-height: 40px; width: auto; object-fit: contain;">
       <div class="d-flex flex-column ms-2 justify-content-center">
         <span class="brand-title-main" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 13px; line-height: 1.15; letter-spacing: 0.3px;">{{ $themeSetting?->header_title ?: 'PUSAT LAYANAN DISABILITAS' }}</span>
         <span class="brand-subtitle-main" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 9.5px; line-height: 1.2; letter-spacing: 0.25px;">{{ $themeSetting?->header_subtitle ?: 'UNIVERSITAS IBNU SINA' }}</span>
@@ -53,8 +53,8 @@
             <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.sejarah') ? 'active' : '' }}" href="{{ route('homepage.sejarah') }}"><i class="bi bi-hourglass-split"></i> Sejarah Pembentukan</a></li>
             <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.visi-misi') ? 'active' : '' }}" href="{{ route('homepage.visi-misi') }}"><i class="bi bi-bullseye"></i> Visi dan Misi</a></li>
             <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.struktur-organisasi') ? 'active' : '' }}" href="{{ route('homepage.struktur-organisasi') }}"><i class="bi bi-diagram-3"></i> Struktur Organisasi</a></li>
-            <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.sambutan-dekan') ? 'active' : '' }}" href="{{ route('homepage.sambutan-dekan') }}"><i class="bi bi-person-badge"></i> Sambutan Pimpinan ULD</a></li>
-            <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.tentang') ? 'active' : '' }}" href="{{ route('homepage') }}#tentang-uld"><i class="bi bi-building-check"></i> Tentang ULD UIS</a></li>
+            <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.sambutan-dekan') ? 'active' : '' }}" href="{{ route('homepage.sambutan-dekan') }}"><i class="bi bi-person-badge"></i> Sambutan Pimpinan PLD</a></li>
+            <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.tentang') ? 'active' : '' }}" href="{{ route('homepage') }}#tentang-uld"><i class="bi bi-building-check"></i> Tentang PLD UIS</a></li>
           </ul>
         </li>
 
@@ -69,7 +69,7 @@
             Program &amp; Kegiatan <i class="bi bi-chevron-down ms-1" style="font-size: 10px;"></i>
           </a>
           <ul class="dropdown-menu dropdown-menu-custom">
-            <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.program-kerja*') ? 'active' : '' }}" href="{{ route('homepage.program-kerja') }}"><i class="bi bi-briefcase-fill"></i> Program Kerja ULD</a></li>
+            <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.program-kerja*') ? 'active' : '' }}" href="{{ route('homepage.program-kerja') }}"><i class="bi bi-briefcase-fill"></i> Program Kerja PLD</a></li>
             <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.galeri*') ? 'active' : '' }}" href="{{ route('homepage.galeri') }}"><i class="bi bi-images"></i> Dokumentasi Kegiatan</a></li>
           </ul>
         </li>

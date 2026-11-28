@@ -19,7 +19,7 @@
           @endphp
 
           @if($isAdmin)
-          <li class="nav-heading">Susunan Konten &amp; Layanan ULD</li>
+          <li class="nav-heading">Susunan Konten &amp; Layanan PLD</li>
 
           <!-- Hero Section -->
           <li class="nav-item">
@@ -71,12 +71,12 @@
                   </li>
                   <li>
                       <a href="{{ route('sambutan-dekan.index') }}" class="{{ Route::is('sambutan-dekan.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Sambutan Pimpinan ULD</span>
+                          <i class="bi bi-circle"></i><span>Sambutan Pimpinan PLD</span>
                       </a>
                   </li>
                   <li>
                       <a href="{{ route('about.index') }}" class="{{ Route::is('about.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Tentang ULD UIS</span>
+                          <i class="bi bi-circle"></i><span>Tentang PLD UIS</span>
                       </a>
                   </li>
               </ul>
@@ -98,7 +98,7 @@
               <ul id="program-kegiatan-nav" class="nav-content collapse {{ Route::is('program-kerja.*') || Route::is('gallery.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
                   <li>
                       <a href="{{ route('program-kerja.index') }}" class="{{ Route::is('program-kerja.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Program Kerja ULD</span>
+                          <i class="bi bi-circle"></i><span>Program Kerja PLD</span>
                       </a>
                   </li>
                   <li>

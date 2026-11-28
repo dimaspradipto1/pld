@@ -36,7 +36,7 @@
         <div class="card shadow-sm border-0" style="border-radius: 12px;">
             <div class="card-header bg-white py-3 d-flex align-items-center justify-content-between" style="border-top: 3px solid #173B65; border-radius: 12px 12px 0 0;">
                 <h5 class="mb-0 fw-bold" style="color: #173B65; font-size: 16px;">
-                    <i class="bi bi-telephone-fill me-2 text-primary"></i>Edit Informasi Kontak &amp; Sekretariat ULD
+                    <i class="bi bi-telephone-fill me-2 text-primary"></i>Edit Informasi Kontak &amp; Sekretariat PLD
                 </h5>
                 <span class="badge" style="background: #173B65; color: #ffffff; font-size: 11px;">Sinkron Beranda &amp; Footer</span>
             </div>
@@ -94,7 +94,7 @@
                                       name="alamat"
                                       class="form-control @error('alamat') is-invalid @enderror"
                                       rows="2"
-                                      placeholder="Masukkan alamat lengkap sekretariat ULD">{{ old('alamat', $contact->alamat) }}</textarea>
+                                      placeholder="Masukkan alamat lengkap sekretariat PLD">{{ old('alamat', $contact->alamat) }}</textarea>
                             @error('alamat')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
@@ -207,7 +207,7 @@
 
                 <div class="p-3 rounded-3 mb-0" style="background: #EAF2FA; border: 1px solid #D5E4F3;">
                     <div class="fw-bold small mb-1" style="color: #173B65;"><i class="bi bi-inbox-fill me-1"></i> Kotak Masuk Permohonan Layanan</div>
-                    <p class="small text-muted mb-2">Seluruh pengajuan dari <strong>Formulir Permohonan Layanan ULD</strong> dapat dilihat dan ditindaklanjuti pada menu Permohonan &amp; Volunteer.</p>
+                    <p class="small text-muted mb-2">Seluruh pengajuan dari <strong>Formulir Permohonan Layanan PLD</strong> dapat dilihat dan ditindaklanjuti pada menu Permohonan &amp; Volunteer.</p>
                     <a href="{{ route('volunteer.index') }}" class="btn btn-sm btn-primary w-100 fw-semibold">
                         <i class="bi bi-envelope-open me-1"></i> Lihat Daftar Permohonan Masuk
                     </a>

@@ -59,7 +59,7 @@ class ThemeSetting extends Model
     ];
 
     /**
-     * Definisi default urutan dan status 8 section utama di beranda ULD / PLD UIS.
+     * Definisi default urutan dan status 8 section utama di beranda PLD UIS.
      */
     public static function defaultSections(): array
     {
@@ -67,15 +67,15 @@ class ThemeSetting extends Model
             [
                 'key' => 'hero_section',
                 'name' => 'Hero Section',
-                'desc' => 'Banner utama pengenalan Unit Layanan Disabilitas dan akses cepat permohonan layanan',
+                'desc' => 'Banner utama pengenalan Pusat Layanan Disabilitas dan akses cepat permohonan layanan',
                 'icon' => 'bi-image',
                 'is_active' => true,
                 'order' => 1,
             ],
             [
                 'key' => 'tentang_uld',
-                'name' => 'Tentang ULD Universitas Ibnu Sina',
-                'desc' => 'Pengenalan singkat Unit Layanan Disabilitas Universitas Ibnu Sina tepat di bawah Hero Section',
+                'name' => 'Tentang PLD Universitas Ibnu Sina',
+                'desc' => 'Pengenalan singkat Pusat Layanan Disabilitas Universitas Ibnu Sina tepat di bawah Hero Section',
                 'icon' => 'bi-info-circle-fill',
                 'is_active' => true,
                 'order' => 2,
@@ -91,7 +91,7 @@ class ThemeSetting extends Model
             [
                 'key' => 'profil_uld',
                 'name' => 'Profil',
-                'desc' => 'Sejarah pembentukan, Visi dan misi, serta Struktur organisasi ULD',
+                'desc' => 'Sejarah pembentukan, Visi dan misi, serta Struktur organisasi PLD',
                 'icon' => 'bi-building',
                 'is_active' => true,
                 'order' => 4,
@@ -131,7 +131,7 @@ class ThemeSetting extends Model
             [
                 'key' => 'hubungi_uld',
                 'name' => 'Kontak & Permohonan Layanan',
-                'desc' => 'Alamat, email, telepon, jam operasional, dan formulir permohonan layanan ULD',
+                'desc' => 'Alamat, email, telepon, jam operasional, dan formulir permohonan layanan PLD',
                 'icon' => 'bi-telephone-fill',
                 'is_active' => true,
                 'order' => 9,
@@ -258,13 +258,13 @@ class ThemeSetting extends Model
             try {
                 if (Schema::hasTable('layanans')) {
                     $firstLayanan = \App\Models\Layanan::orderBy('urutan')->first();
-                    if (!$firstLayanan || $firstLayanan->dasar_hukum !== 'Permendikbudristek 48/2023') {
+                    if (!$firstLayanan || $firstLayanan->dasar_hukum !== 'Permendikbudristek 48/2023' || \App\Models\Layanan::where('dasar_hukum', 'like', '%ULD%')->exists()) {
                         (new \Database\Seeders\LayananSeeder())->run();
                     }
                 }
                 if (Schema::hasTable('abouts')) {
                     $firstAbout = \App\Models\About::first();
-                    if (!$firstAbout || str_contains((string) $firstAbout->judul_profil, 'Pusat Layanan Disabilitas')) {
+                    if (!$firstAbout || str_contains((string) $firstAbout->judul_profil, 'Unit Layanan Disabilitas')) {
                         (new \Database\Seeders\AboutSeeder())->run();
                     }
                 }
@@ -279,7 +279,7 @@ class ThemeSetting extends Model
                 }
                 if (Schema::hasTable('program_kerjas')) {
                     $firstProker = \App\Models\ProgramKerja::orderBy('urutan')->first();
-                    if (!$firstProker || $firstProker->kategori === 'Bidang Pengembangan Relawan') {
+                    if (!$firstProker || $firstProker->kategori === 'Bidang Pengembangan Relawan' || \App\Models\ProgramKerja::where('penanggung_jawab', 'like', '%ULD%')->exists()) {
                         (new \Database\Seeders\ProgramKerjaSeeder())->run();
                     }
                 }

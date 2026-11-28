@@ -1,7 +1,7 @@
 @extends('layouts.frontend.template')
 
-@section('title', 'Unit Layanan Disabilitas (ULD / PLD UIS) — Kampus Inklusif, Ramah & Aksesibel | Universitas Ibnu Sina')
-@section('meta_description', 'Portal Resmi Unit Layanan Disabilitas Universitas Ibnu Sina (ULD / PLD UIS) — Pendampingan Mahasiswa, Asesmen Kebutuhan, Teknologi Asistif, serta Konsultasi dan Pengaduan.')
+@section('title', 'Pusat Layanan Disabilitas (PLD UIS) — Kampus Inklusif, Ramah & Aksesibel | Universitas Ibnu Sina')
+@section('meta_description', 'Portal Resmi Pusat Layanan Disabilitas Universitas Ibnu Sina (PLD UIS) — Pendampingan Mahasiswa, Asesmen Kebutuhan, Teknologi Asistif, serta Konsultasi dan Pengaduan.')
 
 @section('content')
 @php
@@ -63,7 +63,7 @@
         @foreach($activeBanners as $index => $banner)
           @php $imgPath = $banner->url ?? $banner->gambar; @endphp
           <div class="carousel-item {{ $loop->first ? 'active' : '' }}">
-            <img src="{{ asset('storage/' . $imgPath) }}" alt="{{ $banner->judul ?? 'Banner Hero ULD UIS' }}" class="hero-banner-img">
+            <img src="{{ asset('storage/' . $imgPath) }}" alt="{{ $banner->judul ?? 'Banner Hero PLD UIS' }}" class="hero-banner-img">
           </div>
         @endforeach
       @else
@@ -112,21 +112,21 @@
 </section>
 
 <!-- ═══════════════════════════════════════════════
-     TENTANG ULD UNIVERSITAS IBNU SINA
+     TENTANG PLD UNIVERSITAS IBNU SINA
 ═══════════════════════════════════════════════ -->
 <section class="section-bg-sand py-5" id="tentang-uld">
   <div class="container py-2">
     <div class="row align-items-center g-4 g-lg-5">
-      <!-- Kolom Kiri: Pengantar Tentang ULD UIS -->
+      <!-- Kolom Kiri: Pengantar Tentang PLD UIS -->
       <div class="col-lg-7" data-aos="fade-right">
         <div class="section-label"><i class="bi bi-universal-access-circle"></i> Tentang Kami</div>
-        <h2 class="section-title mb-2">{{ !empty($about?->judul_profil) ? $about->judul_profil : 'Tentang ULD Universitas Ibnu Sina' }}</h2>
+        <h2 class="section-title mb-2">{{ !empty($about?->judul_profil) ? $about->judul_profil : 'Tentang PLD Universitas Ibnu Sina' }}</h2>
         <div class="divider-line mb-3"></div>
         <p class="mb-3" style="color: #263238; font-size: 15px; line-height: 1.8; font-weight: 500;">
-          {{ !empty($about?->deskripsi_profil_1) ? strip_tags($about->deskripsi_profil_1) : 'Unit Layanan Disabilitas (ULD) Universitas Ibnu Sina adalah unit khusus yang berkomitmen mewujudkan ekosistem pendidikan tinggi yang inklusif, ramah, aksesibel, dan berkeadilan bagi seluruh sivitas akademika penyandang disabilitas.' }}
+          {{ !empty($about?->deskripsi_profil_1) ? strip_tags($about->deskripsi_profil_1) : 'Pusat Layanan Disabilitas (PLD) Universitas Ibnu Sina adalah unit khusus yang berkomitmen mewujudkan ekosistem pendidikan tinggi yang inklusif, ramah, aksesibel, dan berkeadilan bagi seluruh sivitas akademika penyandang disabilitas.' }}
         </p>
         <p class="mb-4" style="color: #64748B; font-size: 14.5px; line-height: 1.8;">
-          {{ !empty($about?->deskripsi_profil_2) ? strip_tags($about->deskripsi_profil_2) : 'Berlandaskan amanat Undang-Undang Nomor 8 Tahun 2016 tentang Penyandang Disabilitas dan Permendikbudristek Nomor 48 Tahun 2023 tentang Akomodasi yang Layak, ULD Universitas Ibnu Sina hadir mendampingi mahasiswa mulai dari proses penerimaan, asesmen kebutuhan, penyediaan teknologi asistif, hingga pendampingan akademik dan karier.' }}
+          {{ !empty($about?->deskripsi_profil_2) ? strip_tags($about->deskripsi_profil_2) : 'Berlandaskan amanat Undang-Undang Nomor 8 Tahun 2016 tentang Penyandang Disabilitas dan Permendikbudristek Nomor 48 Tahun 2023 tentang Akomodasi yang Layak, PLD Universitas Ibnu Sina hadir mendampingi mahasiswa mulai dari proses penerimaan, asesmen kebutuhan, penyediaan teknologi asistif, hingga pendampingan akademik dan karier.' }}
         </p>
 
         <!-- 3 Pilar Komitmen Utama -->
@@ -162,7 +162,7 @@
 
         <div class="d-flex flex-wrap gap-3 align-items-center">
           <a href="#profil-uld" class="btn px-4 py-2.5 fw-bold rounded-3" style="background: #2563A6; color: #FFFFFF; font-size: 13.5px; padding-top: 10px; padding-bottom: 10px;">
-            <i class="bi bi-building-check me-1"></i> Lihat Profil Lengkap ULD
+            <i class="bi bi-building-check me-1"></i> Lihat Profil Lengkap PLD
           </a>
           <a href="#hubungi-uld" class="btn px-4 py-2.5 fw-bold rounded-3" style="background: #FFFFFF; color: #173B65; border: 1.5px solid #2563A6; font-size: 13.5px; padding-top: 10px; padding-bottom: 10px;">
             <i class="bi bi-send-check me-1"></i> Ajukan Permohonan Layanan
@@ -170,15 +170,15 @@
         </div>
       </div>
 
-      <!-- Kolom Kanan: Kartu Highlight & Sambutan / Identitas ULD UIS -->
+      <!-- Kolom Kanan: Kartu Highlight & Sambutan / Identitas PLD UIS -->
       <div class="col-lg-5" data-aos="fade-left">
         <div class="p-4 p-xl-5 rounded-4 position-relative overflow-hidden shadow-sm" style="background: linear-gradient(145deg, #173B65 0%, #0F2947 100%); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.12);">
           <div class="d-flex align-items-center gap-3 mb-4">
             <img src="{{ asset('assets/img/logouis.png') }}" alt="Logo Universitas Ibnu Sina" style="width: 56px; height: 56px; object-fit: contain; background: #FFFFFF; padding: 6px; border-radius: 14px;">
             <div>
               <span class="badge rounded-pill px-2.5 py-1 mb-1" style="background: #F2C14E; color: #173B65; font-size: 10.5px; font-weight: 800;">KAMPUS INKLUSIF UIS</span>
-              <h5 class="fw-bold mb-0 text-white" style="font-size: 17px;">Unit Layanan Disabilitas</h5>
-              <div style="font-size: 12.5px; color: rgba(255,255,255,0.75);">Universitas Ibnu Sina (ULD UIS)</div>
+              <h5 class="fw-bold mb-0 text-white" style="font-size: 17px;">Pusat Layanan Disabilitas</h5>
+              <div style="font-size: 12.5px; color: rgba(255,255,255,0.75);">Universitas Ibnu Sina (PLD UIS)</div>
             </div>
           </div>
 
@@ -188,8 +188,8 @@
             </p>
             <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mt-2">
               <div class="fw-bold" style="font-size: 12.5px; color: #F2C14E;">
-                — {{ $sambutanDekan?->nama_dekan ?: 'Kepala Unit Layanan Disabilitas' }}
-                <span class="fw-normal d-block" style="color: rgba(255,255,255,0.75); font-size: 11.5px;">{{ $sambutanDekan?->jabatan_dekan ?? ($sambutanDekan?->jabatan ?? 'Unit Layanan Disabilitas UIS') }}</span>
+                — {{ $sambutanDekan?->nama_dekan ?: 'Kepala Pusat Layanan Disabilitas' }}
+                <span class="fw-normal d-block" style="color: rgba(255,255,255,0.75); font-size: 11.5px;">{{ $sambutanDekan?->jabatan_dekan ?? ($sambutanDekan?->jabatan ?? 'Pusat Layanan Disabilitas UIS') }}</span>
               </div>
               <a href="{{ route('homepage.sambutan-dekan') }}" class="text-decoration-none fw-bold" style="font-size: 12px; color: #F2C14E;">
                 Sambutan Lengkap <i class="bi bi-arrow-right"></i>
@@ -233,7 +233,7 @@
 <section class="section-bg-white py-5" id="layanan-utama">
   <div class="container py-2">
     <div class="text-center mb-5" data-aos="fade-up">
-      <div class="section-label mx-auto"><i class="bi bi-person-raised-hand"></i> Layanan Utama ULD</div>
+      <div class="section-label mx-auto"><i class="bi bi-person-raised-hand"></i> Layanan Utama PLD</div>
       <h2 class="section-title">Empat Pilar <em>Layanan Utama</em></h2>
       <div class="divider-line centered"></div>
       <p class="section-desc mx-auto">
@@ -248,13 +248,13 @@
             $rincianItems = $l->rincian ? array_filter(array_map('trim', explode("\n", $l->rincian))) : [];
             $layananUrl = !empty($l->link) ? $l->link : route('homepage.layanan.detail', $l->id);
             $isExternal = !empty($l->link) && (str_starts_with($l->link, 'http://') || str_starts_with($l->link, 'https://'));
-            $badgeText = trim(strip_tags(html_entity_decode($l->dasar_hukum ?? 'Standar Layanan ULD')));
+            $badgeText = trim(strip_tags(html_entity_decode($l->dasar_hukum ?? 'Standar Layanan PLD')));
             if (mb_strlen($badgeText) > 28) {
                 $fallbackBadges = [
                     0 => 'Permendikbudristek 48/2023',
                     1 => 'Standar PDDikti & SN-Dikti',
                     2 => 'Standar Aksesibilitas Dikti',
-                    3 => 'UU 8/2016 & SOP ULD UIS',
+                    3 => 'UU 8/2016 & SOP PLD UIS',
                 ];
                 $badgeText = $fallbackBadges[$index] ?? \Illuminate\Support\Str::limit($badgeText, 26);
             }
@@ -322,7 +322,7 @@
 </section>
 
 <!-- ═══════════════════════════════════════════════
-     BAGIAN 3. PROFIL ULD
+     BAGIAN 3. PROFIL PLD
      - Sejarah pembentukan
      - Visi dan misi
      - Struktur organisasi
@@ -331,10 +331,10 @@
   <div class="container py-2">
     <div class="text-center mb-5" data-aos="fade-up">
       <div class="section-label mx-auto"><i class="bi bi-building-check"></i> Tata Kelola Kelembagaan</div>
-      <h2 class="section-title">Profil &amp; Mandat <em>Unit Layanan Disabilitas</em></h2>
+      <h2 class="section-title">Profil &amp; Mandat <em>Pusat Layanan Disabilitas</em></h2>
       <div class="divider-line centered"></div>
       <p class="section-desc mx-auto">
-        Landasan sejarah pembentukan, arah kebijakan strategis, serta struktur koordinasi ULD Universitas Ibnu Sina sesuai standar nasional pendidikan tinggi inklusif.
+        Landasan sejarah pembentukan, arah kebijakan strategis, serta struktur koordinasi PLD Universitas Ibnu Sina sesuai standar nasional pendidikan tinggi inklusif.
       </p>
     </div>
 
@@ -343,9 +343,9 @@
       $homeStrukturSetting = $struktur ?? \App\Models\StrukturOrganisasi::current();
       $homeVisiText = (isset($visiMisis['visi']) && $visiMisis['visi']->count() > 0)
           ? $visiMisis['visi']->first()->isi
-          : ($about->visi ?? 'Menjadi Unit Layanan Disabilitas perguruan tinggi yang unggul, adaptif, dan berdaya saing nasional dalam mewujudkan ekosistem akademik inklusif berlandaskan kesetaraan, kemandirian, dan integritas.');
+          : ($about->visi ?? 'Menjadi Pusat Layanan Disabilitas perguruan tinggi yang unggul, adaptif, dan berdaya saing nasional dalam mewujudkan ekosistem akademik inklusif berlandaskan kesetaraan, kemandirian, dan integritas.');
     @endphp
-    <!-- 3 Kartu Pilar Profil ULD -->
+    <!-- 3 Kartu Pilar Profil PLD -->
     <div class="row g-4 mb-4">
       <!-- 1. Sejarah Pembentukan -->
       <div class="col-md-4" data-aos="fade-up" data-aos-delay="100">
@@ -359,7 +359,7 @@
             </div>
             <h4 class="fw-bold mb-2" style="font-size: 17px; color: #173B65;">Sejarah Pembentukan</h4>
             <p class="mb-3" style="color: #64748B; font-size: 13px; line-height: 1.6; text-align: left; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
-              {{ trim(strip_tags(html_entity_decode($homeSejarahSetting->paragraf_1 ?: 'Tonggak pendirian ULD Universitas Ibnu Sina sebagai unit pelaksana mandat UU No. 8/2016 dan Permendikbudristek No. 48/2023 di lingkungan pendidikan tinggi.'))) }}
+              {{ trim(strip_tags(html_entity_decode($homeSejarahSetting->paragraf_1 ?: 'Tonggak pendirian PLD Universitas Ibnu Sina sebagai unit pelaksana mandat UU No. 8/2016 dan Permendikbudristek No. 48/2023 di lingkungan pendidikan tinggi.'))) }}
             </p>
           </div>
           <div class="pt-3 border-top" style="border-color: #EBF1F8 !important;">
@@ -405,19 +405,19 @@
             </div>
             <h4 class="fw-bold mb-2" style="font-size: 17px; color: #173B65;">Struktur Organisasi</h4>
             <p class="mb-3" style="color: #64748B; font-size: 13px; line-height: 1.6; text-align: left; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
-              {{ trim(strip_tags(html_entity_decode($homeStrukturSetting->deskripsi ?: 'Sinergi pimpinan ULD bersama koordinator layanan akademik, teknologi adaptif, konseling & advokasi, serta relawan mahasiswa (Inclusive Buddy).'))) }}
+              {{ trim(strip_tags(html_entity_decode($homeStrukturSetting->deskripsi ?: 'Sinergi pimpinan PLD bersama koordinator layanan akademik, teknologi adaptif, konseling & advokasi, serta relawan mahasiswa (Inclusive Buddy).'))) }}
             </p>
           </div>
           <div class="pt-3 border-top" style="border-color: #EBF1F8 !important;">
             <a href="{{ route('homepage.struktur-organisasi') }}" class="fw-bold text-decoration-none small d-inline-flex align-items-center gap-1" style="color: #2563A6;">
-              <span>Bagan Struktur ULD</span> <i class="bi bi-arrow-right"></i>
+              <span>Bagan Struktur PLD</span> <i class="bi bi-arrow-right"></i>
             </a>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Alur Standar Pelayanan Akomodasi ULD (Standar Kemdiktisaintek) -->
+    <!-- Alur Standar Pelayanan Akomodasi PLD (Standar Kemdiktisaintek) -->
     <div class="p-4 rounded-4 bg-white shadow-sm mt-4" style="border: 1px solid #D5E4F3;" data-aos="fade-up">
       <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3 pb-2 border-bottom" style="border-color: #EBF1F8 !important;">
         <div class="d-flex align-items-center gap-2">
@@ -511,7 +511,7 @@
     <div class="d-flex align-items-end justify-content-between mb-5 flex-wrap gap-3" data-aos="fade-up">
       <div>
         <div class="section-label mb-2"><i class="bi bi-briefcase-fill"></i> Agenda &amp; Dokumentasi</div>
-        <h2 class="section-title mb-1">Program Kerja dan <em>Kegiatan ULD</em></h2>
+        <h2 class="section-title mb-1">Program Kerja dan <em>Kegiatan PLD</em></h2>
         <p class="mb-0" style="color: #64748B; font-size: 15px;">
           Dokumentasi kegiatan, pelatihan, sosialisasi, pendampingan, dan kolaborasi inklusif.
         </p>
@@ -531,7 +531,7 @@
       <div class="row g-4 mb-5">
         @foreach($homeProgramKerjas->take(4) as $pk)
           @php
-            $pkBadge = trim(strip_tags(html_entity_decode($pk->kategori ?: 'Program ULD')));
+            $pkBadge = trim(strip_tags(html_entity_decode($pk->kategori ?: 'Program PLD')));
             if (mb_strlen($pkBadge) > 22) {
                 $pkBadge = \Illuminate\Support\Str::limit($pkBadge, 20);
             }
@@ -586,7 +586,7 @@
                   </div>
                 @endif
                 <div class="gallery-card-overlay">
-                  <span class="gallery-tag" style="background: #168C83;"><i class="bi bi-tag-fill me-1"></i>Dokumentasi ULD</span>
+                  <span class="gallery-tag" style="background: #168C83;"><i class="bi bi-tag-fill me-1"></i>Dokumentasi PLD</span>
                   <h5 class="gallery-card-title">{{ $gal->judul }}</h5>
                   @if(!empty($gal->deskripsi))
                     <p class="gallery-card-desc mb-0">{{ Str::limit(trim(strip_tags(html_entity_decode($gal->deskripsi))), 90) }}</p>
@@ -615,7 +615,7 @@
           <i class="bi bi-shield-lock-fill me-1"></i> DATA AGREGAT &amp; PRIVASI TERJAGA
         </span>
         <h2 class="fw-bold text-white mb-2" style="font-size: clamp(1.6rem, 3.2vw, 2.25rem);">
-          Data dan Statistik <span style="color: #F2C14E;">Layanan Inklusif ULD</span>
+          Data dan Statistik <span style="color: #F2C14E;">Layanan Inklusif PLD</span>
         </h2>
         <p class="mb-0" style="color: rgba(255, 255, 255, 0.85); font-size: 14.5px; line-height: 1.7;">
           Informasi jumlah mahasiswa disabilitas, kategori kebutuhan dukungan, sebaran program, dan perkembangan layanan. Seluruh data disajikan secara agregat untuk menjaga kerahasiaan dan privasi mahasiswa.
@@ -877,14 +877,14 @@
 </section>
 
 <!-- ═══════════════════════════════════════════════
-     BAGIAN 8. HUBUNGI ULD
+     BAGIAN 8. HUBUNGI PLD
      - Alamat, email, telepon, jam operasional, dan formulir permohonan layanan
 ═══════════════════════════════════════════════ -->
 <section class="section-bg-sand py-5" id="hubungi-uld">
   <div class="container py-2">
     <div class="text-center mb-5" data-aos="fade-up">
       <div class="section-label mx-auto"><i class="bi bi-envelope-paper-heart-fill"></i> Layanan &amp; Bantuan</div>
-      <h2 class="section-title">Hubungi <em>Unit Layanan Disabilitas</em></h2>
+      <h2 class="section-title">Hubungi <em>Pusat Layanan Disabilitas</em></h2>
       <div class="divider-line centered"></div>
       <p class="section-desc mx-auto">
         Informasi alamat sekretariat, email, telepon/WhatsApp, jam operasional, serta formulir pengajuan permohonan layanan pendampingan dan asesmen kebutuhan.
@@ -897,7 +897,7 @@
         <div class="p-4 p-md-5 rounded-4 h-100 d-flex flex-column justify-content-between shadow-sm" style="background: #173B65; color: #FFFFFF;">
           <div>
             <span class="badge px-3 py-1 rounded-pill mb-3" style="background: #F2C14E; color: #173B65; font-weight: 800; font-size: 11px;">
-              SEKRETARIAT ULD UIS
+              SEKRETARIAT PLD UIS
             </span>
             <h3 class="fw-bold text-white mb-3" style="font-size: 22px;">Informasi Kontak Resmi</h3>
             <p class="small mb-4" style="color: rgba(255, 255, 255, 0.85); line-height: 1.7;">
@@ -955,8 +955,8 @@
 
           <div class="mt-4 pt-3 border-top d-flex flex-wrap gap-2" style="border-color: rgba(255,255,255,0.16) !important;">
             @if(!empty($cleanWa))
-              <a href="https://wa.me/{{ $cleanWa }}?text={{ urlencode('Halo Unit Layanan Disabilitas (ULD) UIS, saya ingin berkonsultasi mengenai layanan disabilitas.') }}" target="_blank" rel="noopener noreferrer" class="btn fw-bold flex-fill" style="background: #168C83; color: #FFFFFF; border-radius: 10px; font-size: 13.5px;">
-                <i class="bi bi-whatsapp me-1"></i> Chat WhatsApp ULD
+              <a href="https://wa.me/{{ $cleanWa }}?text={{ urlencode('Halo Pusat Layanan Disabilitas (PLD) UIS, saya ingin berkonsultasi mengenai layanan disabilitas.') }}" target="_blank" rel="noopener noreferrer" class="btn fw-bold flex-fill" style="background: #168C83; color: #FFFFFF; border-radius: 10px; font-size: 13.5px;">
+                <i class="bi bi-whatsapp me-1"></i> Chat WhatsApp PLD
               </a>
             @endif
             <a href="{{ route('homepage.kontak') }}" class="btn fw-bold flex-fill" style="background: rgba(255,255,255,0.14); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.35); border-radius: 10px; font-size: 13.5px;">
@@ -971,7 +971,7 @@
         <div class="p-4 p-md-5 rounded-4 bg-white h-100 shadow-sm" style="border: 1.5px solid #D5E4F3;">
           <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
             <div>
-              <h3 class="fw-bold mb-1" style="font-size: 21px; color: #263238;">Formulir Permohonan Layanan ULD</h3>
+              <h3 class="fw-bold mb-1" style="font-size: 21px; color: #263238;">Formulir Permohonan Layanan PLD</h3>
               <p class="small mb-0" style="color: #64748B;">
                 Ajukan permohonan pendampingan mahasiswa, asesmen kebutuhan, teknologi asistif, atau konsultasi &amp; pengaduan.
               </p>
@@ -1036,7 +1036,7 @@
               <div class="col-12 pt-2">
                 <button type="submit" class="btn-primary-hero w-100 justify-content-center py-3" style="border-radius: 12px;">
                   <i class="bi bi-send-check-fill"></i>
-                  <span>Kirim Permohonan Layanan ULD</span>
+                  <span>Kirim Permohonan Layanan PLD</span>
                 </button>
               </div>
             </div>

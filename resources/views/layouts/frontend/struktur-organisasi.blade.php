@@ -36,11 +36,11 @@
 <section class="section-bg-sand">
   <div class="container">
     <div class="text-center mb-5" data-aos="fade-up">
-      <div class="section-label mx-auto">Tata Kelola Unit Layanan Disabilitas</div>
-      <h2 class="section-title">{{ $struktur->judul ?: 'Bagan Kepemimpinan & Organisasi ULD UIS' }}</h2>
+      <div class="section-label mx-auto">Tata Kelola Pusat Layanan Disabilitas</div>
+      <h2 class="section-title">{{ $struktur->judul ?: 'Bagan Kepemimpinan & Organisasi PLD UIS' }}</h2>
       <div class="divider-line centered"></div>
       <p class="section-desc mx-auto">
-        {{ trim(strip_tags(html_entity_decode($struktur->deskripsi ?: 'Sinergi pimpinan ULD bersama koordinator layanan akademik, teknologi adaptif, konseling & advokasi, serta relawan mahasiswa (Inclusive Buddy) dalam tata kelola yang profesional dan akuntabel.'))) }}
+        {{ trim(strip_tags(html_entity_decode($struktur->deskripsi ?: 'Sinergi pimpinan PLD bersama koordinator layanan akademik, teknologi adaptif, konseling & advokasi, serta relawan mahasiswa (Inclusive Buddy) dalam tata kelola yang profesional dan akuntabel.'))) }}
       </p>
     </div>
 

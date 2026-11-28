@@ -38,7 +38,7 @@
             <td class="text-center fw-bold text-muted">{{ ($mahasiswaList->currentPage() - 1) * $mahasiswaList->perPage() + $loop->iteration }}</td>
             <td>
               <div class="fw-bold text-dark">
-                <i class="bi bi-shield-check me-1" style="color: #168C83;"></i>ULD-{{ $mhs->angkatan ?: date('Y') }}-{{ str_pad($mhs->id, 3, '0', STR_PAD_LEFT) }}
+                <i class="bi bi-shield-check me-1" style="color: #168C83;"></i>PLD-{{ $mhs->angkatan ?: date('Y') }}-{{ str_pad($mhs->id, 3, '0', STR_PAD_LEFT) }}
               </div>
               <small class="text-muted"><i class="bi bi-lock-fill me-1"></i>Identitas Dirahasiakan</small>
             </td>

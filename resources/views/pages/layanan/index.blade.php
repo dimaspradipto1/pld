@@ -2,7 +2,7 @@
 
 @section('content')
 <div class="pagetitle">
-    <h1>Pengaturan Layanan Utama ULD</h1>
+    <h1>Pengaturan Layanan Utama PLD</h1>
     <nav>
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
@@ -30,9 +30,9 @@
         <div class="alert alert-info d-flex align-items-start gap-3 shadow-sm rounded-3 mb-4" role="alert">
             <i class="bi bi-info-circle-fill fs-4 text-primary mt-1"></i>
             <div>
-                <h6 class="fw-bold mb-1">Pengaturan Layanan Utama ULD (Bagian 2 Beranda &amp; Menu Header)</h6>
+                <h6 class="fw-bold mb-1">Pengaturan Layanan Utama PLD (Bagian 2 Beranda &amp; Menu Header)</h6>
                 <p class="mb-0 small text-muted">
-                    Halaman ini digunakan untuk mengelola 4 pilar <strong>Layanan Utama ULD</strong> (<em>Pendampingan Mahasiswa, Asesmen Kebutuhan, Teknologi Asistif, serta Konsultasi dan Pengaduan</em>) yang tampil pada Bagian 2 Beranda dan menu dropdown Layanan Utama di Header.
+                    Halaman ini digunakan untuk mengelola 4 pilar <strong>Layanan Utama PLD</strong> (<em>Pendampingan Mahasiswa, Asesmen Kebutuhan, Teknologi Asistif, serta Konsultasi dan Pengaduan</em>) yang tampil pada Bagian 2 Beranda dan menu dropdown Layanan Utama di Header.
                 </p>
             </div>
         </div>
@@ -43,7 +43,7 @@
             <div class="card shadow-sm border-0 mb-4">
                 <div class="card-header bg-white py-3 d-flex align-items-center justify-content-between">
                     <h5 class="mb-0 fw-semibold text-dark">
-                        <i class="bi bi-person-raised-hand text-primary me-2"></i>Daftar Layanan Utama ULD
+                        <i class="bi bi-person-raised-hand text-primary me-2"></i>Daftar Layanan Utama PLD
                     </h5>
                     <div class="d-flex gap-2">
                         <a href="{{ route('homepage') }}#layanan-utama" target="_blank" class="btn btn-sm btn-outline-secondary">

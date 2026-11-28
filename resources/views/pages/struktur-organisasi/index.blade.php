@@ -33,7 +33,7 @@
                     <div class="mb-3">
                         <label for="judul" class="form-label fw-bold">Judul Halaman Struktur Organisasi</label>
                         <input type="text" id="judul" name="judul" class="form-control @error('judul') is-invalid @enderror"
-                               value="{{ old('judul', $struktur->judul ?? 'Bagan Kepemimpinan & Organisasi ULD UIS') }}" required>
+                               value="{{ old('judul', $struktur->judul ?? 'Bagan Kepemimpinan & Organisasi PLD UIS') }}" required>
                         @error('judul')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
