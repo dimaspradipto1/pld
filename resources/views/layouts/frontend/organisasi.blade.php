@@ -22,7 +22,7 @@
 </section>
 
 <!-- MAIN CONTENT SECTION -->
-<section class="py-5" style="background-color: #fbf9fc; min-height: 500px;">
+<section class="py-5" style="background-color: #EAF2FA; min-height: 500px;">
   <div class="container">
     <!-- Filter & Search Toolbar -->
     <div class="bg-white p-3 p-md-4 rounded-4 shadow-sm border mb-4" data-aos="fade-up">
@@ -50,7 +50,7 @@
               <input type="hidden" name="kategori" value="{{ $selectedKategori }}">
             @endif
             <div class="input-group">
-              <input type="text" name="q" class="form-control" placeholder="Cari nama organisasi, ketua..." value="{{ $search }}" style="border-radius: 50px 0 0 50px; border-color: #e0d0e8; padding-left: 18px; font-size: 13.5px;">
+              <input type="text" name="q" class="form-control" placeholder="Cari nama organisasi, ketua..." value="{{ $search }}" style="border-radius: 50px 0 0 50px; border-color: #D5E4F3; padding-left: 18px; font-size: 13.5px;">
               <button class="btn btn-primary px-4" type="submit" style="background: var(--pld-purple); border-color: var(--pld-purple); border-radius: 0 50px 50px 0;">
                 <i class="bi bi-search"></i>
               </button>
@@ -90,7 +90,7 @@
                   @if(!empty($item->logo))
                     <img src="{{ asset('storage/' . $item->logo) }}" alt="{{ $item->nama_organisasi }}" class="ormawa-logo-img">
                   @else
-                    <div class="w-100 h-100 rounded-circle d-flex align-items-center justify-content-center text-white fw-bold" style="background: linear-gradient(135deg, #1b2b13 0%, #56823D 100%); font-size: 18px;">
+                    <div class="w-100 h-100 rounded-circle d-flex align-items-center justify-content-center text-white fw-bold" style="background: linear-gradient(135deg, #173B65 0%, #2563A6 100%); font-size: 18px;">
                       {{ strtoupper(substr($item->singkatan ?: $item->nama_organisasi, 0, 2)) }}
                     </div>
                   @endif

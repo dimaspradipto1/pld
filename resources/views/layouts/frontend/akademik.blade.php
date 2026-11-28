@@ -59,7 +59,7 @@
 
           {{-- Portal Link Eksternal (SIAKAD dll) --}}
           @if(!empty($item->link_url))
-            <div class="p-4 rounded-4 mb-4 text-white d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3" style="background: linear-gradient(135deg, #1b2b13 0%, #56823D 100%);">
+            <div class="p-4 rounded-4 mb-4 text-white d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-3" style="background: linear-gradient(135deg, #173B65 0%, #2563A6 100%);">
               <div>
                 <h5 class="fw-bold text-white mb-1"><i class="bi bi-laptop text-warning me-2"></i>Akses Langsung Sistem Online</h5>
                 <p class="text-white-50 small mb-0">Klik tombol untuk masuk ke portal sistem resmi PLD UIS.</p>
@@ -103,7 +103,7 @@
         </div>
 
         {{-- Widget Kontak / PMB --}}
-        <div class="p-4 rounded-4 text-white" style="background: linear-gradient(135deg, #1b2b13 0%, #375326 100%); border: 1px solid rgba(255, 255, 255, 0.1);">
+        <div class="p-4 rounded-4 text-white" style="background: linear-gradient(135deg, #0F2947 0%, #173B65 100%); border: 1px solid rgba(255, 255, 255, 0.1);">
           <div class="badge px-3 py-1 rounded-pill mb-2" style="background: var(--pld-orange); color: #ffffff; font-weight: 800; font-size: 11px;">
             INFORMASI PMB
           </div>

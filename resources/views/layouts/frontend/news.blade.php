@@ -142,7 +142,7 @@
           </button>
           <button type="submit" aria-label="Cari">
             <i class="bi bi-search" id="portal-news-search-icon"></i>
-            <span class="spinner-border spinner-border-sm d-none" id="portal-news-search-spinner" role="status" style="width: 14px; height: 14px; color: var(--pld-purple, #56823D);"></span>
+            <span class="spinner-border spinner-border-sm d-none" id="portal-news-search-spinner" role="status" style="width: 14px; height: 14px; color: var(--pld-purple, #2563A6);"></span>
           </button>
         </form>
 

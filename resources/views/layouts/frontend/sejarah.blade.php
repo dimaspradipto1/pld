@@ -48,7 +48,7 @@
       </div>
 
       <div class="col-lg-6" data-aos="fade-left">
-        <div class="p-4 rounded-4 text-white" style="background: linear-gradient(135deg, #1b2b13 0%, #375326 100%); border: 2px solid var(--pld-purple);">
+        <div class="p-4 rounded-4 text-white" style="background: linear-gradient(135deg, #0F2947 0%, #173B65 100%); border: 2px solid var(--pld-purple);">
           <div class="d-flex align-items-center gap-3 mb-3">
             <div class="p-3 rounded-3" style="background: var(--pld-orange); color: #ffffff;">
               <i class="bi bi-hourglass-split fs-2"></i>

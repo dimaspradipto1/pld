@@ -687,10 +687,15 @@
             </div>
             <div class="card-body pt-0">
               <div class="d-flex flex-wrap gap-2">
-                <!-- Preset 0: Hijau Khas PLD UIS (Default) -->
-                <button type="button" class="preset-palette-btn" onclick="applyPreset('#56823D', '#ffffff', '#73985c', '#A8D27D', '#6d9455', '#ffffff', '#233618', '#ffffff', '#3b5d28', '#ffffff', '#ffffff', '#D99032', '#ffffff', '#ffd026', '#56823D', '#ffffff', '#56823D', '#ffffff', '#D99032', '#ffffff')">
-                  <span class="preset-color-dot" style="background: #56823D;"></span>
-                  <span>Hijau PLD UIS (Default)</span>
+                <!-- Preset 0: PA – Professional Accessibility (Default) -->
+                <button type="button" class="preset-palette-btn" onclick="applyPreset('#173B65', '#ffffff', '#2563A6', '#F2C14E', '#2563A6', '#ffffff', '#0F2947', '#ffffff', '#173B65', '#ffffff', '#F2C14E', '#F2C14E', '#ffffff', '#F2C14E', '#2563A6', '#ffffff', '#2563A6', '#ffffff', '#F2C14E', '#173B65')">
+                  <span class="preset-color-dot" style="background: #173B65;"></span>
+                  <span>PA – Professional Accessibility (Default)</span>
+                </button>
+                <!-- Preset 1: Inclusive Teal & Navy -->
+                <button type="button" class="preset-palette-btn" onclick="applyPreset('#168C83', '#ffffff', '#173B65', '#F2C14E', '#173B65', '#ffffff', '#0F2947', '#ffffff', '#173B65', '#ffffff', '#F2C14E', '#168C83', '#ffffff', '#F2C14E', '#168C83', '#ffffff', '#173B65', '#ffffff', '#F2C14E', '#173B65')">
+                  <span class="preset-color-dot" style="background: #168C83;"></span>
+                  <span>Inclusive Teal &amp; Navy</span>
                 </button>
                 <!-- Preset 1: Kuning Khas UIS -->
                 <button type="button" class="preset-palette-btn" onclick="applyPreset('#f9dc4b', '#000000', '#000000', '#ffffff', '#000000', '#ffffff', '#000000', '#ffffff', '#000000', '#ffffff', '#f9dc4b', '#f9dc4b', '#ffffff', '#f9dc4b', '#f9dc4b', '#000000', '#ffffff', '#000000', '#000000', '#ffffff')">

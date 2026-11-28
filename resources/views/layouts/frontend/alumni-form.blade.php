@@ -44,7 +44,7 @@
           </div>
         </div>
 
-        <div class="card border-0 shadow-lg p-4 p-md-5" style="border-radius: 24px; background: var(--white); border: 1px solid #ede4f2 !important;">
+        <div class="card border-0 shadow-lg p-4 p-md-5" style="border-radius: 24px; background: var(--white); border: 1px solid #D5E4F3 !important;">
           
           <div class="text-center mb-4">
             <div class="section-label mx-auto">Kisah Sukses Alumni</div>
@@ -118,7 +118,7 @@
                 <input type="hidden" id="kategoriValue" name="kategori" value="{{ $isCustom ? $oldKategori : ($oldKategori ?: 'Alumni') }}">
                 {{-- Custom input (shown when Lainnya selected) --}}
                 <div id="kategoriCustomWrap" style="margin-top: 8px; display: {{ $isCustom ? 'block' : 'none' }};">
-                  <input type="text" id="kategoriCustomInput" class="form-control form-control-lg" placeholder="Contoh: Puskesmas, NGO Kesehatan, Peneliti..." value="{{ $isCustom ? $oldKategori : '' }}" style="border-radius: 12px; font-size: 14px; border-color: #56823D;" oninput="document.getElementById('kategoriValue').value = this.value">
+                  <input type="text" id="kategoriCustomInput" class="form-control form-control-lg" placeholder="Contoh: Puskesmas, NGO Kesehatan, Peneliti..." value="{{ $isCustom ? $oldKategori : '' }}" style="border-radius: 12px; font-size: 14px; border-color: #2563A6;" oninput="document.getElementById('kategoriValue').value = this.value">
                   <div class="small text-muted mt-1"><i class="bi bi-info-circle me-1"></i>Tuliskan kategori Anda secara spesifik.</div>
                 </div>
                 @error('kategori')
@@ -160,7 +160,7 @@
             </div>
           </form>
 
-          <div class="text-center mt-4 pt-3 border-top" style="border-color: #f2e9f7 !important;">
+          <div class="text-center mt-4 pt-3 border-top" style="border-color: #D5E4F3 !important;">
             <a href="{{ route('login') }}" class="text-decoration-none small text-muted">
               <i class="bi bi-arrow-left me-1"></i> Kembali ke Halaman Login Portal
             </a>

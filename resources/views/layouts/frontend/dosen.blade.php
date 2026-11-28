@@ -48,7 +48,7 @@
         {{-- Info Total --}}
         <div class="col-lg-5 col-md-6">
           <div class="d-flex align-items-center gap-3">
-            <div class="rounded-circle p-2 d-flex align-items-center justify-content-center text-white" style="width: 44px; height: 44px; background: #56823D;">
+            <div class="rounded-circle p-2 d-flex align-items-center justify-content-center text-white" style="width: 44px; height: 44px; background: #2563A6;">
               <i class="bi bi-people-fill fs-5"></i>
             </div>
             <div>
@@ -69,7 +69,7 @@
                 <i class="bi bi-search"></i>
               </span>
               <input type="text" name="q" class="form-control border-start-0 ps-0" placeholder="Cari nama dosen, NIDN, NUPTK, jabatan..." value="{{ $search ?? '' }}">
-              <button class="btn text-white px-3 fw-semibold" type="submit" style="background: #D99032;">
+              <button class="btn text-white px-3 fw-semibold" type="submit" style="background: #2563A6;">
                 Cari
               </button>
             </div>
@@ -112,7 +112,7 @@
                       @if(!empty($dosen->foto))
                         <img src="{{ asset('storage/' . $dosen->foto) }}" alt="{{ $dosen->nama_dosen }}" class="rounded-circle shadow-sm" style="width: 42px; height: 42px; object-fit: cover; border: 2px solid var(--pld-purple-light);">
                       @else
-                        <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold shadow-sm" style="width: 42px; height: 42px; background: linear-gradient(135deg, #1b2b13 0%, #56823D 100%); font-size: 14px;">
+                        <div class="rounded-circle d-flex align-items-center justify-content-center text-white fw-bold shadow-sm" style="width: 42px; height: 42px; background: linear-gradient(135deg, #173B65 0%, #2563A6 100%); font-size: 14px;">
                           {{ strtoupper(substr($dosen->nama_dosen, 0, 1)) }}
                         </div>
                       @endif
@@ -124,7 +124,7 @@
                   </td>
                   <td class="text-center">
                     @if(!empty($dosen->jabatan_fungsional))
-                      <span class="badge" style="background:#56823D; color:#fff; font-size:12px; font-weight:600; padding:6px 12px; border-radius:20px;">
+                      <span class="badge" style="background:#2563A6; color:#fff; font-size:12px; font-weight:600; padding:6px 12px; border-radius:20px;">
                         {{ $dosen->jabatan_fungsional }}
                       </span>
                     @else
@@ -176,7 +176,7 @@
     @endif
 
     <!-- Info Bantuan Box -->
-    <div class="mt-5 p-4 rounded-4 text-white d-flex flex-wrap align-items-center justify-content-between gap-3 shadow-sm" style="background: linear-gradient(135deg, #1b2b13 0%, #56823D 100%); border: 1px solid rgba(255,255,255,0.2);" data-aos="fade-up">
+    <div class="mt-5 p-4 rounded-4 text-white d-flex flex-wrap align-items-center justify-content-between gap-3 shadow-sm" style="background: linear-gradient(135deg, #173B65 0%, #2563A6 100%); border: 1px solid rgba(255,255,255,0.2);" data-aos="fade-up">
       <div>
         <h5 class="fw-bold text-white mb-1"><i class="bi bi-mortarboard-fill me-2 text-warning"></i>Tertarik Menjadi Mahasiswa Bimbingan Dosen PLD UIS?</h5>
         <p class="text-white-50 small mb-0">Daftarkan diri Anda pada program sarjana & magister kesehatan melalui jalur PMB Online.</p>

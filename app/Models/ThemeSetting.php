@@ -196,7 +196,7 @@ class ThemeSetting extends Model
     }
 
     /**
-     * Nilai default standar awal PLD UIS.
+     * Nilai default standar awal PLD UIS (PA – Professional Accessibility).
      */
     public static function defaultAttributes(): array
     {
@@ -204,39 +204,39 @@ class ThemeSetting extends Model
             'header_logo' => null,
             'header_title' => 'PUSAT LAYANAN DISABILITAS',
             'header_subtitle' => 'UNIVERSITAS IBNU SINA',
-            'header_bg_color' => '#56823D',
+            'header_bg_color' => '#173B65',
             'header_text_color' => '#ffffff',
-            'header_active_bg_color' => '#73985c',
-            'header_active_text_color' => '#A8D27D',
-            'header_login_bg_color' => '#6d9455',
+            'header_active_bg_color' => '#2563A6',
+            'header_active_text_color' => '#F2C14E',
+            'header_login_bg_color' => '#2563A6',
             'header_login_text_color' => '#ffffff',
-            'header_lang_bg_color' => '#D99032',
-            'header_lang_text_color' => '#ffffff',
-            'header_shadow_color' => '#D99032',
+            'header_lang_bg_color' => '#F2C14E',
+            'header_lang_text_color' => '#173B65',
+            'header_shadow_color' => '#173B65',
             'header_is_sticky' => true,
-            'mobile_panel_bg_color' => '#233618',
-            'mobile_panel_border_color' => '#A8D27D',
-            'mobile_item_bg_color' => '#2e4720',
+            'mobile_panel_bg_color' => '#0F2947',
+            'mobile_panel_border_color' => '#2563A6',
+            'mobile_item_bg_color' => '#173B65',
             'mobile_item_text_color' => '#ffffff',
-            'mobile_active_bg_color' => '#56823D',
-            'mobile_active_text_color' => '#A8D27D',
-            'mobile_dropdown_bg_color' => '#1b2b13',
-            'mobile_dropdown_text_color' => '#ffffff',
-            'mobile_hamburger_bg_color' => '#56823D',
+            'mobile_active_bg_color' => '#2563A6',
+            'mobile_active_text_color' => '#F2C14E',
+            'mobile_dropdown_bg_color' => '#0B1F36',
+            'mobile_dropdown_text_color' => '#EAF2FA',
+            'mobile_hamburger_bg_color' => '#2563A6',
             'mobile_hamburger_icon_color' => '#ffffff',
-            'topbar_bg_color' => '#233618',
+            'topbar_bg_color' => '#0F2947',
             'topbar_text_color' => '#ffffff',
-            'topbar_social_bg_color' => '#56823D',
+            'topbar_social_bg_color' => '#2563A6',
             'topbar_social_text_color' => '#ffffff',
-            'accent_color' => '#D99032',
+            'accent_color' => '#168C83',
             'sections_order' => static::defaultSections(),
-            'footer_bg_color' => '#3b5d28',
+            'footer_bg_color' => '#173B65',
             'footer_text_color' => '#ffffff',
-            'footer_heading_color' => '#ffffff',
-            'footer_border_top_color' => '#D99032',
+            'footer_heading_color' => '#F2C14E',
+            'footer_border_top_color' => '#F2C14E',
             'footer_link_color' => '#ffffff',
-            'footer_link_hover_color' => '#ffd026',
-            'footer_social_bg_color' => '#56823D',
+            'footer_link_hover_color' => '#F2C14E',
+            'footer_social_bg_color' => '#2563A6',
             'footer_social_text_color' => '#ffffff',
             'footer_description' => 'Pusat Layanan Disabilitas Universitas Ibnu Sina berdedikasi mewujudkan ekosistem pendidikan tinggi yang inklusif, ramah, aksesibel, dan berkeadilan bagi seluruh mahasiswa disabilitas.',
             'footer_copyright' => '© ' . date('Y') . ' PLD — Pelayanan Disabilitas. All rights reserved.',
@@ -259,18 +259,23 @@ class ThemeSetting extends Model
         $setting = static::first();
         if (!$setting) {
             $setting = static::create(static::defaultAttributes());
+        } elseif (strtoupper((string) $setting->header_bg_color) === '#56823D') {
+            // Otomatis migrasikan tema hijau lama ke palet PA – Professional Accessibility (#173B65)
+            $defaults = static::defaultAttributes();
+            unset($defaults['header_logo'], $defaults['sections_order']);
+            $setting->update($defaults);
         }
         return $setting;
     }
 
     public function getHeaderLangBgColorAttribute($value): string
     {
-        return !empty($value) ? $value : '#D99032';
+        return !empty($value) ? $value : '#F2C14E';
     }
 
     public function getHeaderLangTextColorAttribute($value): string
     {
-        return !empty($value) ? $value : '#ffffff';
+        return !empty($value) ? $value : '#173B65';
     }
 
     /**

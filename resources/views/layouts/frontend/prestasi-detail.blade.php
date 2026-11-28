@@ -36,8 +36,8 @@
             <img src="{{ asset('storage/' . $prestasi->foto) }}" alt="{{ $prestasi->judul_prestasi }}" class="prestasi-img-main img-fluid">
           </div>
         @else
-          <div class="p-5 rounded-4 text-center text-white mb-4" style="background: linear-gradient(135deg, #1b2b13 0%, #56823D 100%);">
-            <i class="bi bi-trophy-fill" style="font-size: 64px; color: #D99032;"></i>
+          <div class="p-5 rounded-4 text-center text-white mb-4" style="background: linear-gradient(135deg, #173B65 0%, #2563A6 100%);">
+            <i class="bi bi-trophy-fill" style="font-size: 64px; color: #F2C14E;"></i>
             <h4 class="fw-bold mt-2 mb-0">Prestasi Sivitas PLD UIS</h4>
           </div>
         @endif
@@ -147,8 +147,8 @@
                   @if(!empty($other->foto))
                     <img src="{{ asset('storage/' . $other->foto) }}" alt="{{ $other->judul_prestasi }}" class="other-prestasi-img">
                   @else
-                    <div class="other-prestasi-img d-flex align-items-center justify-content-center text-white" style="background: #56823D;">
-                      <i class="bi bi-trophy-fill" style="color: #D99032;"></i>
+                    <div class="other-prestasi-img d-flex align-items-center justify-content-center text-white" style="background: #2563A6;">
+                      <i class="bi bi-trophy-fill" style="color: #F2C14E;"></i>
                     </div>
                   @endif
                   <div class="flex-grow-1">

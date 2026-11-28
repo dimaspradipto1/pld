@@ -1,6 +1,6 @@
 {{-- Active Filter Notification --}}
 @if(!empty($selectedCat) || !empty($search))
-  <div class="d-flex align-items-center justify-content-between px-3 py-2 mb-4 rounded-3 small bg-white shadow-sm" style="border: 1px solid rgba(86, 130, 61, 0.2);">
+  <div class="d-flex align-items-center justify-content-between px-3 py-2 mb-4 rounded-3 small bg-white shadow-sm" style="border: 1px solid rgba(37, 99, 166, 0.2);">
     <div class="text-muted">
       @if(!empty($selectedCat))
         Menampilkan kategori: <strong class="text-dark">{{ $selectedCat }}</strong>
@@ -8,7 +8,7 @@
       @if(!empty($search))
         {{ !empty($selectedCat) ? '• ' : '' }}Pencarian: <strong class="text-dark">"{{ $search }}"</strong>
       @endif
-      <span class="badge ms-1" style="background: var(--pld-purple, #56823D); color: #fff;">{{ $newsList->total() }} ditemukan</span>
+      <span class="badge ms-1" style="background: var(--pld-purple, #2563A6); color: #fff;">{{ $newsList->total() }} ditemukan</span>
     </div>
     <a href="{{ route('homepage.news', !empty($selectedCat) && !empty($search) ? ['category' => $selectedCat] : []) }}" class="text-danger fw-bold text-decoration-none small portal-news-reset-link">
       <i class="bi bi-x-circle me-1"></i> Reset Filter

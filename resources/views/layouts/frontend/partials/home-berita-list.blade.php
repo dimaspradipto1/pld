@@ -1,9 +1,9 @@
 {{-- Active Search Notification --}}
 @if(!empty($searchBerita))
-  <div class="d-flex align-items-center justify-content-between px-3 py-2 mb-3 rounded-3 small" style="background: var(--pld-purple-light, #f0f6ec); border: 1px solid rgba(86, 130, 61, 0.2);">
+  <div class="d-flex align-items-center justify-content-between px-3 py-2 mb-3 rounded-3 small" style="background: var(--pld-purple-light, #EAF2FA); border: 1px solid rgba(37, 99, 166, 0.2);">
     <span class="text-muted">
       Menampilkan hasil pencarian: <strong class="text-dark">"{{ $searchBerita }}"</strong>
-      <span class="badge ms-1" style="background: var(--pld-purple, #56823D); color: #fff;">{{ $latestNews->total() }} ditemukan</span>
+      <span class="badge ms-1" style="background: var(--pld-purple, #2563A6); color: #fff;">{{ $latestNews->total() }} ditemukan</span>
     </span>
     <a href="{{ route('homepage') }}#berita" class="text-danger fw-bold text-decoration-none home-news-reset-link">
       <i class="bi bi-x-circle me-1"></i>Reset

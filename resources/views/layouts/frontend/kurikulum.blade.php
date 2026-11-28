@@ -45,7 +45,7 @@
     <!-- Summary & Info -->
     <div class="d-flex flex-wrap justify-content-between align-items-center mb-4 bg-white p-3 rounded-4 shadow-sm border" data-aos="fade-up">
       <div class="d-flex align-items-center gap-3">
-        <div class="rounded-circle p-2 d-flex align-items-center justify-content-center text-white" style="width: 44px; height: 44px; background: #56823D;">
+        <div class="rounded-circle p-2 d-flex align-items-center justify-content-center text-white" style="width: 44px; height: 44px; background: #2563A6;">
           <i class="bi bi-book-half fs-5"></i>
         </div>
         <div>
@@ -138,7 +138,7 @@
     </div>
 
     <!-- Info Bantuan Box -->
-    <div class="mt-5 p-4 rounded-4 text-white d-flex flex-wrap align-items-center justify-content-between gap-3 shadow-sm" style="background: linear-gradient(135deg, #1b2b13 0%, #56823D 100%); border: 1px solid rgba(255,255,255,0.2);" data-aos="fade-up">
+    <div class="mt-5 p-4 rounded-4 text-white d-flex flex-wrap align-items-center justify-content-between gap-3 shadow-sm" style="background: linear-gradient(135deg, #173B65 0%, #2563A6 100%); border: 1px solid rgba(255,255,255,0.2);" data-aos="fade-up">
       <div>
         <h5 class="fw-bold text-white mb-1"><i class="bi bi-question-circle-fill me-2 text-warning"></i>Butuh Informasi Kurikulum & Konversi SKS?</h5>
         <p class="text-white-50 small mb-0">Hubungi Bagian Akademik & Tata Usaha PLD UIS untuk panduan registrasi mata kuliah dan bimbingan akademik.</p>

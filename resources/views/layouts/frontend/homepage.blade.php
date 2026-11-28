@@ -75,7 +75,7 @@
         @endforeach
       @else
         <div class="carousel-item active">
-          <div class="hero-banner-img d-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, #1b2b13 0%, #56823D 100%); min-height: 360px; color: #ffffff;">
+          <div class="hero-banner-img d-flex align-items-center justify-content-center" style="background: linear-gradient(135deg, #173B65 0%, #2563A6 100%); min-height: 360px; color: #ffffff;">
             <div class="text-center p-4">
               <div class="mb-3">
                 <i class="bi bi-megaphone fs-1" style="color: var(--pld-orange);"></i>
@@ -154,7 +154,7 @@
             @if(!empty($sambutanDekan?->foto_dekan))
               <img src="{{ asset('storage/' . $sambutanDekan->foto_dekan) }}" alt="{{ $sambutanDekan->nama_dekan ?? 'Dekan PLD UIS' }}" class="rounded-circle shadow-sm" style="width: 72px; height: 72px; object-fit: cover; border: 3px solid var(--pld-purple); flex-shrink:0;">
             @else
-              <div style="width: 68px; height: 68px; border-radius: 50%; background: linear-gradient(135deg, #56823D 0%, #1b2b13 100%); color: white; display:flex; align-items:center; justify-content:center; font-size:28px; flex-shrink:0; border: 3px solid var(--pld-orange);">
+              <div style="width: 68px; height: 68px; border-radius: 50%; background: linear-gradient(135deg, #2563A6 0%, #173B65 100%); color: white; display:flex; align-items:center; justify-content:center; font-size:28px; flex-shrink:0; border: 3px solid var(--pld-orange);">
                 <i class="bi bi-person-badge-fill"></i>
               </div>
             @endif
@@ -184,7 +184,7 @@
      3b. STATISTIK FAKULTAS — "PLD DALAM ANGKA"
 ═══════════════════════════════════════════════ -->
 @if(isset($facultyStat) && $facultyStat)
-<section id="statistik-fakultas" style="background: linear-gradient(135deg, #1b2b13 0%, #375326 40%, #56823D 100%); padding: 40px 0; overflow: hidden; position: relative;">
+<section id="statistik-fakultas" style="background: linear-gradient(135deg, #0F2947 0%, #173B65 45%, #2563A6 100%); padding: 40px 0; overflow: hidden; position: relative;">
 
   {{-- Decorative blur shapes --}}
   <div style="position:absolute;top:-60px;left:-60px;width:220px;height:220px;border-radius:50%;background:rgba(255,255,255,0.05);pointer-events:none;"></div>
@@ -204,7 +204,7 @@
           <div class="col-6 col-sm-3">
             <div style="text-align:center;padding:14px 8px;background:rgba(255,255,255,0.1);border-radius:16px;border:1px solid rgba(255,255,255,0.18);backdrop-filter:blur(8px);height:100%;display:flex;flex-direction:column;justify-content:center;">
               <div class="stat-count" data-target="{{ $facultyStat->jumlah_prodi }}"
-                   style="font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;color:#A8D27D;line-height:1;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-0.5px;">
+                   style="font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;color:#F2C14E;line-height:1;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-0.5px;">
                 {{ $facultyStat->jumlah_prodi }}
               </div>
               <div style="color:rgba(255,255,255,0.9);font-size:0.75rem;margin-top:6px;font-weight:600;letter-spacing:0.3px;text-transform:uppercase;">
@@ -217,7 +217,7 @@
           <div class="col-6 col-sm-3">
             <div style="text-align:center;padding:14px 8px;background:rgba(255,255,255,0.1);border-radius:16px;border:1px solid rgba(255,255,255,0.18);backdrop-filter:blur(8px);height:100%;display:flex;flex-direction:column;justify-content:center;">
               <div class="stat-count" data-target="{{ $facultyStat->total_mahasiswa }}"
-                   style="font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;color:#A8D27D;line-height:1;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-0.5px;">
+                   style="font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;color:#F2C14E;line-height:1;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-0.5px;">
                 {{ number_format($facultyStat->total_mahasiswa, 0, ',', '.') }}
               </div>
               <div style="color:rgba(255,255,255,0.9);font-size:0.75rem;margin-top:6px;font-weight:600;letter-spacing:0.3px;text-transform:uppercase;">
@@ -230,7 +230,7 @@
           <div class="col-6 col-sm-3">
             <div style="text-align:center;padding:14px 8px;background:rgba(255,255,255,0.1);border-radius:16px;border:1px solid rgba(255,255,255,0.18);backdrop-filter:blur(8px);height:100%;display:flex;flex-direction:column;justify-content:center;">
               <div class="stat-count" data-target="{{ $facultyStat->total_dosen }}"
-                   style="font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;color:#A8D27D;line-height:1;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-0.5px;">
+                   style="font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;color:#F2C14E;line-height:1;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-0.5px;">
                 {{ $facultyStat->total_dosen }}
               </div>
               <div style="color:rgba(255,255,255,0.9);font-size:0.75rem;margin-top:6px;font-weight:600;letter-spacing:0.3px;text-transform:uppercase;">
@@ -243,7 +243,7 @@
           <div class="col-6 col-sm-3">
             <div style="text-align:center;padding:14px 8px;background:rgba(255,255,255,0.1);border-radius:16px;border:1px solid rgba(255,255,255,0.18);backdrop-filter:blur(8px);height:100%;display:flex;flex-direction:column;justify-content:center;">
               <div class="stat-count" data-target="{{ $facultyStat->total_alumni }}"
-                   style="font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;color:#A8D27D;line-height:1;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-0.5px;">
+                   style="font-size:clamp(1.7rem,4vw,2.4rem);font-weight:800;color:#F2C14E;line-height:1;font-family:'Plus Jakarta Sans',sans-serif;letter-spacing:-0.5px;">
                 {{ number_format($facultyStat->total_alumni, 0, ',', '.') }}
               </div>
               <div style="color:rgba(255,255,255,0.9);font-size:0.75rem;margin-top:6px;font-weight:600;letter-spacing:0.3px;text-transform:uppercase;">
@@ -443,7 +443,7 @@
             <div class="p-4 rounded-4 bg-white h-100 d-flex flex-column justify-content-between shadow-sm" style="border: 1px solid var(--border-light, #e2e8f0); transition: all 0.3s ease;">
               <div>
                 <div class="d-flex justify-content-between align-items-center mb-3">
-                  <span class="badge px-3 py-1" style="background: var(--pld-purple-light, #f0f6ec); color: var(--pld-purple, #56823D); font-size: 11px; font-weight: 700; border-radius: 6px;">{{ $pk->kategori }}</span>
+                  <span class="badge px-3 py-1" style="background: var(--pld-purple-light, #EAF2FA); color: var(--pld-purple, #2563A6); font-size: 11px; font-weight: 700; border-radius: 6px;">{{ $pk->kategori }}</span>
                   <span class="badge bg-light text-dark border small" style="font-size: 11px;">{{ $pk->status }}</span>
                 </div>
                 <h4 class="fw-bold text-dark fs-6 mb-2">{{ $pk->judul }}</h4>
@@ -468,11 +468,11 @@
 <!-- ═══════════════════════════════════════════════
      8. PROGRAM VOLUNTEER & RELAWAN INKLUSIF
 ═══════════════════════════════════════════════ -->
-<section class="py-5" style="background: linear-gradient(135deg, #1b2b13 0%, #56823D 100%); color: #ffffff;" id="volunteer-cta">
+<section class="py-5" style="background: linear-gradient(135deg, #173B65 0%, #2563A6 100%); color: #ffffff;" id="volunteer-cta">
   <div class="container py-3">
     <div class="row align-items-center g-5">
       <div class="col-lg-7" data-aos="fade-right">
-        <span class="badge px-3 py-2 rounded-pill mb-3" style="background: rgba(168, 210, 125, 0.25); color: #A8D27D; font-weight: 800; font-size: 12px; letter-spacing: 0.5px;">
+        <span class="badge px-3 py-2 rounded-pill mb-3" style="background: rgba(242, 193, 78, 0.2); color: #F2C14E; font-weight: 800; font-size: 12px; letter-spacing: 0.5px;">
           <i class="bi bi-heart-fill text-danger me-1"></i> OPEN RECRUITMENT VOLUNTEER
         </span>
         <h2 class="display-6 fw-bold text-white mb-3">Jadilah Sahabat Belajar &amp; <em>Relawan Inklusif</em></h2>
@@ -480,7 +480,7 @@
           Bergabunglah bersama keluarga besar Pusat Layanan Disabilitas Universitas Ibnu Sina sebagai relawan pendamping akademik (notetaker, reader, mobilitas) dan juru bahasa isyarat. Raih pengalaman sosial nyata, pelatihan BISINDO bersertifikat, dan poin SKPI resmi Rektorat.
         </p>
         <div class="d-flex flex-wrap gap-3">
-          <a href="{{ route('homepage.volunteer') }}" class="btn btn-warning px-4 py-3 fw-bold rounded-pill shadow" style="background: #D99032; color: #ffffff; border: none;">
+          <a href="{{ route('homepage.volunteer') }}" class="btn btn-warning px-4 py-3 fw-bold rounded-pill shadow" style="background: #F2C14E; color: #173B65; border: none;">
             <i class="bi bi-send-fill me-1"></i> Daftar Relawan Sekarang
           </a>
           <a href="{{ route('homepage.layanan') }}" class="btn btn-outline-light px-4 py-3 rounded-pill fw-semibold">
@@ -534,8 +534,8 @@
                 @if(!empty($prestasi->foto))
                   <img src="{{ asset('storage/' . $prestasi->foto) }}" alt="{{ $prestasi->judul_prestasi }}" class="prestasi-img">
                 @else
-                  <div class="d-flex align-items-center justify-content-center h-100 text-white flex-column gap-2" style="background: linear-gradient(135deg, #1b2b13 0%, #56823D 100%);">
-                    <i class="bi bi-trophy-fill" style="font-size: 44px; color: #D99032;"></i>
+                  <div class="d-flex align-items-center justify-content-center h-100 text-white flex-column gap-2" style="background: linear-gradient(135deg, #173B65 0%, #2563A6 100%);">
+                    <i class="bi bi-trophy-fill" style="font-size: 44px; color: #F2C14E;"></i>
                     <span class="small fw-semibold text-white-50">PLD UIS Achievement</span>
                   </div>
                 @endif
@@ -558,7 +558,7 @@
                   </h4>
 
                   <div class="d-flex align-items-center gap-2 mb-3 mt-3">
-                    <div class="rounded-circle d-flex align-items-center justify-content-center text-white flex-shrink-0" style="width: 32px; height: 32px; background: #56823D; font-size: 13px;">
+                    <div class="rounded-circle d-flex align-items-center justify-content-center text-white flex-shrink-0" style="width: 32px; height: 32px; background: #2563A6; font-size: 13px;">
                       <i class="bi bi-person-fill"></i>
                     </div>
                     <div>
@@ -626,18 +626,18 @@
       <div class="row g-4">
         @foreach($organisasis->take(4) as $index => $ormawa)
           <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="{{ ($index + 1) * 100 }}">
-            <div class="p-4 rounded-4 bg-white border text-center h-100 shadow-sm d-flex flex-column justify-content-between" style="transition: all 0.3s ease; border-color: #ede4f2 !important;">
+            <div class="p-4 rounded-4 bg-white border text-center h-100 shadow-sm d-flex flex-column justify-content-between" style="transition: all 0.3s ease; border-color: #D5E4F3 !important;">
               <div>
-                <div style="width: 70px; height: 70px; border-radius: 50%; background: #ffffff; border: 2px solid #ecd8f5; box-shadow: 0 4px 12px rgba(0,0,0,0.06); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 14px; padding: 5px;">
+                <div style="width: 70px; height: 70px; border-radius: 50%; background: #ffffff; border: 2px solid #D5E4F3; box-shadow: 0 4px 12px rgba(0,0,0,0.06); display: inline-flex; align-items: center; justify-content: center; margin-bottom: 14px; padding: 5px;">
                   @if(!empty($ormawa->logo))
                     <img src="{{ asset('storage/' . $ormawa->logo) }}" alt="{{ $ormawa->nama_organisasi }}" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 50%;">
                   @else
-                    <span class="fw-bold" style="color: #56823D; font-size: 16px;">{{ strtoupper(substr($ormawa->singkatan ?: $ormawa->nama_organisasi, 0, 2)) }}</span>
+                    <span class="fw-bold" style="color: #2563A6; font-size: 16px;">{{ strtoupper(substr($ormawa->singkatan ?: $ormawa->nama_organisasi, 0, 2)) }}</span>
                   @endif
                 </div>
 
                 <div class="mb-2">
-                  <span class="badge" style="background: rgba(86, 130, 61, 0.12); color: #56823D; font-size: 11px; font-weight: 700; border-radius: 20px; padding: 4px 10px;">
+                  <span class="badge" style="background: rgba(37, 99, 166, 0.12); color: #2563A6; font-size: 11px; font-weight: 700; border-radius: 20px; padding: 4px 10px;">
                     {{ $ormawa->kategori }}
                   </span>
                 </div>
@@ -748,22 +748,22 @@
                 $initials = substr($initials, 0, 2);
               @endphp
               <div class="swiper-slide h-auto">
-                <div class="testi-card h-100 shadow-sm" style="background: #ffffff; border: 1.5px solid #f0e6f5; border-radius: 20px; padding: 28px 24px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.3s ease;">
+                <div class="testi-card h-100 shadow-sm" style="background: #ffffff; border: 1.5px solid #D5E4F3; border-radius: 20px; padding: 28px 24px; display: flex; flex-direction: column; justify-content: space-between; transition: all 0.3s ease;">
                   <div>
                     <div class="d-flex align-items-center justify-content-between mb-3">
-                      <div class="testi-stars m-0" style="color: #D99032; font-size: 15px; display: flex; gap: 3px;">
+                      <div class="testi-stars m-0" style="color: #F2C14E; font-size: 15px; display: flex; gap: 3px;">
                         @for($s = 1; $s <= 5; $s++)
                           <i class="bi bi-star{{ $s <= $testi->bintang ? '-fill' : '' }}"></i>
                         @endfor
                       </div>
-                      <span class="badge" style="background: #f0f6ec; color: #56823D; font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 8px;">
+                      <span class="badge" style="background: #EAF2FA; color: #2563A6; font-size: 11px; font-weight: 600; padding: 5px 10px; border-radius: 8px;">
                         {{ $testi->kategori ?? 'Alumni' }}
                       </span>
                     </div>
                     <p class="testi-text mb-4" style="font-size: 14px; line-height: 1.6; color: #333333; font-style: italic;">"{{ $testi->pesan }}"</p>
                   </div>
-                  <div class="testi-author pt-3 border-top d-flex align-items-center gap-3" style="border-color: #f7effa !important;">
-                    <div class="testi-avatar flex-shrink-0" style="width: 44px; height: 44px; border-radius: 50%; background: #56823D; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;">{{ $initials ?: 'AL' }}</div>
+                  <div class="testi-author pt-3 border-top d-flex align-items-center gap-3" style="border-color: #D5E4F3 !important;">
+                    <div class="testi-avatar flex-shrink-0" style="width: 44px; height: 44px; border-radius: 50%; background: #173B65; color: #ffffff; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 14px;">{{ $initials ?: 'AL' }}</div>
                     <div>
                       <div class="testi-name text-dark fw-bold" style="font-size: 14px; line-height: 1.3;">{{ $testi->nama }}</div>
                       <div class="testi-role text-muted small" style="font-size: 12px;">{{ $testi->pekerjaan ?? 'Alumni PLD UIS' }}</div>
@@ -780,8 +780,8 @@
       </div>
 
       <!-- Navigation Arrows -->
-      <div class="swiper-button-prev alumni-prev" style="color: #56823D;"></div>
-      <div class="swiper-button-next alumni-next" style="color: #56823D;"></div>
+      <div class="swiper-button-prev alumni-prev" style="color: #2563A6;"></div>
+      <div class="swiper-button-next alumni-next" style="color: #2563A6;"></div>
     </div>
 
     <div class="text-center mt-3" data-aos="fade-up">
@@ -804,7 +804,7 @@
         {{-- Header Berita + Search Bar --}}
         <div class="d-flex align-items-center justify-content-between mb-4 flex-wrap gap-3">
           <div class="d-flex align-items-center gap-2">
-            <i class="bi bi-newspaper fs-2" style="color: var(--pld-purple, #56823D);"></i>
+            <i class="bi bi-newspaper fs-2" style="color: var(--pld-purple, #2563A6);"></i>
             <h2 class="section-heading-pld mb-0">Berita</h2>
           </div>
           <form action="{{ route('homepage') }}#berita" method="GET" class="news-search-pill" id="home-news-search-form">
@@ -814,7 +814,7 @@
             </button>
             <button type="submit" aria-label="Cari Berita">
               <i class="bi bi-search" id="home-news-search-icon"></i>
-              <span class="spinner-border spinner-border-sm d-none" id="home-news-search-spinner" role="status" style="width: 14px; height: 14px; color: var(--pld-purple, #56823D);"></span>
+              <span class="spinner-border spinner-border-sm d-none" id="home-news-search-spinner" role="status" style="width: 14px; height: 14px; color: var(--pld-purple, #2563A6);"></span>
             </button>
           </form>
         </div>
@@ -831,7 +831,7 @@
         {{-- SECTION PENGUMUMAN --}}
         <div class="mb-4">
           <div class="d-flex align-items-center gap-2 mb-3">
-            <i class="bi bi-megaphone-fill fs-3" style="color: var(--pld-purple, #56823D);"></i>
+            <i class="bi bi-megaphone-fill fs-3" style="color: var(--pld-purple, #2563A6);"></i>
             <h3 class="section-heading-pld mb-0" style="font-size: 24px;">Pengumuman</h3>
           </div>
 
@@ -860,7 +860,7 @@
         {{-- SECTION AGENDA --}}
         <div class="mt-4 pt-3 border-top">
           <div class="d-flex align-items-center gap-2 mb-3">
-            <i class="bi bi-calendar4-week fs-3" style="color: var(--pld-purple, #56823D);"></i>
+            <i class="bi bi-calendar4-week fs-3" style="color: var(--pld-purple, #2563A6);"></i>
             <h3 class="section-heading-pld mb-0" style="font-size: 24px;">Agenda</h3>
           </div>
 

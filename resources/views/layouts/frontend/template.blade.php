@@ -67,39 +67,39 @@
   @stack('styles')
 
   @php
-    $thHdrBg      = $themeSetting?->header_bg_color ?: '#56823D';
+    $thHdrBg      = $themeSetting?->header_bg_color ?: '#173B65';
     $thHdrTxt     = $themeSetting?->header_text_color ?: '#ffffff';
-    $thHdrActBg   = $themeSetting?->header_active_bg_color ?: '#73985c';
-    $thHdrActTxt  = $themeSetting?->header_active_text_color ?: '#A8D27D';
-    $thHdrLogBg   = $themeSetting?->header_login_bg_color ?: '#6d9455';
+    $thHdrActBg   = $themeSetting?->header_active_bg_color ?: '#2563A6';
+    $thHdrActTxt  = $themeSetting?->header_active_text_color ?: '#F2C14E';
+    $thHdrLogBg   = $themeSetting?->header_login_bg_color ?: '#2563A6';
     $thHdrLogTxt  = $themeSetting?->header_login_text_color ?: '#ffffff';
-    $thHdrPmbBg   = $themeSetting?->header_lang_bg_color ?: '#D99032';
-    $thHdrPmbTxt  = $themeSetting?->header_lang_text_color ?: '#ffffff';
+    $thHdrPmbBg   = $themeSetting?->header_lang_bg_color ?: '#F2C14E';
+    $thHdrPmbTxt  = $themeSetting?->header_lang_text_color ?: '#173B65';
     $thHdrShadow  = $themeSetting?->header_shadow_color ?: $thHdrBg;
     $thHdrSticky  = $themeSetting ? ($themeSetting->header_is_sticky ?? true) : true;
-    $thTopBg      = $themeSetting?->topbar_bg_color ?: '#233618';
+    $thTopBg      = $themeSetting?->topbar_bg_color ?: '#0F2947';
     $thTopTxt     = $themeSetting?->topbar_text_color ?: '#ffffff';
-    $thTopSocBg   = $themeSetting?->topbar_social_bg_color ?: '#56823D';
+    $thTopSocBg   = $themeSetting?->topbar_social_bg_color ?: '#2563A6';
     $thTopSocTxt  = $themeSetting?->topbar_social_text_color ?: '#ffffff';
-    $thAccent     = $themeSetting?->accent_color ?: '#D99032';
-    $thFtrBg      = $themeSetting?->footer_bg_color ?: '#3b5d28';
+    $thAccent     = $themeSetting?->accent_color ?: '#168C83';
+    $thFtrBg      = $themeSetting?->footer_bg_color ?: '#173B65';
     $thFtrTxt     = $themeSetting?->footer_text_color ?: '#ffffff';
-    $thFtrHead    = $themeSetting?->footer_heading_color ?: '#ffffff';
-    $thFtrBorder  = $themeSetting?->footer_border_top_color ?: '#D99032';
+    $thFtrHead    = $themeSetting?->footer_heading_color ?: '#F2C14E';
+    $thFtrBorder  = $themeSetting?->footer_border_top_color ?: '#F2C14E';
     $thFtrLink    = $themeSetting?->footer_link_color ?: '#ffffff';
-    $thFtrLinkHov = $themeSetting?->footer_link_hover_color ?: '#ffd026';
-    $thFtrSocBg   = $themeSetting?->footer_social_bg_color ?: '#56823D';
+    $thFtrLinkHov = $themeSetting?->footer_link_hover_color ?: '#F2C14E';
+    $thFtrSocBg   = $themeSetting?->footer_social_bg_color ?: '#2563A6';
     $thFtrSocTxt  = $themeSetting?->footer_social_text_color ?: '#ffffff';
 
-    $thMobPanelBg     = $themeSetting?->mobile_panel_bg_color ?: '#233618';
-    $thMobPanelBorder = $themeSetting?->mobile_panel_border_color ?: '#A8D27D';
-    $thMobItemBg      = $themeSetting?->mobile_item_bg_color ?: '#2e4720';
+    $thMobPanelBg     = $themeSetting?->mobile_panel_bg_color ?: '#0F2947';
+    $thMobPanelBorder = $themeSetting?->mobile_panel_border_color ?: '#2563A6';
+    $thMobItemBg      = $themeSetting?->mobile_item_bg_color ?: '#173B65';
     $thMobItemTxt     = $themeSetting?->mobile_item_text_color ?: '#ffffff';
     $thMobActBg       = $themeSetting?->mobile_active_bg_color ?: $thHdrActBg;
     $thMobActTxt      = $themeSetting?->mobile_active_text_color ?: $thHdrActTxt;
-    $thMobDdBg        = $themeSetting?->mobile_dropdown_bg_color ?: '#1b2b13';
-    $thMobDdTxt       = $themeSetting?->mobile_dropdown_text_color ?: '#ffffff';
-    $thMobHamBg       = $themeSetting?->mobile_hamburger_bg_color ?: '#56823D';
+    $thMobDdBg        = $themeSetting?->mobile_dropdown_bg_color ?: '#0B1F36';
+    $thMobDdTxt       = $themeSetting?->mobile_dropdown_text_color ?: '#EAF2FA';
+    $thMobHamBg       = $themeSetting?->mobile_hamburger_bg_color ?: '#2563A6';
     $thMobHamIcon     = $themeSetting?->mobile_hamburger_icon_color ?: '#ffffff';
   @endphp
   <style id="dynamic-theme-styles">

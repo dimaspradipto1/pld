@@ -35,7 +35,7 @@
     <form method="GET" action="{{ route('homepage.statistik-mahasiswa') }}" class="row g-3 align-items-center justify-content-between">
       <div class="col-md-4 col-lg-3">
         <div class="d-flex align-items-center gap-2">
-          <div class="p-2 rounded-3 text-white" style="background:#56823D;">
+          <div class="p-2 rounded-3 text-white" style="background:#2563A6;">
             <i class="bi bi-people-fill fs-5"></i>
           </div>
           <div>
@@ -93,7 +93,7 @@
     <div class="row g-4 justify-content-center">
       @forelse($disabilitasCounts as $jenis => $count)
         @php
-          $meta = $disabilitasMeta[$jenis] ?? ['icon' => 'bi-universal-access', 'color' => '#56823D', 'bg' => '#eef6e9'];
+          $meta = $disabilitasMeta[$jenis] ?? ['icon' => 'bi-universal-access', 'color' => '#2563A6', 'bg' => '#EAF2FA'];
           $percent = $totalMahasiswa > 0 ? round(($count / $totalMahasiswa) * 100) : 0;
         @endphp
         <div class="col-6 col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="{{ $loop->iteration * 50 }}">
@@ -191,7 +191,7 @@
               <button type="button" id="search-mhs-clear" class="btn btn-link text-secondary text-decoration-none px-2 {{ empty($search) ? 'd-none' : '' }}" title="Hapus Pencarian">
                 <i class="bi bi-x-circle-fill"></i>
               </button>
-              <button class="btn btn-primary px-3 fw-semibold text-white" type="submit" style="background: #D99032; border-color: #D99032; border-radius: 0 10px 10px 0;">
+              <button class="btn btn-primary px-3 fw-semibold text-white" type="submit" style="background: #168C83; border-color: #F2C14E; border-radius: 0 10px 10px 0;">
                 Cari
               </button>
             </div>
@@ -231,8 +231,8 @@
         datasets: [{
           label: 'Jumlah Mahasiswa',
           data: fakultasData,
-          backgroundColor: '#56823D',
-          hoverBackgroundColor: '#D99032',
+          backgroundColor: '#2563A6',
+          hoverBackgroundColor: '#168C83',
           borderRadius: 8,
           borderSkipped: false,
           maxBarThickness: 55,
@@ -246,7 +246,7 @@
           tooltip: {
             backgroundColor: '#263238',
             titleColor: '#ffffff',
-            bodyColor: '#A8D27D',
+            bodyColor: '#F2C14E',
             padding: 12,
             cornerRadius: 10,
             callbacks: {
@@ -293,8 +293,8 @@
         datasets: [{
           label: 'Jumlah Mahasiswa',
           data: prodiData,
-          backgroundColor: '#56823D',
-          hoverBackgroundColor: '#D99032',
+          backgroundColor: '#2563A6',
+          hoverBackgroundColor: '#168C83',
           borderRadius: 8,
           borderSkipped: false,
           maxBarThickness: 45,
@@ -308,7 +308,7 @@
           tooltip: {
             backgroundColor: '#263238',
             titleColor: '#ffffff',
-            bodyColor: '#A8D27D',
+            bodyColor: '#F2C14E',
             padding: 12,
             cornerRadius: 10,
             callbacks: {

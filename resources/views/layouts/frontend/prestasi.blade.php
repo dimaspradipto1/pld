@@ -44,7 +44,7 @@
             <input type="hidden" name="tingkat" value="{{ $selectedTingkat }}">
           @endif
           <input type="text" name="q" value="{{ $search ?? '' }}" class="form-control form-control-sm rounded-pill px-3" placeholder="Cari nama / kejuaraan..." style="max-width: 240px;">
-          <button type="submit" class="btn btn-sm btn-primary rounded-pill px-3" style="background: #D99032; border-color: #D99032;">
+          <button type="submit" class="btn btn-sm btn-primary rounded-pill px-3" style="background: #168C83; border-color: #F2C14E;">
             <i class="bi bi-search"></i>
           </button>
         </form>
@@ -85,8 +85,8 @@
                 @if(!empty($prestasi->foto))
                   <img src="{{ asset('storage/' . $prestasi->foto) }}" alt="{{ $prestasi->judul_prestasi }}" class="prestasi-thumb">
                 @else
-                  <div class="d-flex align-items-center justify-content-center h-100 text-white flex-column gap-2" style="background: linear-gradient(135deg, #1b2b13 0%, #56823D 100%);">
-                    <i class="bi bi-trophy-fill" style="font-size: 44px; color: #D99032;"></i>
+                  <div class="d-flex align-items-center justify-content-center h-100 text-white flex-column gap-2" style="background: linear-gradient(135deg, #173B65 0%, #2563A6 100%);">
+                    <i class="bi bi-trophy-fill" style="font-size: 44px; color: #F2C14E;"></i>
                     <span class="small fw-semibold text-white-50">PLD UIS Achievement</span>
                   </div>
                 @endif
@@ -109,7 +109,7 @@
                   </h4>
 
                   <div class="d-flex align-items-center gap-2 mb-3 mt-3">
-                    <div class="rounded-circle d-flex align-items-center justify-content-center text-white flex-shrink-0" style="width: 32px; height: 32px; background: #56823D; font-size: 13px;">
+                    <div class="rounded-circle d-flex align-items-center justify-content-center text-white flex-shrink-0" style="width: 32px; height: 32px; background: #2563A6; font-size: 13px;">
                       <i class="bi bi-person-fill"></i>
                     </div>
                     <div>

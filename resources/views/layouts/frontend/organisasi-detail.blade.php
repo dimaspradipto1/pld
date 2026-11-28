@@ -24,7 +24,7 @@
 </section>
 
 <!-- CONTENT SECTION -->
-<section class="py-5" style="background-color: #fbf9fc;">
+<section class="py-5" style="background-color: #EAF2FA;">
   <div class="container">
     <div class="row g-4">
       <!-- Main Column -->
@@ -32,11 +32,11 @@
         <div class="detail-card">
           <!-- Logo & Header info -->
           <div class="d-flex flex-wrap align-items-center gap-4 pb-4 border-bottom mb-4">
-            <div style="width: 100px; height: 100px; border-radius: 50%; padding: 6px; background: #ffffff; border: 2px solid #ecd8f5; box-shadow: 0 4px 14px rgba(0,0,0,0.06); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+            <div style="width: 100px; height: 100px; border-radius: 50%; padding: 6px; background: #ffffff; border: 2px solid #D5E4F3; box-shadow: 0 4px 14px rgba(0,0,0,0.06); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
               @if(!empty($organisasi->logo))
                 <img src="{{ asset('storage/' . $organisasi->logo) }}" alt="{{ $organisasi->nama_organisasi }}" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 50%;">
               @else
-                <div class="w-100 h-100 rounded-circle d-flex align-items-center justify-content-center text-white fw-bold" style="background: linear-gradient(135deg, #1b2b13 0%, #56823D 100%); font-size: 24px;">
+                <div class="w-100 h-100 rounded-circle d-flex align-items-center justify-content-center text-white fw-bold" style="background: linear-gradient(135deg, #173B65 0%, #2563A6 100%); font-size: 24px;">
                   {{ strtoupper(substr($organisasi->singkatan ?: $organisasi->nama_organisasi, 0, 2)) }}
                 </div>
               @endif
@@ -75,7 +75,7 @@
             @if(!empty($organisasi->nama_wakil))
               <div class="col-sm-6">
                 <div class="info-badge-box">
-                  <div class="info-badge-icon" style="background: linear-gradient(135deg, #D99032 0%, #ba7620 100%);"><i class="bi bi-person-check"></i></div>
+                  <div class="info-badge-icon" style="background: linear-gradient(135deg, #168C83 0%, #117068 100%);"><i class="bi bi-person-check"></i></div>
                   <div>
                     <small class="text-muted d-block">Wakil Ketua</small>
                     <strong class="text-dark">{{ $organisasi->nama_wakil }}</strong>
@@ -87,7 +87,7 @@
             @if(!empty($organisasi->pembina))
               <div class="col-sm-6">
                 <div class="info-badge-box">
-                  <div class="info-badge-icon" style="background: linear-gradient(135deg, #56823D 0%, #375326 100%);"><i class="bi bi-mortarboard-fill"></i></div>
+                  <div class="info-badge-icon" style="background: linear-gradient(135deg, #2563A6 0%, #173B65 100%);"><i class="bi bi-mortarboard-fill"></i></div>
                   <div>
                     <small class="text-muted d-block">Dosen Pembina</small>
                     <strong class="text-dark">{{ $organisasi->pembina }}</strong>
@@ -99,7 +99,7 @@
             @if(!empty($organisasi->periode))
               <div class="col-sm-6">
                 <div class="info-badge-box">
-                  <div class="info-badge-icon" style="background: linear-gradient(135deg, #198754 0%, #146c43 100%);"><i class="bi bi-calendar-check"></i></div>
+                  <div class="info-badge-icon" style="background: linear-gradient(135deg, #168C83 0%, #0E5C56 100%);"><i class="bi bi-calendar-check"></i></div>
                   <div>
                     <small class="text-muted d-block">Masa Bakti</small>
                     <strong class="text-dark">Tahun {{ $organisasi->periode }}</strong>
@@ -206,7 +206,7 @@
 
             @foreach($otherOrganisasis as $other)
               <a href="{{ route('homepage.organisasi.detail', $other->slug) }}" class="sidebar-ormawa-item">
-                <div style="width: 40px; height: 40px; border-radius: 50%; background: #faf7fc; border: 1px solid #ecd8f5; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <div style="width: 40px; height: 40px; border-radius: 50%; background: #EAF2FA; border: 1px solid #D5E4F3; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                   @if(!empty($other->logo))
                     <img src="{{ asset('storage/' . $other->logo) }}" alt="{{ $other->nama_organisasi }}" style="max-width: 100%; max-height: 100%; object-fit: contain; border-radius: 50%;">
                   @else
