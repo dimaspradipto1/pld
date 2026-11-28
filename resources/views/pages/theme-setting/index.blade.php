@@ -1754,9 +1754,26 @@ function refreshPreview() {
 }
 
 function confirmReset() {
-  if (confirm('Apakah Anda yakin ingin mengembalikan seluruh warna header, footer, dan urutan section ke standar awal PLD UIS?')) {
-    document.getElementById('formResetTheme').submit();
-  }
+  Swal.fire({
+    title: 'Reset ke Standar Awal?',
+    text: 'Apakah Anda yakin ingin mengembalikan seluruh warna header, footer, dan urutan section ke standar awal PLD UIS?',
+    icon: 'warning',
+    showCancelButton: true,
+    confirmButtonColor: '#dc3545',
+    cancelButtonColor: '#6c757d',
+    confirmButtonText: '<i class="bi bi-arrow-counterclockwise me-1"></i> Ya, Reset',
+    cancelButtonText: 'Batal',
+    reverseButtons: true,
+    customClass: {
+      popup: 'rounded-4 shadow-lg border-0',
+      confirmButton: 'px-4 py-2 rounded-3 fw-semibold',
+      cancelButton: 'px-4 py-2 rounded-3 fw-semibold'
+    }
+  }).then((result) => {
+    if (result.isConfirmed) {
+      document.getElementById('formResetTheme').submit();
+    }
+  });
 }
 
 const defaultLogoUrl = "{{ asset('assets/img/logouis.png') }}";

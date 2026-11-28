@@ -201,6 +201,14 @@
                                         if (data.success) {
                                             rebuildCategorySelect(data.categories, data.name);
                                             toggleAddCatBox(false);
+                                            Swal.fire({
+                                                title: 'Berhasil!',
+                                                text: 'Kategori "' + data.name + '" berhasil ditambahkan.',
+                                                icon: 'success',
+                                                timer: 1800,
+                                                showConfirmButton: false,
+                                                customClass: { popup: 'rounded-4 shadow-lg border-0' }
+                                            });
                                         }
                                     });
                                 }
@@ -209,21 +217,47 @@
                                     const sel = document.getElementById('category_select');
                                     const current = sel.value;
                                     if (!current) return;
-                                    if (!confirm('Hapus kategori "' + current + '" dari daftar pilihan kategori?')) return;
 
-                                    fetch('{{ route("news.categories.destroy") }}', {
-                                        method: 'POST',
-                                        headers: {
-                                            'Content-Type': 'application/json',
-                                            'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                                            'Accept': 'application/json'
-                                        },
-                                        body: JSON.stringify({ name: current })
-                                    })
-                                    .then(r => r.json())
-                                    .then(data => {
-                                        if (data.success) {
-                                            rebuildCategorySelect(data.categories, data.categories[0] || '');
+                                    Swal.fire({
+                                        title: 'Hapus Kategori?',
+                                        text: 'Hapus kategori "' + current + '" dari daftar pilihan kategori?',
+                                        icon: 'warning',
+                                        showCancelButton: true,
+                                        confirmButtonColor: '#dc3545',
+                                        cancelButtonColor: '#6c757d',
+                                        confirmButtonText: '<i class="bi bi-trash me-1"></i> Ya, Hapus',
+                                        cancelButtonText: 'Batal',
+                                        reverseButtons: true,
+                                        customClass: {
+                                            popup: 'rounded-4 shadow-lg border-0',
+                                            confirmButton: 'px-4 py-2 rounded-3 fw-semibold',
+                                            cancelButton: 'px-4 py-2 rounded-3 fw-semibold'
+                                        }
+                                    }).then((result) => {
+                                        if (result.isConfirmed) {
+                                            fetch('{{ route("news.categories.destroy") }}', {
+                                                method: 'POST',
+                                                headers: {
+                                                    'Content-Type': 'application/json',
+                                                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                                                    'Accept': 'application/json'
+                                                },
+                                                body: JSON.stringify({ name: current })
+                                            })
+                                            .then(r => r.json())
+                                            .then(data => {
+                                                if (data.success) {
+                                                    rebuildCategorySelect(data.categories, data.categories[0] || '');
+                                                    Swal.fire({
+                                                        title: 'Terhapus!',
+                                                        text: 'Kategori "' + current + '" berhasil dihapus.',
+                                                        icon: 'success',
+                                                        timer: 1800,
+                                                        showConfirmButton: false,
+                                                        customClass: { popup: 'rounded-4 shadow-lg border-0' }
+                                                    });
+                                                }
+                                            });
                                         }
                                     });
                                 }

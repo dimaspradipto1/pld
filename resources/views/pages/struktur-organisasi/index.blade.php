@@ -62,7 +62,7 @@
                         </button>
 
                         @if(isset($struktur) && $struktur->url_struktur)
-                            <button type="button" class="btn btn-danger" onclick="if(confirm('Hapus gambar bagan struktur organisasi?')) { document.getElementById('delete-form').submit(); }">
+                            <button type="button" class="btn btn-danger" onclick="Swal.fire({title: 'Hapus Struktur Organisasi?', text: 'Gambar bagan struktur organisasi akan dihapus!', icon: 'warning', showCancelButton: true, confirmButtonColor: '#dc3545', cancelButtonColor: '#6c757d', confirmButtonText: '<i class=\'bi bi-trash me-1\'></i> Ya, Hapus', cancelButtonText: 'Batal', reverseButtons: true, customClass: { popup: 'rounded-4 shadow-lg border-0', confirmButton: 'px-4 py-2 rounded-3 fw-semibold', cancelButton: 'px-4 py-2 rounded-3 fw-semibold' }}).then((result) => { if(result.isConfirmed) { document.getElementById('delete-form').submit(); } })">
                                 <i class="bi bi-trash me-1"></i> Hapus Gambar
                             </button>
                         @endif

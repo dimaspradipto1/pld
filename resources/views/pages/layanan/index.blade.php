@@ -423,20 +423,42 @@ document.addEventListener('DOMContentLoaded', function () {
         const removeBtn = e.target.closest('.btn-remove-prodi');
         if (removeBtn) {
             if (container.querySelectorAll('.prodi-item').length <= 1) {
-                alert('Setidaknya harus ada 1 menu Program Studi.');
+                Swal.fire({
+                    title: 'Tidak Dapat Dihapus',
+                    text: 'Setidaknya harus ada 1 layanan utama.',
+                    icon: 'info',
+                    confirmButtonColor: '#173B65',
+                    customClass: { popup: 'rounded-4 shadow-lg border-0' }
+                });
                 return;
             }
-            if (confirm('Yakin ingin menghapus program studi ini?')) {
-                const card = removeBtn.closest('.prodi-item');
-                // Remove tinymce instances if any
-                card.querySelectorAll('textarea').forEach(ta => {
-                    if (ta.id && typeof tinymce !== 'undefined' && tinymce.get(ta.id)) {
-                        tinymce.get(ta.id).remove();
-                    }
-                });
-                card.remove();
-                updateIndexes();
-            }
+            Swal.fire({
+                title: 'Hapus Layanan Ini?',
+                text: 'Yakin ingin menghapus item layanan ini?',
+                icon: 'warning',
+                showCancelButton: true,
+                confirmButtonColor: '#dc3545',
+                cancelButtonColor: '#6c757d',
+                confirmButtonText: '<i class="bi bi-trash me-1"></i> Ya, Hapus',
+                cancelButtonText: 'Batal',
+                reverseButtons: true,
+                customClass: {
+                    popup: 'rounded-4 shadow-lg border-0',
+                    confirmButton: 'px-4 py-2 rounded-3 fw-semibold',
+                    cancelButton: 'px-4 py-2 rounded-3 fw-semibold'
+                }
+            }).then((result) => {
+                if (result.isConfirmed) {
+                    const card = removeBtn.closest('.prodi-item');
+                    card.querySelectorAll('textarea').forEach(ta => {
+                        if (ta.id && typeof tinymce !== 'undefined' && tinymce.get(ta.id)) {
+                            tinymce.get(ta.id).remove();
+                        }
+                    });
+                    card.remove();
+                    updateIndexes();
+                }
+            });
         }
     });
 
