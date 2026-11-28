@@ -31,7 +31,7 @@
           <li><a href="{{ route('homepage.sejarah') }}"><i class="bi bi-chevron-right"></i> Sejarah Pembentukan</a></li>
           <li><a href="{{ route('homepage.visi-misi') }}"><i class="bi bi-chevron-right"></i> Visi dan Misi</a></li>
           <li><a href="{{ route('homepage.struktur-organisasi') }}"><i class="bi bi-chevron-right"></i> Struktur Organisasi</a></li>
-          <li><a href="{{ route('homepage') }}#fasilitas-aksesibilitas"><i class="bi bi-chevron-right"></i> Fasilitas Kampus</a></li>
+          <li><a href="{{ route('homepage.fasilitas') }}"><i class="bi bi-chevron-right"></i> Fasilitas Kampus</a></li>
         </ul>
       </div>
 

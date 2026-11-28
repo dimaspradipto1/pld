@@ -60,7 +60,7 @@
 
         <!-- 4. Fasilitas & Aksesibilitas -->
         <li class="nav-item">
-          <a href="{{ route('homepage') }}#fasilitas-aksesibilitas" class="nav-link nav-link-custom">Fasilitas</a>
+          <a href="{{ route('homepage.fasilitas') }}" class="nav-link nav-link-custom {{ request()->routeIs('homepage.fasilitas*') ? 'active' : '' }}">Fasilitas</a>
         </li>
 
         <!-- 5. Program & Kegiatan Dropdown -->

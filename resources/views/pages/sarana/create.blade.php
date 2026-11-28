@@ -35,7 +35,7 @@
                     </div>
                 @endif
 
-                <form action="{{ route('sarana.store') }}" method="POST">
+                <form action="{{ route('sarana.store') }}" method="POST" enctype="multipart/form-data">
                     @csrf
 
                     {{-- Icon --}}
@@ -82,7 +82,7 @@
 
                     {{-- Deskripsi --}}
                     <div class="mb-3">
-                        <label for="deskripsi" class="form-label fw-semibold">Deskripsi</label>
+                        <label for="deskripsi" class="form-label fw-semibold">Deskripsi Singkat (Kartu)</label>
                         <textarea id="deskripsi"
                                   name="deskripsi"
                                   class="form-control @error('deskripsi') is-invalid @enderror"
@@ -127,6 +127,8 @@
                     </div>
 
                     {{-- Tombol --}}
+                    @include('pages.sarana._detail-fields')
+
                     <div class="d-flex gap-2 mt-2">
                         <a href="{{ route('sarana.index') }}" class="btn btn-secondary">
                             <i class="bi bi-arrow-left me-1"></i> Batal

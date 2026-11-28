@@ -35,7 +35,7 @@
                     </div>
                 @endif
 
-                <form action="{{ route('sarana.update', $sarana->id) }}" method="POST">
+                <form action="{{ route('sarana.update', $sarana->id) }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     @method('PUT')
 
@@ -80,7 +80,7 @@
                     </div>
 
                     <div class="mb-3">
-                        <label for="deskripsi" class="form-label fw-semibold">Deskripsi</label>
+                        <label for="deskripsi" class="form-label fw-semibold">Deskripsi Singkat (Kartu)</label>
                         <textarea id="deskripsi"
                                   name="deskripsi"
                                   class="form-control @error('deskripsi') is-invalid @enderror"
@@ -121,6 +121,8 @@
                             </div>
                         </div>
                     </div>
+
+                    @include('pages.sarana._detail-fields')
 
                     <div class="d-flex gap-2 mt-2">
                         <a href="{{ route('sarana.index') }}" class="btn btn-secondary">
