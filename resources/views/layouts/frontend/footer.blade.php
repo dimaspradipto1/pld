@@ -60,8 +60,8 @@
         <div class="footer-contact-item">
           <div class="footer-contact-icon"><i class="bi bi-telephone"></i></div>
           <div class="footer-contact-text">
-            <strong>Telepon / WhatsApp</strong>
-            {{ $contact->no_wa ?? '+62 812 3456 7890' }}
+            <strong>Nomor Telepon</strong>
+            {{ $contact->no_wa ?? '(0778) 4083113' }}
           </div>
         </div>
         <div class="footer-contact-item">

@@ -65,14 +65,14 @@
       <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
         <div class="contact-card-box h-100">
           <div class="contact-card-icon"><i class="bi bi-telephone-fill"></i></div>
-          <h4 class="contact-card-title">Telepon / WhatsApp</h4>
+          <h4 class="contact-card-title">Nomor Telepon</h4>
           <p class="contact-card-text">
-            @if(!empty($cleanWa))
-              <a href="https://wa.me/{{ $cleanWa }}" target="_blank" class="text-decoration-none fw-bold" style="color: #168C83;">
-                <i class="bi bi-whatsapp me-1"></i> {{ $contact->no_wa ?? '0812-3456-7890' }}
+            @if(!empty($contact?->no_wa))
+              <a href="tel:{{ preg_replace('/[^0-9+]/', '', $contact->no_wa) }}" class="text-decoration-none fw-bold" style="color: var(--pld-purple);">
+                <i class="bi bi-telephone-outbound-fill me-1"></i> {{ $contact->no_wa }}
               </a>
             @else
-              <span>{{ $contact->no_wa ?? '0812-3456-7890' }}</span>
+              <span>(0778) 4083113</span>
             @endif
           </p>
         </div>

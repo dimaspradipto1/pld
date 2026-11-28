@@ -929,14 +929,14 @@
                 </div>
               </div>
 
-              <!-- Telepon / WhatsApp -->
+              <!-- Nomor Telepon -->
               <div class="d-flex align-items-start gap-3 p-3 rounded-3" style="background: rgba(255, 255, 255, 0.08); border: 1px solid rgba(255, 255, 255, 0.14);">
                 <div class="rounded-3 d-flex align-items-center justify-content-center flex-shrink-0" style="width: 42px; height: 42px; background: #168C83; color: #FFFFFF; font-size: 18px;">
                   <i class="bi bi-telephone-fill"></i>
                 </div>
                 <div>
-                  <div class="fw-bold small" style="color: #F2C14E;">Telepon / WhatsApp</div>
-                  <div class="small text-white">{{ $contact->no_wa ?? '+62 812 3456 7890' }}</div>
+                  <div class="fw-bold small" style="color: #F2C14E;">Nomor Telepon</div>
+                  <div class="small text-white">{{ $contact->no_wa ?? '(0778) 4083113' }}</div>
                 </div>
               </div>
 
@@ -954,9 +954,9 @@
           </div>
 
           <div class="mt-4 pt-3 border-top d-flex flex-wrap gap-2" style="border-color: rgba(255,255,255,0.16) !important;">
-            @if(!empty($cleanWa))
-              <a href="https://wa.me/{{ $cleanWa }}?text={{ urlencode('Halo Pusat Layanan Disabilitas (PLD) UIS, saya ingin berkonsultasi mengenai layanan disabilitas.') }}" target="_blank" rel="noopener noreferrer" class="btn fw-bold flex-fill" style="background: #168C83; color: #FFFFFF; border-radius: 10px; font-size: 13.5px;">
-                <i class="bi bi-whatsapp me-1"></i> Chat WhatsApp PLD
+            @if(!empty($contact?->no_wa))
+              <a href="tel:{{ preg_replace('/[^0-9+]/', '', $contact->no_wa) }}" class="btn fw-bold flex-fill" style="background: #168C83; color: #FFFFFF; border-radius: 10px; font-size: 13.5px;">
+                <i class="bi bi-telephone-outbound-fill me-1"></i> Hubungi Telepon
               </a>
             @endif
             <a href="{{ route('homepage.kontak') }}" class="btn fw-bold flex-fill" style="background: rgba(255,255,255,0.14); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.35); border-radius: 10px; font-size: 13.5px;">

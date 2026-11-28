@@ -46,24 +46,24 @@
                     <input type="hidden" name="map_b64" id="map_b64" value="">
 
                     <div class="row g-3">
-                        {{-- No WhatsApp --}}
+                        {{-- Nomor Telepon --}}
                         <div class="col-md-6">
                             <label for="no_wa" class="form-label fw-semibold text-dark">
-                                Nomor Telepon / WhatsApp
+                                Nomor Telepon Resmi
                             </label>
                             <div class="input-group">
-                                <span class="input-group-text bg-light"><i class="bi bi-whatsapp text-success"></i></span>
+                                <span class="input-group-text bg-light"><i class="bi bi-telephone-fill text-primary"></i></span>
                                 <input type="text"
                                        id="no_wa"
                                        name="no_wa"
                                        class="form-control @error('no_wa') is-invalid @enderror"
                                        value="{{ old('no_wa', $contact->no_wa) }}"
-                                       placeholder="Contoh: 6281234567890">
+                                       placeholder="Contoh: (0778) 4083113">
                                 @error('no_wa')
                                     <div class="invalid-feedback">{{ $message }}</div>
                                 @enderror
                             </div>
-                            <div class="form-text small">Digunakan untuk tombol Chat WhatsApp dan informasi telepon.</div>
+                            <div class="form-text small">Nomor telepon resmi sekretariat yang ditampilkan di website.</div>
                         </div>
 
                         {{-- Email --}}
@@ -191,7 +191,7 @@
                 </div>
 
                 <div class="p-3 rounded-3 mb-3" style="background: #F8FAFC; border: 1px solid #E2E8F0;">
-                    <div class="small text-muted fw-semibold mb-1"><i class="bi bi-whatsapp text-success me-1"></i> Telepon / WhatsApp</div>
+                    <div class="small text-muted fw-semibold mb-1"><i class="bi bi-telephone-fill text-primary me-1"></i> Nomor Telepon</div>
                     <div class="fw-semibold text-dark small">{{ $contact->no_wa ?: '-' }}</div>
                 </div>
 
