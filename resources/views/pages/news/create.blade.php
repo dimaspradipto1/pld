@@ -104,24 +104,57 @@
                             @enderror
                         </div>
 
-                        {{-- Kategori --}}
+                        {{-- Kategori (Bisa Pilih atau Ketik Custom) --}}
                         <div class="col-md-4 mb-3 mb-md-0">
-                            <label for="category" class="form-label fw-semibold">
+                            <label for="category_select" class="form-label fw-semibold">
                                 Kategori Berita <span class="text-danger">*</span>
                             </label>
-                            @php $cat = old('category'); @endphp
-                            <select id="category"
-                                    name="category"
+                            @php
+                                $defaultCats = ['Berita', 'Pengumuman', 'Agenda', 'Informasi Akademik Inklusif', 'Intelek Tuli'];
+                                $dbCats = \App\Models\News::whereNotNull('category')->distinct()->pluck('category')->filter()->toArray();
+                                $allCatOptions = array_values(array_unique(array_merge($defaultCats, $dbCats)));
+                                $cat = old('category', 'Berita');
+                                $isCustomCat = !empty($cat) && !in_array($cat, $allCatOptions, true);
+                            @endphp
+                            <select id="category_select"
                                     class="form-select @error('category') is-invalid @enderror"
-                                    required>
-                                <option value="Berita"       {{ $cat == 'Berita' ? 'selected' : '' }}>Berita</option>
-                                <option value="Pengumuman"   {{ $cat == 'Pengumuman' ? 'selected' : '' }}>Pengumuman</option>
-                                <option value="Agenda"       {{ $cat == 'Agenda' ? 'selected' : '' }}>Agenda</option>
-                                <option value="Intelek Tuli" {{ $cat == 'Intelek Tuli' ? 'selected' : '' }}>Intelek Tuli</option>
+                                    onchange="handleNewsCatChange(this)">
+                                @foreach($allCatOptions as $opt)
+                                    <option value="{{ $opt }}" {{ (!$isCustomCat && $cat === $opt) ? 'selected' : '' }}>{{ $opt }}</option>
+                                @endforeach
+                                <option value="__custom__" {{ $isCustomCat ? 'selected' : '' }}>+ Tambah Kategori Custom...</option>
                             </select>
+
+                            <input type="hidden" id="category" name="category" value="{{ $cat }}">
+
+                            <div id="custom_cat_wrap" class="mt-2" style="display: {{ $isCustomCat ? 'block' : 'none' }};">
+                                <input type="text"
+                                       id="custom_cat_input"
+                                       class="form-control form-control-sm"
+                                       placeholder="Ketik nama kategori custom..."
+                                       value="{{ $isCustomCat ? $cat : '' }}"
+                                       oninput="document.getElementById('category').value = this.value">
+                                <div class="form-text small text-muted">Tuliskan nama kategori baru sesuai kebutuhan.</div>
+                            </div>
+
                             @error('category')
-                                <div class="invalid-feedback">{{ $message }}</div>
+                                <div class="invalid-feedback d-block">{{ $message }}</div>
                             @enderror
+                            <script>
+                                function handleNewsCatChange(sel) {
+                                    const wrap = document.getElementById('custom_cat_wrap');
+                                    const customInp = document.getElementById('custom_cat_input');
+                                    const hiddenInp = document.getElementById('category');
+                                    if (sel.value === '__custom__') {
+                                        wrap.style.display = 'block';
+                                        hiddenInp.value = customInp.value;
+                                        customInp.focus();
+                                    } else {
+                                        wrap.style.display = 'none';
+                                        hiddenInp.value = sel.value;
+                                    }
+                                }
+                            </script>
                         </div>
 
                         {{-- Artikel Unggulan --}}

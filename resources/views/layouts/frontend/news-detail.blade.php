@@ -190,6 +190,11 @@
                 'Intelek Tuli' => 'bi-lightbulb-fill',
               ];
               $counts = isset($categories) ? $categories->pluck('total', 'category')->toArray() : [];
+              foreach (array_keys($counts) as $cName) {
+                  if (!empty($cName) && !isset($allCategories[$cName])) {
+                      $allCategories[$cName] = 'bi-bookmark-star';
+                  }
+              }
             @endphp
 
             @foreach($allCategories as $catName => $icon)

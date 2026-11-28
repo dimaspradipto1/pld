@@ -34,6 +34,14 @@
     'Agenda'       => 'bi-calendar-event',
     'Intelek Tuli' => 'bi-lightbulb-fill',
   ];
+  if (isset($categories)) {
+      foreach ($categories as $cItem) {
+          $cName = is_object($cItem) ? ($cItem->category ?? '') : (string) $cItem;
+          if (!empty($cName) && !isset($portalCategories[$cName])) {
+              $portalCategories[$cName] = 'bi-bookmark-star';
+          }
+      }
+  }
 @endphp
 
 @section('content')
