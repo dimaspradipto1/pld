@@ -258,12 +258,27 @@ class ThemeSetting extends Model
             try {
                 if (Schema::hasTable('layanans')) {
                     $firstLayanan = \App\Models\Layanan::orderBy('urutan')->first();
-                    if ($firstLayanan && $firstLayanan->dasar_hukum !== 'Permendikbudristek 48/2023') {
+                    if (!$firstLayanan || $firstLayanan->dasar_hukum !== 'Permendikbudristek 48/2023') {
                         (new \Database\Seeders\LayananSeeder())->run();
                     }
                 }
+                if (Schema::hasTable('abouts')) {
+                    $firstAbout = \App\Models\About::first();
+                    if (!$firstAbout || str_contains((string) $firstAbout->judul_profil, 'Pusat Layanan Disabilitas')) {
+                        (new \Database\Seeders\AboutSeeder())->run();
+                    }
+                }
+                if (Schema::hasTable('saranas') && \App\Models\Sarana::count() === 0) {
+                    (new \Database\Seeders\SaranaSeeder())->run();
+                }
+                if (Schema::hasTable('program_kerjas')) {
+                    $firstProker = \App\Models\ProgramKerja::orderBy('urutan')->first();
+                    if (!$firstProker || $firstProker->kategori === 'Bidang Pengembangan Relawan') {
+                        (new \Database\Seeders\ProgramKerjaSeeder())->run();
+                    }
+                }
             } catch (\Throwable $e) {
-                // Ignore if layanans table is not ready
+                // Ignore if tables are not ready
             }
         }
         return $setting;

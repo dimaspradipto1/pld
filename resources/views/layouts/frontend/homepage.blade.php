@@ -184,16 +184,17 @@
 
           <div class="p-3 rounded-3 mb-4" style="background: rgba(255,255,255,0.08); border-left: 4px solid #F2C14E;">
             <p class="mb-2 fst-italic" style="font-size: 13.5px; color: rgba(255,255,255,0.92); line-height: 1.7;">
-              "{{ !empty($sambutanDekan?->kutipan) ? strip_tags($sambutanDekan->kutipan) : 'Setiap mahasiswa memiliki hak dan kesempatan yang setara untuk tumbuh, belajar, dan berprestasi tanpa hambatan di lingkungan Universitas Ibnu Sina.' }}"
+              "{{ Str::limit(trim(strip_tags(html_entity_decode($sambutanDekan?->kutipan_singkat ?? ($sambutanDekan?->kutipan ?? 'Setiap mahasiswa memiliki hak dan kesempatan yang setara untuk tumbuh, belajar, dan berprestasi tanpa hambatan di lingkungan Universitas Ibnu Sina.')))), 185) }}"
             </p>
-            @if(!empty($sambutanDekan?->nama_dekan))
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mt-2">
               <div class="fw-bold" style="font-size: 12.5px; color: #F2C14E;">
-                — {{ $sambutanDekan->nama_dekan }}
-                @if(!empty($sambutanDekan->jabatan))
-                  <span class="fw-normal" style="color: rgba(255,255,255,0.75);">({{ $sambutanDekan->jabatan }})</span>
-                @endif
+                — {{ $sambutanDekan?->nama_dekan ?: 'Kepala Unit Layanan Disabilitas' }}
+                <span class="fw-normal d-block" style="color: rgba(255,255,255,0.75); font-size: 11.5px;">{{ $sambutanDekan?->jabatan_dekan ?? ($sambutanDekan?->jabatan ?? 'Unit Layanan Disabilitas UIS') }}</span>
               </div>
-            @endif
+              <a href="{{ route('homepage.sambutan-dekan') }}" class="text-decoration-none fw-bold" style="font-size: 12px; color: #F2C14E;">
+                Sambutan Lengkap <i class="bi bi-arrow-right"></i>
+              </a>
+            </div>
           </div>
 
           <div class="row g-2 text-center">
@@ -329,116 +330,155 @@
 ═══════════════════════════════════════════════ -->
 <section class="section-bg-sand py-5" id="profil-uld">
   <div class="container py-2">
-    <div class="row g-4 align-items-center mb-5">
-      <div class="col-lg-7" data-aos="fade-right">
-        <div class="section-label"><i class="bi bi-building-check"></i> Profil ULD</div>
-        <h2 class="section-title mb-2">
-          {{ $about->judul_profil ?? 'Unit Layanan Disabilitas Universitas Ibnu Sina' }}
-        </h2>
-        <div class="divider-line"></div>
-        <div class="section-desc" style="text-align: justify; line-height: 1.8; color: #263238;">
-          {{ trim(strip_tags(html_entity_decode($about->deskripsi_profil_1 ?? 'Unit Layanan Disabilitas (ULD) Universitas Ibnu Sina dibentuk sebagai wujud komitmen institusi dalam menyelenggarakan pendidikan tinggi yang inklusif, bermartabat, dan bebas hambatan bagi seluruh mahasiswa penyandang disabilitas.'))) }}
-        </div>
-      </div>
-
-      <div class="col-lg-5" data-aos="fade-left">
-        <div class="p-4 rounded-4 shadow-sm" style="background: #173B65; color: #FFFFFF; border-left: 5px solid #F2C14E;">
-          <div class="d-flex align-items-center gap-3 mb-3">
-            @if(!empty($sambutanDekan?->foto_dekan))
-              <img src="{{ asset('storage/' . $sambutanDekan->foto_dekan) }}" alt="{{ $sambutanDekan->nama_dekan ?? 'Pimpinan ULD' }}" class="rounded-circle" style="width: 58px; height: 58px; object-fit: cover; border: 2px solid #F2C14E;">
-            @else
-              <div class="rounded-circle d-flex align-items-center justify-content-center flex-shrink-0" style="width: 58px; height: 58px; background: #2563A6; color: #F2C14E; font-size: 24px; border: 2px solid #F2C14E;">
-                <i class="bi bi-person-badge-fill"></i>
-              </div>
-            @endif
-            <div>
-              <div class="fw-bold" style="font-size: 15px; color: #FFFFFF;">{{ $sambutanDekan->nama_dekan ?? 'Kepala Unit Layanan Disabilitas' }}</div>
-              <div class="small" style="color: #F2C14E; font-weight: 600;">{{ $sambutanDekan->jabatan_dekan ?? 'Unit Layanan Disabilitas UIS' }}</div>
-            </div>
-          </div>
-          <p class="small mb-3" style="color: rgba(255, 255, 255, 0.88); font-style: italic; line-height: 1.7;">
-            "{{ Str::limit(trim(strip_tags(html_entity_decode($sambutanDekan->kutipan_singkat ?? ($sambutanDekan->sambutan_dekan ?? 'Kami berkomitmen memastikan setiap mahasiswa disabilitas memperoleh akomodasi yang layak, pendampingan terbaik, dan kesempatan berkembang secara setara di Universitas Ibnu Sina.')))), 180) }}"
-          </p>
-          <a href="{{ route('homepage.sambutan-dekan') }}" class="text-decoration-none fw-bold small d-inline-flex align-items-center gap-1" style="color: #F2C14E;">
-            <span>Baca Sambutan Lengkap</span> <i class="bi bi-arrow-right"></i>
-          </a>
-        </div>
-      </div>
+    <div class="text-center mb-5" data-aos="fade-up">
+      <div class="section-label mx-auto"><i class="bi bi-building-check"></i> Tata Kelola Kelembagaan</div>
+      <h2 class="section-title">Profil &amp; Mandat <em>Unit Layanan Disabilitas</em></h2>
+      <div class="divider-line centered"></div>
+      <p class="section-desc mx-auto">
+        Landasan kelembagaan, arah kebijakan strategis, struktur koordinasi, serta tugas dan fungsi ULD Universitas Ibnu Sina sesuai standar nasional pendidikan tinggi inklusif.
+      </p>
     </div>
 
     <!-- 4 Kartu Pilar Profil ULD -->
-    <div class="row g-4">
+    <div class="row g-4 mb-4">
       <!-- 1. Sejarah Pembentukan -->
       <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="100">
-        <div class="value-card h-100 d-flex flex-column justify-content-between p-4" style="border-top: 4px solid #173B65;">
+        <div class="value-card h-100 d-flex flex-column justify-content-between p-4" style="border-top: 4px solid #173B65; border-radius: 18px;">
           <div>
-            <div class="value-icon-wrap mb-3" style="width: 54px; height: 54px; font-size: 24px; background: #EAF2FA; color: #173B65;">
-              <i class="bi bi-hourglass-split"></i>
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div class="value-icon-wrap mb-0" style="width: 48px; height: 48px; font-size: 22px; background: #EAF2FA; color: #173B65;">
+                <i class="bi bi-hourglass-split"></i>
+              </div>
+              <span class="badge" style="background: #EAF2FA; color: #173B65; font-size: 10.5px; font-weight: 700;">Mandat Institusi</span>
             </div>
-            <h4 class="fw-bold mb-2" style="font-size: 18px; color: #263238;">Sejarah Pembentukan</h4>
-            <p class="small mb-3" style="color: #64748B; line-height: 1.65; text-align: justify;">
-              {{ isset($milestones) && $milestones->count() > 0
-                  ? Str::limit(trim(strip_tags(html_entity_decode($milestones->first()->deskripsi))), 135)
-                  : 'Tonggak sejarah pendirian Unit Layanan Disabilitas Universitas Ibnu Sina sebagai pusat layanan kampus inklusif sesuai amanat regulasi pendidikan tinggi nasional.' }}
+            <h4 class="fw-bold mb-2" style="font-size: 17px; color: #173B65;">Sejarah Pembentukan</h4>
+            <p class="mb-3" style="color: #64748B; font-size: 13px; line-height: 1.6; text-align: left;">
+              Tonggak pendirian ULD Universitas Ibnu Sina sebagai unit pelaksana mandat UU No. 8/2016 dan Permendikbudristek No. 48/2023 di lingkungan pendidikan tinggi.
             </p>
           </div>
-          <a href="{{ route('homepage.sejarah') }}" class="fw-bold text-decoration-none small d-inline-flex align-items-center gap-1" style="color: #2563A6;">
-            <span>Selengkapnya</span> <i class="bi bi-arrow-right"></i>
-          </a>
+          <div class="pt-3 border-top" style="border-color: #EBF1F8 !important;">
+            <a href="{{ route('homepage.sejarah') }}" class="fw-bold text-decoration-none small d-inline-flex align-items-center gap-1" style="color: #2563A6;">
+              <span>Jejak Langkah &amp; Sejarah</span> <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
         </div>
       </div>
 
       <!-- 2. Visi dan Misi -->
       <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="200">
-        <div class="value-card h-100 d-flex flex-column justify-content-between p-4" style="border-top: 4px solid #2563A6;">
+        <div class="value-card h-100 d-flex flex-column justify-content-between p-4" style="border-top: 4px solid #2563A6; border-radius: 18px;">
           <div>
-            <div class="value-icon-wrap mb-3" style="width: 54px; height: 54px; font-size: 24px; background: #EAF2FA; color: #2563A6;">
-              <i class="bi bi-bullseye"></i>
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div class="value-icon-wrap mb-0" style="width: 48px; height: 48px; font-size: 22px; background: #EAF2FA; color: #2563A6;">
+                <i class="bi bi-bullseye"></i>
+              </div>
+              <span class="badge" style="background: #EAF2FA; color: #2563A6; font-size: 10.5px; font-weight: 700;">Arah Strategis</span>
             </div>
-            <h4 class="fw-bold mb-2" style="font-size: 18px; color: #263238;">Visi dan Misi</h4>
-            <p class="small mb-3" style="color: #64748B; line-height: 1.65; text-align: justify;">
-              {{ Str::limit(trim(strip_tags(html_entity_decode($about->visi ?? 'Menjadi Unit Layanan Disabilitas yang unggul, adaptif, dan profesional dalam mewujudkan ekosistem pendidikan tinggi inklusif berlandaskan kesetaraan dan kemandirian.'))) , 135) }}
+            <h4 class="fw-bold mb-2" style="font-size: 17px; color: #173B65;">Visi dan Misi</h4>
+            <p class="mb-3" style="color: #64748B; font-size: 13px; line-height: 1.6; text-align: left;">
+              Menjadi ULD unggul dan adaptif dalam mewujudkan ekosistem akademik inklusif, aksesibel, bebas stigma, serta berdaya saing nasional.
             </p>
           </div>
-          <a href="{{ route('homepage.visi-misi') }}" class="fw-bold text-decoration-none small d-inline-flex align-items-center gap-1" style="color: #2563A6;">
-            <span>Lihat Visi &amp; Misi</span> <i class="bi bi-arrow-right"></i>
-          </a>
+          <div class="pt-3 border-top" style="border-color: #EBF1F8 !important;">
+            <a href="{{ route('homepage.visi-misi') }}" class="fw-bold text-decoration-none small d-inline-flex align-items-center gap-1" style="color: #2563A6;">
+              <span>Visi, Misi &amp; Nilai</span> <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
         </div>
       </div>
 
       <!-- 3. Struktur Organisasi -->
       <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="300">
-        <div class="value-card h-100 d-flex flex-column justify-content-between p-4" style="border-top: 4px solid #168C83;">
+        <div class="value-card h-100 d-flex flex-column justify-content-between p-4" style="border-top: 4px solid #168C83; border-radius: 18px;">
           <div>
-            <div class="value-icon-wrap mb-3" style="width: 54px; height: 54px; font-size: 24px; background: #E6F4F3; color: #168C83;">
-              <i class="bi bi-diagram-3-fill"></i>
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div class="value-icon-wrap mb-0" style="width: 48px; height: 48px; font-size: 22px; background: #E6F4F3; color: #168C83;">
+                <i class="bi bi-diagram-3-fill"></i>
+              </div>
+              <span class="badge" style="background: #E6F4F3; color: #168C83; font-size: 10.5px; font-weight: 700;">Koordinasi Unit</span>
             </div>
-            <h4 class="fw-bold mb-2" style="font-size: 18px; color: #263238;">Struktur Organisasi</h4>
-            <p class="small mb-3" style="color: #64748B; line-height: 1.65; text-align: justify;">
-              Tata kelola kelembagaan ULD yang terdiri dari pimpinan unit, divisi asesmen &amp; konseling, divisi pendampingan &amp; teknologi asistif, serta koordinator relawan.
+            <h4 class="fw-bold mb-2" style="font-size: 17px; color: #173B65;">Struktur Organisasi</h4>
+            <p class="mb-3" style="color: #64748B; font-size: 13px; line-height: 1.6; text-align: left;">
+              Sinergi pimpinan ULD bersama koordinator layanan akademik, teknologi adaptif, konseling &amp; advokasi, serta relawan mahasiswa (*Inclusive Buddy*).
             </p>
           </div>
-          <a href="{{ route('homepage.struktur-organisasi') }}" class="fw-bold text-decoration-none small d-inline-flex align-items-center gap-1" style="color: #2563A6;">
-            <span>Bagan Struktur</span> <i class="bi bi-arrow-right"></i>
-          </a>
+          <div class="pt-3 border-top" style="border-color: #EBF1F8 !important;">
+            <a href="{{ route('homepage.struktur-organisasi') }}" class="fw-bold text-decoration-none small d-inline-flex align-items-center gap-1" style="color: #2563A6;">
+              <span>Bagan Struktur ULD</span> <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
         </div>
       </div>
 
       <!-- 4. Tugas dan Fungsi -->
       <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="400">
-        <div class="value-card h-100 d-flex flex-column justify-content-between p-4" style="border-top: 4px solid #F2C14E;">
+        <div class="value-card h-100 d-flex flex-column justify-content-between p-4" style="border-top: 4px solid #F2C14E; border-radius: 18px;">
           <div>
-            <div class="value-icon-wrap mb-3" style="width: 54px; height: 54px; font-size: 24px; background: #FEF9EC; color: #173B65;">
-              <i class="bi bi-clipboard2-check-fill"></i>
+            <div class="d-flex align-items-center justify-content-between mb-3">
+              <div class="value-icon-wrap mb-0" style="width: 48px; height: 48px; font-size: 22px; background: #FEF9EC; color: #173B65;">
+                <i class="bi bi-clipboard2-check-fill"></i>
+              </div>
+              <span class="badge" style="background: #FEF9EC; color: #173B65; font-size: 10.5px; font-weight: 700;">Permendikbud 48/2023</span>
             </div>
-            <h4 class="fw-bold mb-2" style="font-size: 18px; color: #263238;">Tugas dan Fungsi</h4>
-            <p class="small mb-3" style="color: #64748B; line-height: 1.65; text-align: justify;">
-              Merencanakan, melaksanakan, dan mengevaluasi layanan akomodasi layak, pelatihan sivitas akademika, sosialisasi inklusi, serta advokasi hak mahasiswa disabilitas.
+            <h4 class="fw-bold mb-2" style="font-size: 17px; color: #173B65;">Tugas dan Fungsi</h4>
+            <p class="mb-3" style="color: #64748B; font-size: 13px; line-height: 1.6; text-align: left;">
+              Melaksanakan asesmen kebutuhan, penyediaan akomodasi layak, pelatihan dosen &amp; tendik, pendampingan belajar, hingga fasilitasi karier inklusif.
             </p>
           </div>
-          <a href="{{ route('homepage.tentang') }}" class="fw-bold text-decoration-none small d-inline-flex align-items-center gap-1" style="color: #2563A6;">
-            <span>Tugas &amp; Fungsi ULD</span> <i class="bi bi-arrow-right"></i>
-          </a>
+          <div class="pt-3 border-top" style="border-color: #EBF1F8 !important;">
+            <a href="{{ route('homepage.tentang') }}" class="fw-bold text-decoration-none small d-inline-flex align-items-center gap-1" style="color: #2563A6;">
+              <span>Rincian Tugas &amp; Fungsi</span> <i class="bi bi-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Alur Standar Pelayanan Akomodasi ULD (Standar Kemdiktisaintek) -->
+    <div class="p-4 rounded-4 bg-white shadow-sm mt-4" style="border: 1px solid #D5E4F3;" data-aos="fade-up">
+      <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3 pb-2 border-bottom" style="border-color: #EBF1F8 !important;">
+        <div class="d-flex align-items-center gap-2">
+          <span class="badge rounded-pill px-2.5 py-1" style="background: #173B65; color: #F2C14E; font-size: 10.5px; font-weight: 800;">SOP LAYANAN</span>
+          <h5 class="fw-bold mb-0" style="font-size: 15.5px; color: #173B65;">Alur Standar Pelayanan &amp; Akomodasi Mahasiswa Disabilitas</h5>
+        </div>
+        <span class="small fw-semibold" style="color: #168C83; font-size: 12px;"><i class="bi bi-patch-check-fill me-1"></i>Terintegrasi PMB &amp; PDDikti</span>
+      </div>
+      <div class="row g-3">
+        <div class="col-sm-6 col-lg-3">
+          <div class="d-flex align-items-start gap-2.5">
+            <span class="badge rounded-3 d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width: 30px; height: 30px; background: #EAF2FA; color: #2563A6; font-weight: 800; font-size: 12px;">01</span>
+            <div class="ms-2">
+              <div class="fw-bold" style="font-size: 13px; color: #173B65;">Registrasi &amp; PMB Inklusif</div>
+              <div style="font-size: 12px; color: #64748B; line-height: 1.45;">Pendataan awal mahasiswa disabilitas &amp; sinkronisasi PDDikti.</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="d-flex align-items-start gap-2.5">
+            <span class="badge rounded-3 d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width: 30px; height: 30px; background: #E6F4F3; color: #168C83; font-weight: 800; font-size: 12px;">02</span>
+            <div class="ms-2">
+              <div class="fw-bold" style="font-size: 13px; color: #173B65;">Asesmen Fungsional</div>
+              <div style="font-size: 12px; color: #64748B; line-height: 1.45;">Pemetaan profil kebutuhan belajar, ujian, dan mobilitas.</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="d-flex align-items-start gap-2.5">
+            <span class="badge rounded-3 d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width: 30px; height: 30px; background: #EAF2FA; color: #2563A6; font-weight: 800; font-size: 12px;">03</span>
+            <div class="ms-2">
+              <div class="fw-bold" style="font-size: 13px; color: #173B65;">Akomodasi &amp; Pendamping</div>
+              <div style="font-size: 12px; color: #64748B; line-height: 1.45;">Penugasan *Inclusive Buddy*, JBI, perangkat asistif &amp; prodi.</div>
+            </div>
+          </div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="d-flex align-items-start gap-2.5">
+            <span class="badge rounded-3 d-inline-flex align-items-center justify-content-center flex-shrink-0" style="width: 30px; height: 30px; background: #FEF9EC; color: #173B65; font-weight: 800; font-size: 12px;">04</span>
+            <div class="ms-2">
+              <div class="fw-bold" style="font-size: 13px; color: #173B65;">Evaluasi &amp; Karier Inklusif</div>
+              <div style="font-size: 12px; color: #64748B; line-height: 1.45;">Monitoring capaian studi, konseling, &amp; persiapan magang/kerja.</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -507,28 +547,34 @@
     @if(isset($homeProgramKerjas) && $homeProgramKerjas->count() > 0)
       <div class="row g-4 mb-5">
         @foreach($homeProgramKerjas->take(4) as $pk)
+          @php
+            $pkBadge = trim(strip_tags(html_entity_decode($pk->kategori ?: 'Program ULD')));
+            if (mb_strlen($pkBadge) > 22) {
+                $pkBadge = \Illuminate\Support\Str::limit($pkBadge, 20);
+            }
+          @endphp
           <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="{{ $loop->iteration * 80 }}">
-            <div class="p-4 rounded-4 bg-white h-100 d-flex flex-column justify-content-between shadow-sm" style="border: 1px solid #D5E4F3;">
+            <div class="p-4 rounded-4 bg-white h-100 d-flex flex-column justify-content-between shadow-sm" style="border: 1px solid #D5E4F3; border-top: 4px solid #168C83;">
               <div>
-                <div class="d-flex justify-content-between align-items-center mb-3">
-                  <span class="badge px-3 py-1" style="background: #E6F4F3; color: #168C83; font-size: 11px; font-weight: 700; border-radius: 6px;">
-                    {{ $pk->kategori ?: 'Program ULD' }}
+                <div class="d-flex justify-content-between align-items-center gap-2 mb-3">
+                  <span class="badge px-2.5 py-1 text-truncate" style="max-width: 68%; background: #E6F4F3; color: #168C83; font-size: 10.5px; font-weight: 700; border-radius: 6px; border: 1px solid #C7E8E5;">
+                    {{ $pkBadge }}
                   </span>
-                  <span class="badge" style="background: #EAF2FA; color: #173B65; font-size: 10.5px; font-weight: 700;">
+                  <span class="badge flex-shrink-0" style="background: #EAF2FA; color: #173B65; font-size: 10px; font-weight: 700;">
                     {{ $pk->status ?: 'Aktif' }}
                   </span>
                 </div>
-                <h4 class="fw-bold fs-6 mb-2" style="color: #263238; line-height: 1.4;">{{ $pk->judul }}</h4>
-                <p class="small mb-3" style="color: #64748B; line-height: 1.65;">
-                  {{ Str::limit(trim(strip_tags(html_entity_decode($pk->deskripsi ?? ''))), 130) }}
+                <h4 class="fw-bold mb-2" style="color: #173B65; font-size: 15.5px; line-height: 1.38; min-height: 42px;">{{ $pk->judul }}</h4>
+                <p class="mb-3" style="color: #64748B; font-size: 12.8px; line-height: 1.55; text-align: left; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden;">
+                  {{ trim(strip_tags(html_entity_decode($pk->deskripsi ?? ''))) }}
                 </p>
               </div>
-              <div class="pt-3 border-top mt-auto small" style="color: #64748B;">
+              <div class="pt-3 border-top mt-auto" style="color: #64748B; font-size: 12px; border-color: #EBF1F8 !important;">
                 @if($pk->target_waktu)
-                  <div class="mb-1"><i class="bi bi-calendar3 me-1" style="color: #2563A6;"></i> {{ $pk->target_waktu }}</div>
+                  <div class="mb-1 text-truncate"><i class="bi bi-calendar3 me-1.5" style="color: #2563A6;"></i> {{ $pk->target_waktu }}</div>
                 @endif
                 @if($pk->sasaran)
-                  <div><i class="bi bi-people-fill me-1" style="color: #168C83;"></i> {{ $pk->sasaran }}</div>
+                  <div class="text-truncate"><i class="bi bi-people-fill me-1.5" style="color: #168C83;"></i> {{ $pk->sasaran }}</div>
                 @endif
               </div>
             </div>
@@ -818,7 +864,7 @@
           {{-- KEBIJAKAN & INFORMASI AKADEMIK INKLUSIF --}}
           <div class="col-12">
             <div class="d-flex align-items-center gap-2 mb-3">
-              <i class="bi bi-journal-Check fs-4" style="color: #168C83;"></i>
+              <i class="bi bi-journal-check fs-4" style="color: #168C83;"></i>
               <h3 class="section-heading-pld mb-0" style="font-size: 20px;">Kebijakan &amp; Agenda</h3>
             </div>
 
@@ -900,8 +946,8 @@
                 </div>
                 <div>
                   <div class="fw-bold small" style="color: #F2C14E;">Email Resmi</div>
-                  <a href="mailto:{{ $contact->email ?? 'info@pld.ac.id' }}" class="small text-white text-decoration-none">
-                    {{ $contact->email ?? 'info@pld.ac.id' }}
+                  <a href="mailto:{{ $contact->email ?? 'uld@uis.ac.id' }}" class="small text-white text-decoration-none">
+                    {{ $contact->email ?? 'uld@uis.ac.id' }}
                   </a>
                 </div>
               </div>
