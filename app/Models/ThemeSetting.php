@@ -66,7 +66,7 @@ class ThemeSetting extends Model
         return [
             [
                 'key' => 'hero_section',
-                'name' => 'Bagian 1. Hero Section',
+                'name' => 'Hero Section',
                 'desc' => 'Banner utama pengenalan Unit Layanan Disabilitas dan akses cepat permohonan layanan',
                 'icon' => 'bi-image',
                 'is_active' => true,
@@ -82,23 +82,23 @@ class ThemeSetting extends Model
             ],
             [
                 'key' => 'layanan_utama',
-                'name' => 'Bagian 2. Layanan Utama',
+                'name' => 'Layanan Utama',
                 'desc' => 'Pendampingan mahasiswa, Asesmen kebutuhan, Teknologi asistif, serta Konsultasi dan pengaduan',
-                'icon' => 'bi-person-raised-hand',
+                'icon' => 'bi-person-check-fill',
                 'is_active' => true,
                 'order' => 3,
             ],
             [
                 'key' => 'profil_uld',
-                'name' => 'Bagian 3. Profil',
+                'name' => 'Profil',
                 'desc' => 'Sejarah pembentukan, Visi dan misi, serta Struktur organisasi ULD',
-                'icon' => 'bi-building-check',
+                'icon' => 'bi-building',
                 'is_active' => true,
                 'order' => 4,
             ],
             [
                 'key' => 'fasilitas_aksesibilitas',
-                'name' => 'Bagian 4. Fasilitas dan Aksesibilitas Kampus',
+                'name' => 'Fasilitas dan Aksesibilitas Kampus',
                 'desc' => 'Sarana prasarana dan fasilitas aksesibilitas fisik maupun digital ramah disabilitas di kampus',
                 'icon' => 'bi-universal-access-circle',
                 'is_active' => true,
@@ -106,7 +106,7 @@ class ThemeSetting extends Model
             ],
             [
                 'key' => 'program_kegiatan',
-                'name' => 'Bagian 5. Program Kerja dan Kegiatan',
+                'name' => 'Program Kerja dan Kegiatan',
                 'desc' => 'Dokumentasi kegiatan, pelatihan, sosialisasi, pendampingan, dan kolaborasi inklusif',
                 'icon' => 'bi-briefcase-fill',
                 'is_active' => true,
@@ -114,7 +114,7 @@ class ThemeSetting extends Model
             ],
             [
                 'key' => 'data_statistik',
-                'name' => 'Bagian 6. Data dan Statistik',
+                'name' => 'Data dan Statistik',
                 'desc' => 'Informasi agregat jumlah mahasiswa disabilitas, kategori kebutuhan dukungan, program, dan perkembangan layanan',
                 'icon' => 'bi-bar-chart-line-fill',
                 'is_active' => true,
@@ -122,7 +122,7 @@ class ThemeSetting extends Model
             ],
             [
                 'key' => 'berita_informasi',
-                'name' => 'Bagian 7. Berita dan Informasi',
+                'name' => 'Berita dan Informasi',
                 'desc' => 'Kegiatan terbaru, pengumuman, kebijakan, serta informasi akademik inklusif',
                 'icon' => 'bi-newspaper',
                 'is_active' => true,
@@ -130,9 +130,9 @@ class ThemeSetting extends Model
             ],
             [
                 'key' => 'hubungi_uld',
-                'name' => 'Bagian 8. Hubungi ULD',
+                'name' => 'Kontak & Permohonan Layanan',
                 'desc' => 'Alamat, email, telepon, jam operasional, dan formulir permohonan layanan ULD',
-                'icon' => 'bi-envelope-paper-heart-fill',
+                'icon' => 'bi-telephone-fill',
                 'is_active' => true,
                 'order' => 9,
             ],

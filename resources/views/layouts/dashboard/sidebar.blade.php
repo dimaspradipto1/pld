@@ -21,18 +21,18 @@
           @if($isAdmin)
           <li class="nav-heading">Susunan Konten &amp; Layanan ULD</li>
 
-          <!-- Bagian 1. Hero Section -->
+          <!-- Hero Section -->
           <li class="nav-item">
               <a class="nav-link {{ Route::is('banner.*') ? '' : 'collapsed' }}" href="{{ route('banner.index') }}">
                   <i class="bi bi-image"></i>
-                  <span>1. Hero Section</span>
+                  <span>Hero Section</span>
               </a>
           </li>
 
-          <!-- Bagian 2. Layanan Utama -->
+          <!-- Layanan Utama -->
           <li class="nav-item">
               <a class="nav-link {{ Route::is('layanan.*') || Route::is('volunteer.*') ? '' : 'collapsed' }}" data-bs-target="#layanan-nav" data-bs-toggle="collapse" href="#">
-                  <i class="bi bi-person-raised-hand"></i><span>2. Layanan Utama</span><i class="bi bi-chevron-down ms-auto"></i>
+                  <i class="bi bi-person-check"></i><span>Layanan Utama</span><i class="bi bi-chevron-down ms-auto"></i>
               </a>
               <ul id="layanan-nav" class="nav-content collapse {{ Route::is('layanan.*') || Route::is('volunteer.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
                   <li>
@@ -48,10 +48,10 @@
               </ul>
           </li>
 
-          <!-- Bagian 3. Profil -->
+          <!-- Profil -->
           <li class="nav-item">
               <a class="nav-link {{ Route::is('milestone.*') || Route::is('visimisi.*') || Route::is('struktur-organisasi.*') || Route::is('sambutan-dekan.*') || Route::is('about.*') ? '' : 'collapsed' }}" data-bs-target="#profil-nav" data-bs-toggle="collapse" href="#">
-                  <i class="bi bi-building-check"></i><span>3. Profil</span><i class="bi bi-chevron-down ms-auto"></i>
+                  <i class="bi bi-building"></i><span>Profil</span><i class="bi bi-chevron-down ms-auto"></i>
               </a>
               <ul id="profil-nav" class="nav-content collapse {{ Route::is('milestone.*') || Route::is('visimisi.*') || Route::is('struktur-organisasi.*') || Route::is('sambutan-dekan.*') || Route::is('about.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
                   <li>
@@ -82,18 +82,18 @@
               </ul>
           </li>
 
-          <!-- Bagian 4. Fasilitas dan Aksesibilitas Kampus -->
+          <!-- Fasilitas dan Aksesibilitas Kampus -->
           <li class="nav-item">
               <a class="nav-link {{ Route::is('sarana.*') ? '' : 'collapsed' }}" href="{{ route('sarana.index') }}">
                   <i class="bi bi-universal-access-circle"></i>
-                  <span>4. Fasilitas &amp; Aksesibilitas</span>
+                  <span>Fasilitas &amp; Aksesibilitas</span>
               </a>
           </li>
 
-          <!-- Bagian 5. Program Kerja dan Kegiatan -->
+          <!-- Program Kerja dan Kegiatan -->
           <li class="nav-item">
               <a class="nav-link {{ Route::is('program-kerja.*') || Route::is('gallery.*') ? '' : 'collapsed' }}" data-bs-target="#program-kegiatan-nav" data-bs-toggle="collapse" href="#">
-                  <i class="bi bi-briefcase"></i><span>5. Program &amp; Kegiatan</span><i class="bi bi-chevron-down ms-auto"></i>
+                  <i class="bi bi-briefcase"></i><span>Program &amp; Kegiatan</span><i class="bi bi-chevron-down ms-auto"></i>
               </a>
               <ul id="program-kegiatan-nav" class="nav-content collapse {{ Route::is('program-kerja.*') || Route::is('gallery.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
                   <li>
@@ -109,10 +109,10 @@
               </ul>
           </li>
 
-          <!-- Bagian 6. Data dan Statistik -->
+          <!-- Data dan Statistik -->
           <li class="nav-item">
               <a class="nav-link {{ Route::is('admin-statistik-mahasiswa.*') || Route::is('faculty-stat.*') ? '' : 'collapsed' }}" data-bs-target="#data-statistik-nav" data-bs-toggle="collapse" href="#">
-                  <i class="bi bi-bar-chart-line"></i><span>6. Data &amp; Statistik</span><i class="bi bi-chevron-down ms-auto"></i>
+                  <i class="bi bi-bar-chart-line"></i><span>Data &amp; Statistik</span><i class="bi bi-chevron-down ms-auto"></i>
               </a>
               <ul id="data-statistik-nav" class="nav-content collapse {{ Route::is('admin-statistik-mahasiswa.*') || Route::is('faculty-stat.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
                   <li>
@@ -137,10 +137,10 @@
           @endif
 
           @if($isAdmin || $isPenulis)
-          <!-- Bagian 7. Berita dan Informasi -->
+          <!-- Berita dan Informasi -->
           <li class="nav-item">
               <a class="nav-link {{ Route::is('news.*') || Route::is('faq.*') ? '' : 'collapsed' }}" data-bs-target="#informasi-nav" data-bs-toggle="collapse" href="#">
-                  <i class="bi bi-newspaper"></i><span>7. Berita &amp; Informasi</span><i class="bi bi-chevron-down ms-auto"></i>
+                  <i class="bi bi-newspaper"></i><span>Berita &amp; Informasi</span><i class="bi bi-chevron-down ms-auto"></i>
               </a>
               <ul id="informasi-nav" class="nav-content collapse {{ Route::is('news.*') || Route::is('faq.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
                   <li>
@@ -165,11 +165,11 @@
           @endif
 
           @if($isAdmin)
-          <!-- Bagian 8. Hubungi ULD -->
+          <!-- Kontak -->
           <li class="nav-item">
               <a class="nav-link {{ Route::is('contact.*') ? '' : 'collapsed' }}" href="{{ route('contact.index') }}">
                   <i class="bi bi-telephone"></i>
-                  <span>8. Hubungi ULD</span>
+                  <span>Kontak</span>
               </a>
           </li>
           @endif
