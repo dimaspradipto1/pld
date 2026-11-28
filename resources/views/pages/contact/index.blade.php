@@ -200,9 +200,17 @@
                     <div class="fw-semibold text-dark small">{{ $contact->email ?: '-' }}</div>
                 </div>
 
-                <div class="p-3 rounded-3 mb-0" style="background: #F8FAFC; border: 1px solid #E2E8F0;">
+                <div class="p-3 rounded-3 mb-3" style="background: #F8FAFC; border: 1px solid #E2E8F0;">
                     <div class="small text-muted fw-semibold mb-1"><i class="bi bi-clock-fill text-primary me-1"></i> Jam Operasional</div>
                     <div class="fw-semibold text-dark small">{!! nl2br(e($contact->jam_operasional ?: "Senin - Jumat: 08.00 - 16.30 WIB\nSabtu: 08.00 - 13.00 WIB")) !!}</div>
+                </div>
+
+                <div class="p-3 rounded-3 mb-0" style="background: #EAF2FA; border: 1px solid #D5E4F3;">
+                    <div class="fw-bold small mb-1" style="color: #173B65;"><i class="bi bi-inbox-fill me-1"></i> Kotak Masuk Permohonan Layanan</div>
+                    <p class="small text-muted mb-2">Seluruh pengajuan dari <strong>Formulir Permohonan Layanan ULD</strong> dapat dilihat dan ditindaklanjuti pada menu Permohonan &amp; Volunteer.</p>
+                    <a href="{{ route('volunteer.index') }}" class="btn btn-sm btn-primary w-100 fw-semibold">
+                        <i class="bi bi-envelope-open me-1"></i> Lihat Daftar Permohonan Masuk
+                    </a>
                 </div>
             </div>
         </div>

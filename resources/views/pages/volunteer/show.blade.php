@@ -2,11 +2,11 @@
 
 @section('content')
 <div class="pagetitle">
-    <h1>Detail Calon Volunteer</h1>
+    <h1>Detail Permohonan Layanan / Volunteer</h1>
     <nav>
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
-            <li class="breadcrumb-item"><a href="{{ route('volunteer.index') }}">Volunteer</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('volunteer.index') }}">Permohonan &amp; Volunteer</a></li>
             <li class="breadcrumb-item active">Detail</li>
         </ol>
     </nav>
@@ -17,7 +17,7 @@
         <div class="card shadow-sm">
             <div class="card-header py-3">
                 <h5 class="mb-0 fw-semibold">
-                    <i class="bi bi-person-lines-fill me-2 text-primary"></i>Profil Pendaftar: {{ $volunteer->nama_lengkap }}
+                    <i class="bi bi-person-lines-fill me-2 text-primary"></i>Data Pemohon / Pendaftar: {{ $volunteer->nama_lengkap }}
                 </h5>
             </div>
             <div class="card-body pt-3">
@@ -28,7 +28,7 @@
                             <td class="fw-bold fs-6">{{ $volunteer->nama_lengkap }}</td>
                         </tr>
                         <tr>
-                            <th class="bg-light">NIM (Nomor Induk Mahasiswa)</th>
+                            <th class="bg-light">NIM / Status Pemohon</th>
                             <td>{{ $volunteer->nim ?: '-' }}</td>
                         </tr>
                         <tr>
@@ -52,11 +52,11 @@
                             <td><a href="mailto:{{ $volunteer->email }}">{{ $volunteer->email }}</a></td>
                         </tr>
                         <tr>
-                            <th class="bg-light">Minat & Keahlian Khusus</th>
-                            <td><span class="badge fs-6" style="background:#56823D; color:#fff;">{{ $volunteer->keahlian ?: 'Umum' }}</span></td>
+                            <th class="bg-light">Jenis Layanan / Minat</th>
+                            <td><span class="badge fs-6" style="background:#173B65; color:#fff;">{{ $volunteer->keahlian ?: 'Umum' }}</span></td>
                         </tr>
                         <tr>
-                            <th class="bg-light">Motivasi / Alasan Bergabung</th>
+                            <th class="bg-light">Uraian Kebutuhan / Permohonan</th>
                             <td>
                                 <div class="p-3 bg-light rounded border text-secondary" style="white-space: pre-line;">
                                     {{ $volunteer->alasan_bergabung ?: 'Tidak mencantumkan catatan tambahan.' }}
@@ -64,7 +64,7 @@
                             </td>
                         </tr>
                         <tr>
-                            <th class="bg-light">Waktu Mendaftar</th>
+                            <th class="bg-light">Waktu Pengajuan</th>
                             <td>{{ $volunteer->created_at->format('d F Y, H:i:s') }} ({{ $volunteer->created_at->diffForHumans() }})</td>
                         </tr>
                     </tbody>

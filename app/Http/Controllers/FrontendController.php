@@ -396,7 +396,7 @@ class FrontendController extends Controller
             'email'            => $validated['email'],
             'keahlian'         => '[Permohonan Layanan] ' . $validated['jenis_layanan'],
             'alasan_bergabung' => $validated['uraian_kebutuhan'],
-            'status'           => 'pending',
+            'status'           => 'Menunggu Review',
         ]);
 
         return redirect()->to(url()->previous() . '#hubungi-uld')
