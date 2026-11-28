@@ -20,14 +20,26 @@ class StrukturOrganisasi extends Model
     {
         try {
             if (Schema::hasTable('struktur_organisasis')) {
-                Schema::table('struktur_organisasis', function (Blueprint $table) {
+                $needsUrlColumn = !Schema::hasColumn('struktur_organisasis', 'url_struktur');
+
+                Schema::table('struktur_organisasis', function (Blueprint $table) use ($needsUrlColumn) {
                     if (!Schema::hasColumn('struktur_organisasis', 'judul')) {
                         $table->string('judul')->nullable()->after('id');
                     }
                     if (!Schema::hasColumn('struktur_organisasis', 'deskripsi')) {
                         $table->text('deskripsi')->nullable()->after('judul');
                     }
+                    if ($needsUrlColumn) {
+                        $table->string('url_struktur')->nullable()->after('deskripsi');
+                    }
                 });
+
+                // Saat kolom baru dibuat, salin data lama dari kolom migrasi awal (url_struktur_organisasi)
+                if ($needsUrlColumn && Schema::hasColumn('struktur_organisasis', 'url_struktur_organisasi')) {
+                    static::query()
+                        ->whereNotNull('url_struktur_organisasi')
+                        ->update(['url_struktur' => \Illuminate\Support\Facades\DB::raw('url_struktur_organisasi')]);
+                }
             }
         } catch (\Throwable $e) {
             // Ignore schema errors
