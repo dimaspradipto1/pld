@@ -772,7 +772,7 @@
       <div class="d-flex flex-wrap gap-2">
         <a href="{{ route('homepage.news', ['category' => 'Berita']) }}" class="cat-pill-item" style="font-size: 12.5px; padding: 6px 14px;">Kegiatan Terbaru</a>
         <a href="{{ route('homepage.news', ['category' => 'Pengumuman']) }}" class="cat-pill-item" style="font-size: 12.5px; padding: 6px 14px;">Pengumuman</a>
-        <a href="{{ route('homepage.news', ['category' => 'Agenda']) }}" class="cat-pill-item" style="font-size: 12.5px; padding: 6px 14px;">Kebijakan &amp; Agenda</a>
+        <a href="{{ route('homepage.news', ['category' => 'Agenda']) }}" class="cat-pill-item" style="font-size: 12.5px; padding: 6px 14px;">Agenda</a>
         <a href="{{ route('homepage.news', ['category' => 'Intelek Tuli']) }}" class="cat-pill-item" style="font-size: 12.5px; padding: 6px 14px;">Akademik Inklusif</a>
       </div>
     </div>
@@ -842,7 +842,7 @@
           <div class="col-12">
             <div class="d-flex align-items-center gap-2 mb-3">
               <i class="bi bi-journal-check fs-4" style="color: #168C83;"></i>
-              <h3 class="section-heading-pld mb-0" style="font-size: 20px;">Kebijakan &amp; Agenda</h3>
+              <h3 class="section-heading-pld mb-0" style="font-size: 20px;">Agenda</h3>
             </div>
 
             <div class="agenda-list">
