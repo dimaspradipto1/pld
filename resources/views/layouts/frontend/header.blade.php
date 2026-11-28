@@ -5,7 +5,11 @@
   <div class="container-fluid px-lg-4 px-xl-5">
     <!-- Logo PLD UIS -->
     <a class="navbar-brand navbar-brand-custom me-2 me-xl-4" href="{{ route('homepage') }}">
-      <img src="{{ asset('frontend/img/logopld.png') }}?v={{ filemtime(public_path('frontend/img/logopld.png')) }}" alt="Logo PLD UIS" class="brand-logo-img">
+      <img src="{{ $themeSetting?->logo_url ?? asset('assets/img/logouis.png') }}" alt="{{ $themeSetting?->header_title ?: 'Logo PLD UIS' }}" class="brand-logo-img" style="height: 48px; max-height: 48px; width: auto; object-fit: contain;">
+      <div class="d-flex flex-column ms-2 justify-content-center">
+        <span class="brand-title-main" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 15.5px; line-height: 1.15; letter-spacing: 0.4px;">{{ $themeSetting?->header_title ?: 'PUSAT LAYANAN DISABILITAS' }}</span>
+        <span class="brand-subtitle-main" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 11px; line-height: 1.2; letter-spacing: 0.3px;">{{ $themeSetting?->header_subtitle ?: 'UNIVERSITAS IBNU SINA' }}</span>
+      </div>
     </a>
 
     <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMain" aria-controls="navMain" aria-expanded="false" aria-label="Toggle navigation">

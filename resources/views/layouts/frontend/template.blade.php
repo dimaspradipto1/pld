@@ -65,6 +65,245 @@
   <link rel="stylesheet" href="{{ asset('frontend/css/style.css') }}?v={{ filemtime(public_path('frontend/css/style.css')) }}">
 
   @stack('styles')
+
+  @php
+    $thHdrBg      = $themeSetting?->header_bg_color ?: '#56823D';
+    $thHdrTxt     = $themeSetting?->header_text_color ?: '#ffffff';
+    $thHdrActBg   = $themeSetting?->header_active_bg_color ?: '#73985c';
+    $thHdrActTxt  = $themeSetting?->header_active_text_color ?: '#A8D27D';
+    $thHdrLogBg   = $themeSetting?->header_login_bg_color ?: '#6d9455';
+    $thHdrLogTxt  = $themeSetting?->header_login_text_color ?: '#ffffff';
+    $thHdrPmbBg   = $themeSetting?->header_lang_bg_color ?: '#D99032';
+    $thHdrPmbTxt  = $themeSetting?->header_lang_text_color ?: '#ffffff';
+    $thHdrShadow  = $themeSetting?->header_shadow_color ?: $thHdrBg;
+    $thHdrSticky  = $themeSetting ? ($themeSetting->header_is_sticky ?? true) : true;
+    $thTopBg      = $themeSetting?->topbar_bg_color ?: '#233618';
+    $thTopTxt     = $themeSetting?->topbar_text_color ?: '#ffffff';
+    $thTopSocBg   = $themeSetting?->topbar_social_bg_color ?: '#56823D';
+    $thTopSocTxt  = $themeSetting?->topbar_social_text_color ?: '#ffffff';
+    $thAccent     = $themeSetting?->accent_color ?: '#D99032';
+    $thFtrBg      = $themeSetting?->footer_bg_color ?: '#3b5d28';
+    $thFtrTxt     = $themeSetting?->footer_text_color ?: '#ffffff';
+    $thFtrHead    = $themeSetting?->footer_heading_color ?: '#ffffff';
+    $thFtrBorder  = $themeSetting?->footer_border_top_color ?: '#D99032';
+    $thFtrLink    = $themeSetting?->footer_link_color ?: '#ffffff';
+    $thFtrLinkHov = $themeSetting?->footer_link_hover_color ?: '#ffd026';
+    $thFtrSocBg   = $themeSetting?->footer_social_bg_color ?: '#56823D';
+    $thFtrSocTxt  = $themeSetting?->footer_social_text_color ?: '#ffffff';
+
+    $thMobPanelBg     = $themeSetting?->mobile_panel_bg_color ?: '#233618';
+    $thMobPanelBorder = $themeSetting?->mobile_panel_border_color ?: '#A8D27D';
+    $thMobItemBg      = $themeSetting?->mobile_item_bg_color ?: '#2e4720';
+    $thMobItemTxt     = $themeSetting?->mobile_item_text_color ?: '#ffffff';
+    $thMobActBg       = $themeSetting?->mobile_active_bg_color ?: $thHdrActBg;
+    $thMobActTxt      = $themeSetting?->mobile_active_text_color ?: $thHdrActTxt;
+    $thMobDdBg        = $themeSetting?->mobile_dropdown_bg_color ?: '#1b2b13';
+    $thMobDdTxt       = $themeSetting?->mobile_dropdown_text_color ?: '#ffffff';
+    $thMobHamBg       = $themeSetting?->mobile_hamburger_bg_color ?: '#56823D';
+    $thMobHamIcon     = $themeSetting?->mobile_hamburger_icon_color ?: '#ffffff';
+  @endphp
+  <style id="dynamic-theme-styles">
+    :root {
+      --hdr-bg: {{ $thHdrBg }};
+      --hdr-text: {{ $thHdrTxt }};
+      --hdr-act-bg: {{ $thHdrActBg }};
+      --hdr-act-text: {{ $thHdrActTxt }};
+      --hdr-log-bg: {{ $thHdrLogBg }};
+      --hdr-log-text: {{ $thHdrLogTxt }};
+      --hdr-pmb-bg: {{ $thHdrPmbBg }};
+      --hdr-pmb-text: {{ $thHdrPmbTxt }};
+      --hdr-shadow: {{ $thHdrShadow }};
+      --mob-panel-bg: {{ $thMobPanelBg }};
+      --mob-panel-border: {{ $thMobPanelBorder }};
+      --mob-item-bg: {{ $thMobItemBg }};
+      --mob-item-text: {{ $thMobItemTxt }};
+      --mob-act-bg: {{ $thMobActBg }};
+      --mob-act-text: {{ $thMobActTxt }};
+      --mob-dd-bg: {{ $thMobDdBg }};
+      --mob-dd-text: {{ $thMobDdTxt }};
+      --mob-ham-bg: {{ $thMobHamBg }};
+      --mob-ham-icon: {{ $thMobHamIcon }};
+      --topbar-custom-bg: {{ $thTopBg }};
+      --topbar-custom-text: {{ $thTopTxt }};
+      --topbar-soc-bg: {{ $thTopSocBg }};
+      --topbar-soc-txt: {{ $thTopSocTxt }};
+      --accent-custom: {{ $thAccent }};
+      --ftr-bg: {{ $thFtrBg }};
+      --ftr-text: {{ $thFtrTxt }};
+      --ftr-head: {{ $thFtrHead }};
+      --ftr-border: {{ $thFtrBorder }};
+      --ftr-link: {{ $thFtrLink }};
+      --ftr-link-hov: {{ $thFtrLinkHov }};
+      --ftr-soc-bg: {{ $thFtrSocBg }};
+      --ftr-soc-txt: {{ $thFtrSocTxt }};
+    }
+    .header-sticky-wrapper {
+      {{ $thHdrSticky ? 'position: fixed;' : 'position: relative;' }}
+    }
+    @if(!$thHdrSticky)
+    .header-spacer {
+      display: none !important;
+      height: 0 !important;
+    }
+    @endif
+    .topbar-main {
+      background: var(--topbar-custom-bg) !important;
+      color: var(--topbar-custom-text) !important;
+    }
+    .topbar-main a, .topbar-main .topbar-marquee-text {
+      color: var(--topbar-custom-text) !important;
+    }
+    .navbar-main {
+      background: var(--hdr-bg) !important;
+      border-bottom: 3px solid var(--ftr-border) !important;
+    }
+    .brand-title-main {
+      color: var(--hdr-text) !important;
+    }
+    .brand-subtitle-main {
+      color: var(--hdr-text) !important;
+      opacity: 0.9 !important;
+    }
+    .nav-link-custom {
+      color: var(--hdr-text) !important;
+    }
+    .nav-link-custom:hover,
+    .nav-link-custom.active,
+    .show > .nav-link-custom {
+      background: var(--hdr-act-bg) !important;
+      color: var(--hdr-act-text) !important;
+    }
+    .btn-pmb-nav {
+      background: var(--hdr-pmb-bg) !important;
+      border-color: var(--hdr-pmb-bg) !important;
+      color: var(--hdr-pmb-text) !important;
+    }
+    .btn-pmb-nav i,
+    .btn-pmb-nav span {
+      color: var(--hdr-pmb-text) !important;
+    }
+    .btn-pmb-nav:hover {
+      background: var(--hdr-pmb-bg) !important;
+      border-color: var(--hdr-pmb-bg) !important;
+      color: var(--hdr-pmb-text) !important;
+      opacity: 0.9 !important;
+    }
+    .btn-portal-nav {
+      background: var(--hdr-log-bg) !important;
+      color: var(--hdr-log-text) !important;
+      border-color: rgba(255, 255, 255, 0.45) !important;
+    }
+    .btn-portal-nav i,
+    .btn-portal-nav span {
+      color: var(--hdr-log-text) !important;
+    }
+    .btn-portal-nav:hover {
+      background: var(--hdr-log-bg) !important;
+      color: var(--hdr-log-text) !important;
+      opacity: 0.9 !important;
+    }
+    /* Kustomisasi Warna Menu Mobile & Tablet (< 1200px) */
+    @media (max-width: 1199.98px) {
+      .navbar-main .navbar-toggler {
+        background: var(--mob-ham-bg) !important;
+        border: 2px solid var(--mob-panel-border) !important;
+        border-radius: 10px !important;
+        padding: 6px 10px !important;
+      }
+      .navbar-main .navbar-toggler-icon {
+        background-image: none !important;
+        filter: none !important;
+        position: relative;
+        width: 22px;
+        height: 16px;
+        display: inline-block;
+        border-top: 2px solid var(--mob-ham-icon) !important;
+        border-bottom: 2px solid var(--mob-ham-icon) !important;
+      }
+      .navbar-main .navbar-toggler-icon::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        height: 2px;
+        background: var(--mob-ham-icon) !important;
+      }
+      .navbar-main .navbar-collapse {
+        background: var(--mob-panel-bg) !important;
+        border: 2px solid var(--mob-panel-border) !important;
+      }
+      .navbar-main .nav-link-custom {
+        background: var(--mob-item-bg) !important;
+        color: var(--mob-item-text) !important;
+        border: 1.5px solid var(--mob-panel-border) !important;
+      }
+      .navbar-main .nav-link-custom i {
+        color: var(--mob-item-text) !important;
+      }
+      .navbar-main .nav-link-custom:hover,
+      .navbar-main .nav-link-custom.active,
+      .navbar-main .show > .nav-link-custom {
+        background: var(--mob-act-bg) !important;
+        color: var(--mob-act-text) !important;
+        border-color: var(--mob-act-bg) !important;
+      }
+      .navbar-main .nav-link-custom:hover i,
+      .navbar-main .nav-link-custom.active i,
+      .navbar-main .show > .nav-link-custom i {
+        color: var(--mob-act-text) !important;
+      }
+      .navbar-main .dropdown-menu-custom {
+        background: var(--mob-dd-bg) !important;
+        border-color: var(--mob-panel-border) !important;
+      }
+      .navbar-main .dropdown-item-custom {
+        background: var(--mob-dd-bg) !important;
+        color: var(--mob-dd-text) !important;
+      }
+      .navbar-main .dropdown-item-custom:hover,
+      .navbar-main .dropdown-item-custom.active {
+        background: var(--mob-act-bg) !important;
+        color: var(--mob-act-text) !important;
+      }
+    }
+    .footer-main {
+      background: var(--ftr-bg) !important;
+      color: var(--ftr-text) !important;
+      border-top: 3.5px solid var(--ftr-border) !important;
+    }
+    .footer-heading,
+    .footer-brand-title {
+      color: var(--ftr-head) !important;
+    }
+    .footer-desc,
+    .footer-brand-subtitle,
+    .footer-contact-text,
+    .footer-contact-text strong,
+    .footer-bottom,
+    .footer-bottom span {
+      color: var(--ftr-text) !important;
+    }
+    .footer-links a,
+    .footer-bottom a:not([style*="pld-orange"]) {
+      color: var(--ftr-link) !important;
+    }
+    .footer-links a:hover,
+    .footer-bottom a:hover {
+      color: var(--ftr-link-hov) !important;
+    }
+    .footer-social a {
+      background: var(--ftr-soc-bg) !important;
+      color: var(--ftr-soc-txt) !important;
+      border-color: rgba(255, 255, 255, 0.25) !important;
+    }
+    .footer-social a:hover {
+      background: var(--ftr-link-hov) !important;
+      border-color: var(--ftr-link-hov) !important;
+      color: #000000 !important;
+    }
+  </style>
 </head>
 
 <body>

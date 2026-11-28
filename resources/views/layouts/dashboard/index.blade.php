@@ -54,15 +54,17 @@
           @endif
         </div>
       </div>
-      <div class="col-lg-4 d-flex flex-column align-items-lg-end gap-2">
-        <a href="{{ url('/') }}" target="_blank" class="dh-btn dh-btn-orange"><i class="bi bi-globe2"></i> Buka Website Utama</a>
-        @if($isAdmin)
-          <a href="{{ route('user.index') }}" class="dh-btn dh-btn-ghost"><i class="bi bi-people-fill"></i> Kelola Pengguna</a>
-        @elseif($isPenulis)
-          <a href="{{ route('news.create') }}" class="dh-btn dh-btn-ghost"><i class="bi bi-plus-circle-fill"></i> Tulis Berita Baru</a>
-        @elseif($isOrganisasi)
-          <a href="{{ route('organisasi-mahasiswa.create') }}" class="dh-btn dh-btn-ghost"><i class="bi bi-plus-circle-fill"></i> Tambah Organisasi</a>
-        @endif
+      <div class="col-lg-4 d-flex flex-column align-items-lg-end">
+        <div class="d-flex flex-column gap-2 w-100" style="max-width: 240px;">
+          <a href="{{ url('/') }}" target="_blank" class="dh-btn dh-btn-orange w-100 justify-content-center"><i class="bi bi-globe2"></i> Buka Website Utama</a>
+          @if($isAdmin)
+            <a href="{{ route('user.index') }}" class="dh-btn dh-btn-ghost w-100 justify-content-center"><i class="bi bi-people-fill"></i> Kelola Pengguna</a>
+          @elseif($isPenulis)
+            <a href="{{ route('news.create') }}" class="dh-btn dh-btn-ghost w-100 justify-content-center"><i class="bi bi-plus-circle-fill"></i> Tulis Berita Baru</a>
+          @elseif($isOrganisasi)
+            <a href="{{ route('organisasi-mahasiswa.create') }}" class="dh-btn dh-btn-ghost w-100 justify-content-center"><i class="bi bi-plus-circle-fill"></i> Tambah Organisasi</a>
+          @endif
+        </div>
       </div>
     </div>
   </div>
@@ -191,26 +193,6 @@
         </table>
       </div>
     </div>
-  </div>
-</div>
-
-<div class="panel">
-  <div class="panel-head">
-    <h3><span class="panel-head-ic" style="background:rgba(86,130,61,.14);color:#56823D;"><i class="bi bi-grid-fill"></i></span> Pintasan Akses Cepat Administrator</h3>
-    <span style="font-size:12px;color:var(--txt2);font-weight:600;">{{ now()->format('H:i') }} WIB</span>
-  </div>
-  <div class="sc-wrap">
-    <a href="{{ route('news.create') }}"                class="sc"><div class="sc-ic"><i class="bi bi-pencil-square"></i></div>Tulis Berita</a>
-    <a href="{{ route('dosen.index') }}"                class="sc"><div class="sc-ic"><i class="bi bi-person-workspace"></i></div>Kelola Dosen</a>
-    <a href="{{ route('organisasi-mahasiswa.index') }}"  class="sc"><div class="sc-ic"><i class="bi bi-building"></i></div>Organisasi</a>
-    <a href="{{ route('kurikulum.index') }}"             class="sc"><div class="sc-ic"><i class="bi bi-journal-bookmark-fill"></i></div>Kurikulum</a>
-    <a href="{{ route('testimonial.index') }}"           class="sc"><div class="sc-ic"><i class="bi bi-chat-heart-fill"></i></div>Testimoni</a>
-    <a href="{{ route('banner.index') }}"                class="sc"><div class="sc-ic"><i class="bi bi-image-fill"></i></div>Banner Hero</a>
-    <a href="{{ route('gallery.index') }}"               class="sc"><div class="sc-ic"><i class="bi bi-images"></i></div>Galeri</a>
-    <a href="{{ route('prestasi.index') }}"              class="sc"><div class="sc-ic"><i class="bi bi-trophy-fill"></i></div>Prestasi</a>
-    <a href="{{ route('faculty-stat.index') }}"          class="sc"><div class="sc-ic"><i class="bi bi-bar-chart-fill"></i></div>Statistik PLD</a>
-    <a href="{{ route('user.index') }}"                  class="sc"><div class="sc-ic"><i class="bi bi-person-gear"></i></div>Pengguna</a>
-    <a href="{{ url('/') }}" target="_blank"             class="sc"><div class="sc-ic"><i class="bi bi-globe2"></i></div>Buka Website</a>
   </div>
 </div>
 

@@ -31,6 +31,7 @@ class AppServiceProvider extends ServiceProvider
             $pmbSetting    = \App\Models\PmbSetting::first();
             $navProdis     = \App\Models\Layanan::where('aktif', true)->orderBy('urutan')->get();
             $topbarSetting = \App\Models\Topbar::where('is_active', true)->latest('id')->first();
+            $themeSetting  = \App\Models\ThemeSetting::current();
 
             $cleanWa = '';
             $waSource = $topbarSetting?->telepon ?? $contact?->no_wa ?? '';
@@ -47,6 +48,7 @@ class AppServiceProvider extends ServiceProvider
                 'pmbSetting'    => $pmbSetting,
                 'navProdis'     => $navProdis,
                 'topbarSetting' => $topbarSetting,
+                'themeSetting'  => $themeSetting,
             ]);
         });
     }

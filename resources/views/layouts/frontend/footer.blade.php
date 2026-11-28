@@ -6,11 +6,15 @@
     <div class="row g-5">
       <!-- Brand -->
       <div class="col-lg-4">
-        <a href="{{ route('homepage') }}" class="footer-logo mb-3 d-inline-block">
-          <img src="{{ asset('frontend/img/logopld.png') }}?v={{ filemtime(public_path('frontend/img/logopld.png')) }}" alt="Logo PLD UIS" style="height: 48px; width: auto; object-fit: contain;">
+        <a href="{{ route('homepage') }}" class="footer-logo mb-3 d-inline-flex align-items-center gap-2 text-decoration-none">
+          <img src="{{ $themeSetting?->logo_url ?? asset('assets/img/logouis.png') }}" alt="{{ $themeSetting?->header_title ?: 'Logo PLD UIS' }}" style="height: 46px; width: auto; object-fit: contain;">
+          <div class="d-flex flex-column">
+            <span class="footer-brand-title" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 800; font-size: 15.5px; color: {{ $themeSetting?->footer_heading_color ?: '#ffffff' }}; letter-spacing: 0.4px; line-height: 1.15;">{{ $themeSetting?->header_title ?: 'PUSAT LAYANAN DISABILITAS' }}</span>
+            <span class="footer-brand-subtitle" style="font-family: 'Plus Jakarta Sans', sans-serif; font-weight: 600; font-size: 11px; color: {{ $themeSetting?->footer_text_color ?: '#ffffff' }}; letter-spacing: 0.3px; opacity: 0.9;">{{ $themeSetting?->header_subtitle ?: 'UNIVERSITAS IBNU SINA' }}</span>
+          </div>
         </a>
         <p class="footer-desc">
-          Pusat Layanan Disabilitas Universitas Ibnu Sina berdedikasi mewujudkan ekosistem pendidikan tinggi yang inklusif, ramah, aksesibel, dan berkeadilan bagi seluruh mahasiswa disabilitas.
+          {{ $themeSetting?->footer_description ?: 'Pusat Layanan Disabilitas Universitas Ibnu Sina berdedikasi mewujudkan ekosistem pendidikan tinggi yang inklusif, ramah, aksesibel, dan berkeadilan bagi seluruh mahasiswa disabilitas.' }}
         </p>
         <div class="footer-social">
           <a href="#"><i class="bi bi-instagram"></i></a>
@@ -82,7 +86,7 @@
     <div class="footer-divider"></div>
 
     <div class="d-flex flex-column flex-md-row align-items-center justify-content-between gap-3 footer-bottom">
-      <span>© {{ date('Y') }} PLD — Pelayanan Disabilitas. All rights reserved.</span>
+      <span>{{ $themeSetting?->footer_copyright ?: '© ' . date('Y') . ' PLD — Pelayanan Disabilitas. All rights reserved.' }}</span>
       <div class="d-flex gap-3">
         <a href="#">Kebijakan Privasi</a>
         <a href="#">Syarat & Ketentuan</a>

@@ -13,7 +13,39 @@
           $cleanWa = '628' . substr($cleanWa, 2);
       }
   }
+
+  $activeSectionsList = isset($themeSetting) ? $themeSetting->getActiveSectionsList() : \App\Models\ThemeSetting::defaultSections();
+  $sectionSelectorMap = [
+      'hero_banner'     => '.hero-slider-section',
+      'profil_sambutan' => '#profil-singkat',
+      'statistik'       => '#statistik-fakultas',
+      'layanan'         => '#prodi',
+      'fasilitas'       => '#fasilitas',
+      'program_kerja'   => '#program-kerja',
+      'volunteer'       => '#volunteer-cta',
+      'prestasi'        => '#prestasi',
+      'ormawa'          => '#organisasi-mahasiswa',
+      'galeri'          => '#galeri',
+      'testimoni'       => '#alumni',
+      'berita'          => '#berita',
+      'pmb_banner'      => '#pmb',
+      'layanan_terkait' => '#layanan-terkait',
+      'mitra'           => '#mitra',
+      'faq'             => '#faq',
+  ];
 @endphp
+<style>
+  #pldHomepageSections { display: flex; flex-direction: column; }
+  @foreach($activeSectionsList as $secItem)
+    @if(isset($sectionSelectorMap[$secItem['key']]))
+      #pldHomepageSections > {{ $sectionSelectorMap[$secItem['key']] }} {
+        order: {{ (int) ($secItem['order'] ?? 1) }};
+        {!! empty($secItem['is_active']) ? 'display: none !important;' : '' !!}
+      }
+    @endif
+  @endforeach
+</style>
+<div id="pldHomepageSections">
 
 <!-- ═══════════════════════════════════════════════
      1. HERO BANNER (FULL IMAGE PROMOTION)
@@ -1123,6 +1155,7 @@
     </div>
   </div>
 </section>
+</div>
 
 @endsection
 

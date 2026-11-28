@@ -2,8 +2,12 @@
     <header id="header" class="header fixed-top d-flex align-items-center">
 
         <div class="d-flex align-items-center justify-content-between">
-            <a href="{{ route('dashboard') }}" class="logo d-flex align-items-center" title="Dashboard PLD UIS">
-                <img src="{{ asset('frontend/img/logopld.png') }}?v={{ filemtime(public_path('frontend/img/logopld.png')) }}" alt="Logo PLD UIS" class="pld-header-logo">
+            <a href="{{ route('dashboard') }}" class="logo d-flex align-items-center text-decoration-none" title="Dashboard PLD UIS">
+                <img src="{{ $themeSetting?->logo_url ?? asset('assets/img/logouis.png') }}" alt="{{ $themeSetting?->header_title ?: 'Logo PLD UIS' }}" style="height: 42px; max-height: 42px; width: auto; object-fit: contain;">
+                <div class="d-none d-lg-flex flex-column ms-2">
+                    <span class="fw-bold" style="font-size: 13.5px; color: #ffffff; letter-spacing: 0.4px; line-height: 1.15;">{{ $themeSetting?->header_title ?: 'PUSAT LAYANAN DISABILITAS' }}</span>
+                    <span style="font-size: 10px; color: rgba(255,255,255,0.88); font-weight: 600; letter-spacing: 0.25px; line-height: 1.2;">{{ $themeSetting?->header_subtitle ?: 'UNIVERSITAS IBNU SINA' }}</span>
+                </div>
             </a>
             <i class="bi bi-list toggle-sidebar-btn ms-3" title="Buka / Tutup Menu"></i>
         </div><!-- End Logo -->

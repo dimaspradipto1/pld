@@ -36,6 +36,7 @@ use App\Http\Controllers\LayananTerkaitController;
 use App\Http\Controllers\ProgramKerjaController;
 use App\Http\Controllers\VolunteerController;
 use App\Http\Controllers\StatistikMahasiswaController;
+use App\Http\Controllers\ThemeSettingController;
 
 /*
 |--------------------------------------------------------------------------
@@ -185,4 +186,9 @@ Route::middleware(['auth', 'checkrole'])->group(function () {
     Route::resource('admin-statistik-mahasiswa', StatistikMahasiswaController::class)
         ->parameters(['admin-statistik-mahasiswa' => 'admin_statistik_mahasiswa'])
         ->names('admin-statistik-mahasiswa');
+
+    // Custom Theme Colors & Homepage Layout
+    Route::get('admin-theme-setting', [ThemeSettingController::class, 'index'])->name('theme.index');
+    Route::post('admin-theme-setting', [ThemeSettingController::class, 'update'])->name('theme.update');
+    Route::post('admin-theme-setting/reset', [ThemeSettingController::class, 'reset'])->name('theme.reset');
 });
