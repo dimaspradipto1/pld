@@ -79,10 +79,10 @@
           <a href="{{ route('homepage.statistik-mahasiswa') }}" class="nav-link nav-link-custom {{ request()->routeIs('homepage.statistik-mahasiswa') ? 'active' : '' }}">Data &amp; Statistik</a>
         </li>
 
-        <!-- 7. Berita & Informasi Dropdown -->
+        <!-- 7. Informasi Dropdown -->
         <li class="nav-item dropdown">
           <a class="nav-link nav-link-custom dropdown-toggle {{ request()->routeIs('homepage.news*') || request()->routeIs('homepage.faq') ? 'active' : '' }}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Berita &amp; Informasi <i class="bi bi-chevron-down ms-1" style="font-size: 10px;"></i>
+            Informasi <i class="bi bi-chevron-down ms-1" style="font-size: 10px;"></i>
           </a>
           <ul class="dropdown-menu dropdown-menu-custom">
             <li><a class="dropdown-item dropdown-item-custom" href="{{ route('homepage.news', ['category' => 'Berita']) }}"><i class="bi bi-newspaper"></i> Kegiatan Terbaru</a></li>

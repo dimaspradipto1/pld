@@ -137,10 +137,10 @@
           @endif
 
           @if($isAdmin || $isPenulis)
-          <!-- Berita dan Informasi -->
+          <!-- Informasi -->
           <li class="nav-item">
               <a class="nav-link {{ Route::is('news.*') || Route::is('faq.*') ? '' : 'collapsed' }}" data-bs-target="#informasi-nav" data-bs-toggle="collapse" href="#">
-                  <i class="bi bi-newspaper"></i><span>Berita &amp; Informasi</span><i class="bi bi-chevron-down ms-auto"></i>
+                  <i class="bi bi-newspaper"></i><span>Informasi</span><i class="bi bi-chevron-down ms-auto"></i>
               </a>
               <ul id="informasi-nav" class="nav-content collapse {{ Route::is('news.*') || Route::is('faq.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
                   <li>
