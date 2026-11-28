@@ -615,7 +615,7 @@
           <i class="bi bi-shield-lock-fill me-1"></i> DATA AGREGAT &amp; PRIVASI TERJAGA
         </span>
         <h2 class="fw-bold text-white mb-2" style="font-size: clamp(1.6rem, 3.2vw, 2.25rem);">
-          Data dan Statistik <span style="color: #F2C14E;">Layanan Inklusif PLD</span>
+          {{ !empty($facultyStat?->title) ? $facultyStat->title : 'Data dan Statistik Layanan Inklusif PLD' }}
         </h2>
         <p class="mb-0" style="color: rgba(255, 255, 255, 0.85); font-size: 14.5px; line-height: 1.7;">
           Informasi jumlah mahasiswa disabilitas, kategori kebutuhan dukungan, sebaran program, dan perkembangan layanan. Seluruh data disajikan secara agregat untuk menjaga kerahasiaan dan privasi mahasiswa.
@@ -629,16 +629,16 @@
     </div>
 
     @php
-      $aggTotalMhs = (isset($statKategoriCounts) && $statKategoriCounts->sum() > 0)
-          ? $statKategoriCounts->sum()
-          : ($facultyStat->total_mahasiswa ?? 24);
-      $aggKategoriCount = (isset($statKategoriCounts) && $statKategoriCounts->count() > 0)
-          ? $statKategoriCounts->count()
-          : 5;
-      $aggProgramCount = (isset($statProgramCounts) && $statProgramCounts->count() > 0)
-          ? $statProgramCounts->count()
-          : ($facultyStat->jumlah_prodi ?? 6);
-      $aggRelawanCount = $facultyStat->total_dosen ?? 18;
+      $aggTotalMhs = !empty($facultyStat?->total_mahasiswa)
+          ? $facultyStat->total_mahasiswa
+          : ((isset($statKategoriCounts) && $statKategoriCounts->sum() > 0) ? $statKategoriCounts->sum() : 24);
+      $aggKategoriCount = !empty($facultyStat?->total_alumni)
+          ? $facultyStat->total_alumni
+          : ((isset($statKategoriCounts) && $statKategoriCounts->count() > 0) ? $statKategoriCounts->count() : 5);
+      $aggProgramCount = !empty($facultyStat?->jumlah_prodi)
+          ? $facultyStat->jumlah_prodi
+          : ((isset($statProgramCounts) && $statProgramCounts->count() > 0) ? $statProgramCounts->count() : 6);
+      $aggRelawanCount = !empty($facultyStat?->total_dosen) ? $facultyStat->total_dosen : 18;
 
       $displayKategori = (isset($statKategoriCounts) && $statKategoriCounts->count() > 0)
           ? $statKategoriCounts

@@ -11,9 +11,14 @@ use Illuminate\View\View;
 
 class AboutController extends Controller
 {
-    public function index(AboutDataTable $dataTable)
+    public function index(): View
     {
-        return $dataTable->render('pages.about.index');
+        $about = About::first();
+        if (!$about) {
+            (new \Database\Seeders\AboutSeeder())->run();
+            $about = About::first();
+        }
+        return view('pages.about.edit', compact('about'));
     }
 
     public function create(): View
