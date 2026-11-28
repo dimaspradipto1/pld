@@ -145,18 +145,18 @@
               <ul id="informasi-nav" class="nav-content collapse {{ Route::is('news.*') || Route::is('faq.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
                   <li>
                       <a href="{{ route('news.index') }}" class="{{ Route::is('news.index') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Semua Berita &amp; Informasi</span>
+                          <i class="bi bi-circle"></i><span>Semua Berita</span>
                       </a>
                   </li>
                   <li>
                       <a href="{{ route('news.create') }}" class="{{ Route::is('news.create') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Tulis Berita / Informasi</span>
+                          <i class="bi bi-circle"></i><span>Tulis Berita</span>
                       </a>
                   </li>
                   @if($isAdmin)
                   <li>
                       <a href="{{ route('faq.index') }}" class="{{ Route::is('faq.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>FAQ Akademik Inklusif</span>
+                          <i class="bi bi-circle"></i><span>FAQ Informasi</span>
                       </a>
                   </li>
                   @endif
