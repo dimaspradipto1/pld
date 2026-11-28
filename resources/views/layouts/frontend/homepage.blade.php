@@ -819,12 +819,6 @@
         <div id="home-berita-list-container">
           @include('layouts.frontend.partials.home-berita-list')
         </div>
-
-        <div class="text-center mt-4 pt-2">
-          <a href="{{ route('homepage.news') }}" class="btn-pld-pill">
-            Lihat Semua Berita &amp; Informasi
-          </a>
-        </div>
       </div>
 
       {{-- KOLOM KANAN: PENGUMUMAN, KEBIJAKAN & INFORMASI AKADEMIK INKLUSIF --}}
