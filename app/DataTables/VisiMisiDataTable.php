@@ -22,9 +22,13 @@ class VisiMisiDataTable extends DataTable
             ->addIndexColumn()
             ->addColumn('DT_RowIndex', '')
             ->addColumn('tipe', function ($vm) {
-                return $vm->tipe === 'visi'
-                    ? '<span class="badge bg-primary">Visi</span>'
-                    : '<span class="badge bg-info text-dark">Misi</span>';
+                return match ($vm->tipe) {
+                    'visi'       => '<span class="badge" style="background:#173B65;color:#fff;">Visi</span>',
+                    'misi'       => '<span class="badge" style="background:#2563A6;color:#fff;">Misi</span>',
+                    'tujuan'     => '<span class="badge" style="background:#168C83;color:#fff;">Tujuan</span>',
+                    'tata_nilai' => '<span class="badge" style="background:#F2C14E;color:#173B65;">Tata Nilai</span>',
+                    default      => '<span class="badge bg-secondary">' . e(ucfirst($vm->tipe)) . '</span>',
+                };
             })
             ->addColumn('isi', fn ($vm) => e(Str::limit(trim(strip_tags(html_entity_decode($vm->isi ?? ''))), 90)))
             ->addColumn('urutan', fn ($vm) => '<span class="badge bg-secondary">' . $vm->urutan . '</span>')
@@ -61,7 +65,7 @@ class VisiMisiDataTable extends DataTable
     {
         return $model->newQuery()
             ->select(['id', 'tipe', 'isi', 'urutan'])
-            ->orderBy('tipe')
+            ->orderByRaw("FIELD(tipe, 'visi', 'misi', 'tujuan', 'tata_nilai')")
             ->orderBy('urutan');
     }
 

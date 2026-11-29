@@ -2,11 +2,11 @@
 
 @section('content')
 <div class="pagetitle">
-    <h1>Tambah Poin Visi/Misi</h1>
+    <h1>Tambah Poin Visi, Misi, Tujuan &amp; Tata Nilai</h1>
     <nav>
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
-            <li class="breadcrumb-item"><a href="{{ route('visimisi.index') }}">Visi & Misi</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('visimisi.index') }}">Visi, Misi, Tujuan &amp; Tata Nilai</a></li>
             <li class="breadcrumb-item active">Tambah</li>
         </ol>
     </nav>
@@ -41,9 +41,11 @@
                     <div class="mb-3">
                         <label for="tipe" class="form-label fw-semibold">Tipe <span class="text-danger">*</span></label>
                         <select id="tipe" name="tipe" class="form-select @error('tipe') is-invalid @enderror" required>
-                            <option value="" disabled selected>Pilih Tipe</option>
+                            <option value="" disabled {{ old('tipe') ? '' : 'selected' }}>Pilih Tipe</option>
                             <option value="visi" {{ old('tipe') == 'visi' ? 'selected' : '' }}>Visi</option>
                             <option value="misi" {{ old('tipe') == 'misi' ? 'selected' : '' }}>Misi</option>
+                            <option value="tujuan" {{ old('tipe') == 'tujuan' ? 'selected' : '' }}>Tujuan</option>
+                            <option value="tata_nilai" {{ old('tipe') == 'tata_nilai' ? 'selected' : '' }}>Tata Nilai</option>
                         </select>
                         @error('tipe')
                             <div class="invalid-feedback">{{ $message }}</div>
@@ -54,8 +56,10 @@
                         <label for="isi" class="form-label fw-semibold">Isi <span class="text-danger">*</span></label>
                         <textarea id="isi" name="isi" rows="4"
                                   class="form-control @error('isi') is-invalid @enderror"
-                                  placeholder="Contoh: Menjadi mitra bisnis terpercaya untuk layanan inspeksi, pengujian dan sertifikasi di bidang keselamatan dan kesehatan kerja.">{{ old('isi') }}</textarea>
-                        <div class="form-text">Untuk Misi, isi satu poin saja per baris data (tambahkan poin lain sebagai data baru).</div>
+                                  placeholder="Tuliskan isi Visi, Misi, Tujuan, atau Tata Nilai (untuk Tata Nilai gunakan format Nama Nilai: Penjelasan singkat)...">{{ old('isi') }}</textarea>
+                        <div class="form-text">
+                            Isi satu poin per data. Khusus <strong>Tata Nilai</strong>, gunakan tanda titik dua <code>:</code> untuk memisahkan judul dan deskripsi (contoh: <code>Inklusivitas: Menjamin kesetaraan akses bagi seluruh mahasiswa.</code>).
+                        </div>
                         @error('isi')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -65,7 +69,7 @@
                         <label for="urutan" class="form-label fw-semibold">Urutan Tampil</label>
                         <input type="number" id="urutan" name="urutan"
                                class="form-control @error('urutan') is-invalid @enderror"
-                               value="{{ old('urutan', 0) }}" min="0">
+                               value="{{ old('urutan', 1) }}" min="0">
                         <div class="form-text">Angka kecil tampil lebih dulu (khusus untuk poin bertipe sama).</div>
                         @error('urutan')
                             <div class="invalid-feedback">{{ $message }}</div>

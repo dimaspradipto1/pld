@@ -2,11 +2,11 @@
 
 @section('content')
 <div class="pagetitle">
-    <h1>Sunting Poin Visi/Misi</h1>
+    <h1>Sunting Poin Visi, Misi, Tujuan &amp; Tata Nilai</h1>
     <nav>
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
-            <li class="breadcrumb-item"><a href="{{ route('visimisi.index') }}">Visi & Misi</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('visimisi.index') }}">Visi, Misi, Tujuan &amp; Tata Nilai</a></li>
             <li class="breadcrumb-item active">Sunting</li>
         </ol>
     </nav>
@@ -44,6 +44,8 @@
                         <select id="tipe" name="tipe" class="form-select @error('tipe') is-invalid @enderror" required>
                             <option value="visi" {{ old('tipe', $visiMisi->tipe) == 'visi' ? 'selected' : '' }}>Visi</option>
                             <option value="misi" {{ old('tipe', $visiMisi->tipe) == 'misi' ? 'selected' : '' }}>Misi</option>
+                            <option value="tujuan" {{ old('tipe', $visiMisi->tipe) == 'tujuan' ? 'selected' : '' }}>Tujuan</option>
+                            <option value="tata_nilai" {{ old('tipe', $visiMisi->tipe) == 'tata_nilai' ? 'selected' : '' }}>Tata Nilai</option>
                         </select>
                         @error('tipe')
                             <div class="invalid-feedback">{{ $message }}</div>
@@ -54,6 +56,9 @@
                         <label for="isi" class="form-label fw-semibold">Isi <span class="text-danger">*</span></label>
                         <textarea id="isi" name="isi" rows="4"
                                   class="form-control @error('isi') is-invalid @enderror">{{ old('isi', $visiMisi->isi) }}</textarea>
+                        <div class="form-text">
+                            Khusus <strong>Tata Nilai</strong>, gunakan tanda titik dua <code>:</code> untuk memisahkan judul dan deskripsi (contoh: <code>Inklusivitas: Menjamin kesetaraan akses bagi seluruh mahasiswa.</code>).
+                        </div>
                         @error('isi')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
