@@ -928,7 +928,7 @@
                 </div>
                 <div>
                   <div class="fw-bold small" style="color: #F2C14E;">Alamat Sekretariat</div>
-                  <div class="small text-white">{{ $contact->alamat ?? 'Gedung Kampus Terpadu Universitas Ibnu Sina, Jl. Teuku Umar, Lubuk Baja, Kota Batam' }}</div>
+                  <div class="small text-white">{{ $contact->alamat ?? 'Gedung C Lantai 2, Universitas Ibnu Sina, Jl. Teuku Umar, Lubuk Baja, Kota Batam' }}</div>
                 </div>
               </div>
 
@@ -963,7 +963,7 @@
                 </div>
                 <div>
                   <div class="fw-bold small" style="color: #F2C14E;">Jam Operasional Layanan</div>
-                  <div class="small text-white">{!! nl2br(e($contact->jam_operasional ?? "Senin - Jumat: 08.00 - 16.30 WIB\nSabtu: 08.00 - 13.00 WIB")) !!}</div>
+                  <div class="small text-white">{!! nl2br(e($contact->jam_operasional ?? "Hari Kerja (Senin – Jumat): 14.00 – 20.00 WIB\nSabtu, Minggu & Hari Libur Nasional: Tutup")) !!}</div>
                 </div>
               </div>
             </div>

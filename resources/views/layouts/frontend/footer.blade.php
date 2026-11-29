@@ -75,7 +75,7 @@
           <div class="footer-contact-icon"><i class="bi bi-clock"></i></div>
           <div class="footer-contact-text">
             <strong>Jam Operasional</strong>
-            {!! nl2br(e($contact->jam_operasional ?? "Senin - Jumat: 08.00 - 16.30 WIB\nSabtu: 08.00 - 13.00 WIB")) !!}
+            {!! nl2br(e($contact->jam_operasional ?? "Hari Kerja (Senin – Jumat): 14.00 – 20.00 WIB\nSabtu, Minggu & Hari Libur Nasional: Tutup")) !!}
           </div>
         </div>
       </div>

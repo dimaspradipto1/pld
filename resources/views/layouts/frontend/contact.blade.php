@@ -45,7 +45,7 @@
           <div class="contact-card-icon"><i class="bi bi-geo-alt-fill"></i></div>
           <h4 class="contact-card-title">Alamat Kampus</h4>
           <p class="contact-card-text">
-            {{ $contact->alamat ?? 'Gedung Rektorat Lt. 2, Pusat Layanan Disabilitas, Universitas Ibnu Sina, Batam' }}
+            {{ $contact->alamat ?? 'Gedung C Lantai 2, Pusat Layanan Disabilitas, Universitas Ibnu Sina, Jl. Teuku Umar, Lubuk Baja, Kota Batam' }}
           </p>
         </div>
       </div>
@@ -83,7 +83,7 @@
           <div class="contact-card-icon"><i class="bi bi-clock-fill"></i></div>
           <h4 class="contact-card-title">Jam Operasional</h4>
           <p class="contact-card-text">
-            {!! nl2br(e($contact->jam_operasional ?? "Senin - Jumat: 08.00 - 16.30 WIB\nSabtu: 08.00 - 13.00 WIB")) !!}
+            {!! nl2br(e($contact->jam_operasional ?? "Hari Kerja (Senin – Jumat): 14.00 – 20.00 WIB\nSabtu, Minggu & Hari Libur Nasional: Tutup")) !!}
           </p>
         </div>
       </div>

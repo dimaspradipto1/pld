@@ -49,23 +49,28 @@
           </div>
         @endif
 
-        <div class="p-4 rounded-4 mt-4 d-flex flex-column flex-md-row align-items-md-center justify-content-between gap-3"
+        <div class="p-4 rounded-4 mt-4 d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3"
              style="background: #EAF2FA; border: 1px solid #D5E4F3;">
           <div class="d-flex align-items-start gap-3">
             <div style="width: 46px; height: 46px; border-radius: 12px; background: #173B65; color: #F2C14E; display: flex; align-items: center; justify-content: center; font-size: 20px; flex-shrink: 0;">
-              <i class="bi bi-shield-check"></i>
+              <i class="bi bi-file-earmark-pdf-fill"></i>
             </div>
             <div>
-              <h6 class="fw-bold mb-1" style="color: #173B65;">Landasan Hukum &amp; Standar Layanan</h6>
+              <h6 class="fw-bold mb-1" style="color: #173B65;">Landasan Hukum &amp; Buku Panduan Resmi (SK Rektor No. 967/UIS.R/SK/X/2025)</h6>
               <p class="small mb-0" style="color: #263238; line-height: 1.6;">
-                Diselenggarakan berdasarkan <strong>UU No. 8 Tahun 2016</strong> tentang Penyandang Disabilitas dan <strong>Permendikbudristek No. 48 Tahun 2023</strong> tentang Akomodasi yang Layak di Perguruan Tinggi.
+                Berlandaskan <strong>UU No. 20/2003</strong>, <strong>UU No. 8/2016</strong>, <strong>Permenristekdikti No. 46/2017</strong>, <strong>Permendikbud No. 3/2020</strong>, <strong>SK Pembentukan PLD No. 574/UIS.R/PG/VIII/2025</strong>, dan <strong>Renstra PLD 2025–2030 No. 966/UIS.R/SK/X/2025</strong>.
               </p>
             </div>
           </div>
-          <div class="flex-shrink-0">
+          <div class="flex-shrink-0 d-flex flex-wrap gap-2">
+            <a href="{{ asset('assets/docs/PANDUAN-DISABILITAS-UIS-2025.pdf') }}" target="_blank" rel="noopener noreferrer"
+               class="btn btn-sm fw-semibold rounded-pill px-4 py-2"
+               style="background: #168C83; color: #FFFFFF;">
+              <i class="bi bi-download me-1"></i> Buku Panduan (PDF)
+            </a>
             <a href="{{ route('homepage.visi-misi') }}" class="btn btn-sm fw-semibold rounded-pill px-4 py-2"
                style="background: #173B65; color: #FFFFFF;">
-              <i class="bi bi-bullseye me-1"></i> Lihat Visi, Misi &amp; Tujuan
+              <i class="bi bi-bullseye me-1"></i> Visi, Misi &amp; Tujuan
             </a>
           </div>
         </div>

@@ -95,6 +95,30 @@
         </div>
       @endforelse
     </div>
+    <!-- Banner Unduh Buku Panduan Resmi -->
+    <div class="mt-5 p-4 p-md-5 rounded-4 d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3"
+         style="background: linear-gradient(135deg, #173B65 0%, #2563A6 100%); color: #FFFFFF;" data-aos="fade-up">
+      <div>
+        <span class="badge rounded-pill mb-2" style="background: rgba(242,193,78,0.2); color: #F2C14E; border: 1px solid rgba(242,193,78,0.45);">
+          <i class="bi bi-file-earmark-pdf-fill me-1"></i> SK Rektor No. 967/UIS.R/SK/X/2025
+        </span>
+        <h4 class="fw-bold mb-1" style="color: #FFFFFF;">Buku Panduan Disabilitas PLD Universitas Ibnu Sina 2025</h4>
+        <p class="mb-0" style="color: #EAF2FA; font-size: 14.5px;">
+          Pelajari prosedur lengkap PMB Jalur Disabilitas, Orientasi Prakuliah, Pedoman Kelas Inklusif, Magang/KPM, hingga Wisuda. Layanan tatap muka di <strong>Gedung C Lantai 2 (14.00 – 20.00 WIB)</strong>.
+        </p>
+      </div>
+      <div class="flex-shrink-0 d-flex flex-wrap gap-2">
+        <a href="{{ asset('assets/docs/PANDUAN-DISABILITAS-UIS-2025.pdf') }}" target="_blank" rel="noopener noreferrer"
+           class="btn fw-semibold px-4 py-2 rounded-pill"
+           style="background: #F2C14E; color: #173B65; border: none;">
+          <i class="bi bi-download me-1"></i> Unduh Panduan (PDF)
+        </a>
+        <a href="{{ route('homepage.kontak') }}" class="btn fw-semibold px-4 py-2 rounded-pill"
+           style="background: rgba(255,255,255,0.14); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.35);">
+          <i class="bi bi-send-fill me-1"></i> Ajukan Layanan
+        </a>
+      </div>
+    </div>
   </div>
 </section>
 

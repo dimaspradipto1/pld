@@ -53,7 +53,7 @@
 
           <div class="pt-3 border-top mt-3 text-muted small text-start">
             <div class="mb-2"><i class="bi bi-mortarboard me-2 text-primary"></i> Universitas Ibnu Sina (UIS) Batam</div>
-            <div><i class="bi bi-geo-alt me-2 text-danger"></i> Gedung Rektorat Lt. 2, PLD UIS</div>
+            <div><i class="bi bi-geo-alt me-2 text-danger"></i> Gedung C Lantai 2, PLD UIS</div>
           </div>
         </div>
       </div>

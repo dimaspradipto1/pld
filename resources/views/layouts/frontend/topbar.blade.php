@@ -6,7 +6,7 @@
   $badgeText = $topbar?->badge_text ?? 'PLD UIS';
   $badgeIcon = $topbar?->badge_icon ?: 'bi-shield-check';
   $alamatText = $topbar?->alamat ?? $contact?->alamat ?? 'Lubuk Baja Kota, Kec. Lubuk Baja, Kota Batam, Kepulauan Riau 29444';
-  $jamOperasional = $topbar?->jam_operasional ?? 'Senin - Sabtu: 08.00 - 17.00 WIB';
+  $jamOperasional = $topbar?->jam_operasional ?? 'Hari Kerja (Senin – Jumat): 14.00 – 20.00 WIB';
   $telpWa = $topbar?->telepon ?? $contact?->no_wa ?? '123456789';
   $emailText = $topbar?->email ?? $contact?->email ?? 'admin@uis.ac.id';
   $socialMediaList = is_array($topbar?->social_media) && count($topbar->social_media) > 0
