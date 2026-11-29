@@ -42,7 +42,9 @@ class AboutController extends Controller
 
     public function update(AboutRequest $request, About $about): RedirectResponse
     {
-        $about->update($request->validated());
+        $data = $request->validated();
+        $data['deskripsi_profil_2'] = null;
+        $about->update($data);
 
         alert()->success('Berhasil!', 'Data Tentang PLD UIS berhasil diperbarui.');
 

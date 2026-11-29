@@ -67,18 +67,24 @@
                             @enderror
                         </div>
 
+                        @php
+                            $combinedDesc = old('deskripsi_profil_1');
+                            if ($combinedDesc === null) {
+                                $p1 = trim((string) ($about->deskripsi_profil_1 ?? ''));
+                                $p2 = trim((string) ($about->deskripsi_profil_2 ?? ''));
+                                if ($p1 !== '' && $p2 !== '') {
+                                    $p1Html = str_contains($p1, '<') ? $p1 : '<p>' . e($p1) . '</p>';
+                                    $p2Html = str_contains($p2, '<') ? $p2 : '<p>' . e($p2) . '</p>';
+                                    $combinedDesc = $p1Html . "\n" . $p2Html;
+                                } else {
+                                    $combinedDesc = $p1 !== '' ? $p1 : $p2;
+                                }
+                            }
+                        @endphp
                         <div class="mb-3">
-                            <label for="deskripsi_profil_1" class="form-label fw-semibold">Deskripsi Profil Paragraf 1</label>
-                            <textarea id="deskripsi_profil_1" name="deskripsi_profil_1" rows="4" class="form-control @error('deskripsi_profil_1') is-invalid @enderror" placeholder="Paragraf pertama pengenalan Pusat Layanan Disabilitas Universitas Ibnu Sina...">{{ old('deskripsi_profil_1', $about->deskripsi_profil_1) }}</textarea>
+                            <label for="deskripsi_profil_1" class="form-label fw-semibold">Deskripsi Profil PLD UIS</label>
+                            <textarea id="deskripsi_profil_1" name="deskripsi_profil_1" rows="6" class="form-control @error('deskripsi_profil_1') is-invalid @enderror" placeholder="Tuliskan deskripsi lengkap mengenai Pusat Layanan Disabilitas Universitas Ibnu Sina...">{{ $combinedDesc }}</textarea>
                             @error('deskripsi_profil_1')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
-
-                        <div class="mb-3">
-                            <label for="deskripsi_profil_2" class="form-label fw-semibold">Deskripsi Profil Paragraf 2 <small class="text-muted fw-normal">(Opsional)</small></label>
-                            <textarea id="deskripsi_profil_2" name="deskripsi_profil_2" rows="4" class="form-control @error('deskripsi_profil_2') is-invalid @enderror" placeholder="Paragraf kedua penjelasan landasan hukum dan cakupan layanan PLD UIS...">{{ old('deskripsi_profil_2', $about->deskripsi_profil_2) }}</textarea>
-                            @error('deskripsi_profil_2')
                                 <div class="invalid-feedback">{{ $message }}</div>
                             @enderror
                         </div>
