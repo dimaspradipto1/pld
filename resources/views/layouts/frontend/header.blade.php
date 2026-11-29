@@ -54,17 +54,6 @@
                 <i class="bi bi-award-fill"></i> Layanan Wisuda
               </a>
             </li>
-            @if(isset($navProdis) && $navProdis->count() > 0)
-              @foreach($navProdis as $navLayanan)
-                @if(!in_array(strtolower(trim($navLayanan->judul)), ['layanan mahasiswa baru', 'layanan pendampingan prakuliah', 'layanan kelas inklusif', 'layanan pendampingan magang dan kpm', 'layanan wisuda'], true))
-                  <li>
-                    <a class="dropdown-item dropdown-item-custom {{ request()->is('layanan/' . $navLayanan->id) ? 'active' : '' }}" href="{{ route('homepage.layanan.detail', $navLayanan->id) }}">
-                      <i class="bi {{ $navLayanan->icon ?: 'bi-person-raised-hand' }}"></i> {{ $navLayanan->judul }}
-                    </a>
-                  </li>
-                @endif
-              @endforeach
-            @endif
             <li><hr class="dropdown-divider my-1"></li>
             <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.volunteer*') ? 'active' : '' }}" href="{{ route('homepage.volunteer') }}"><i class="bi bi-people-fill"></i> Volunteer</a></li>
           </ul>

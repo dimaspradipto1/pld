@@ -73,16 +73,6 @@
                 <span>Layanan Wisuda</span>
               </a>
             </li>
-            @foreach($layanans as $item)
-              @if(!in_array(strtolower(trim($item->judul)), ['layanan mahasiswa baru', 'layanan pendampingan prakuliah', 'layanan kelas inklusif', 'layanan pendampingan magang dan kpm', 'layanan wisuda'], true))
-                <li>
-                  <a href="{{ route('homepage.layanan.detail', $item->id) }}" class="ld-sidebar-link">
-                    <i class="bi {{ $item->icon ?: 'bi-person-raised-hand' }}"></i>
-                    <span>{{ $item->judul }}</span>
-                  </a>
-                </li>
-              @endif
-            @endforeach
             <li>
               <a href="{{ route('homepage.volunteer') }}" class="ld-sidebar-link">
                 <i class="bi bi-people-fill"></i>
