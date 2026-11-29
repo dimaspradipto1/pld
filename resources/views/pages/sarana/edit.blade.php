@@ -84,9 +84,14 @@
 
                     {{-- Foto Utama --}}
                     <div class="mb-3 p-3 rounded border bg-light bg-opacity-50">
-                        <label for="image" class="form-label fw-semibold">
-                            <i class="bi bi-image text-primary me-1"></i> Foto Utama Fasilitas (Thumbnail &amp; Halaman Detail)
-                        </label>
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-1">
+                            <label for="image" class="form-label fw-semibold mb-0">
+                                <i class="bi bi-image text-primary me-1"></i> Foto Utama Fasilitas (Thumbnail &amp; Halaman Detail)
+                            </label>
+                            <span class="badge bg-info bg-opacity-10 text-primary border border-primary border-opacity-25">
+                                <i class="bi bi-aspect-ratio me-1"></i>Rekomendasi: 1200 &times; 675 px (16:9 Landscape)
+                            </span>
+                        </div>
                         @if($sarana->image)
                             <div class="mb-2 d-flex align-items-center gap-3 flex-wrap">
                                 <img src="{{ asset($sarana->image) }}" alt="{{ $sarana->nama }}" class="rounded border shadow-sm" style="height:80px;width:120px;object-fit:cover;">
@@ -104,7 +109,11 @@
                                accept="image/jpeg,image/png,image/webp"
                                class="form-control @error('image') is-invalid @enderror"
                                onchange="previewMainImage(this)">
-                        <div class="form-text">Format: JPG, JPEG, PNG, WebP. Maks: 20 MB. Unggah foto baru untuk mengganti foto lama.</div>
+                        <div class="form-text">
+                            <strong>Ukuran disarankan:</strong> <strong>1200 &times; 675 px</strong> (rasio <strong>16:9 landscape</strong>, minimal 800 &times; 450 px) agar tidak terpotong di kartu &amp; halaman detail.<br>
+                            Format: JPG, JPEG, PNG, WebP. Maks: 20 MB. Unggah foto baru untuk mengganti foto lama.
+                        </div>
+                        <div id="image-dim-info" class="small mt-1 fw-semibold" style="display:none;"></div>
                         @error('image')
                             <div class="invalid-feedback d-block">{{ $message }}</div>
                         @enderror
@@ -112,11 +121,16 @@
 
                     {{-- Galeri Foto Tambahan --}}
                     <div class="mb-3 p-3 rounded border bg-light bg-opacity-50">
-                        <div class="d-flex justify-content-between align-items-center mb-1">
+                        <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-1">
                             <label for="galeri_images" class="form-label fw-semibold mb-0">
                                 <i class="bi bi-images text-success me-1"></i> Galeri Foto Tambahan (Opsional)
                             </label>
-                            <span class="badge bg-warning text-dark">Multi Upload</span>
+                            <div class="d-flex gap-1 align-items-center">
+                                <span class="badge bg-info bg-opacity-10 text-primary border border-primary border-opacity-25">
+                                    <i class="bi bi-aspect-ratio me-1"></i>Rekomendasi: 1200 &times; 800 px (3:2 / 16:9)
+                                </span>
+                                <span class="badge bg-warning text-dark">Multi Upload</span>
+                            </div>
                         </div>
                         @if(is_array($sarana->galeri_images) && count($sarana->galeri_images) > 0)
                             <div class="row g-2 mb-2 mt-1">
@@ -139,7 +153,10 @@
                                accept="image/jpeg,image/png,image/webp"
                                multiple
                                class="form-control @error('galeri_images.*') is-invalid @enderror">
-                        <div class="form-text">Pilih beberapa foto sekaligus (tekan Ctrl / Shift) untuk menambahkan foto ke galeri halaman detail. Maks: 20 MB per gambar.</div>
+                        <div class="form-text">
+                            <strong>Ukuran disarankan:</strong> <strong>1200 &times; 800 px</strong> atau <strong>800 &times; 500 px</strong> (orientasi landscape) agar rapi di grid galeri detail.<br>
+                            Pilih beberapa foto sekaligus (tekan Ctrl / Shift). Format: JPG, JPEG, PNG, WebP. Maks: 20 MB per gambar.
+                        </div>
                         @error('galeri_images.*')
                             <div class="invalid-feedback d-block">{{ $message }}</div>
                         @enderror
@@ -243,11 +260,22 @@ function updateIconPreview(val) {
 function previewMainImage(input) {
     const wrap = document.getElementById('prev-img-wrap');
     const img = document.getElementById('prev-img');
+    const dimInfo = document.getElementById('image-dim-info');
     if (input.files && input.files[0]) {
         const reader = new FileReader();
         reader.onload = function (e) {
             img.src = e.target.result;
             wrap.style.display = 'block';
+            const probe = new Image();
+            probe.onload = function () {
+                const isLandscape = probe.width >= probe.height;
+                dimInfo.style.display = 'block';
+                dimInfo.className = 'small mt-1 fw-semibold ' + (isLandscape ? 'text-success' : 'text-warning');
+                dimInfo.innerHTML = '<i class="bi ' + (isLandscape ? 'bi-check-circle-fill' : 'bi-exclamation-triangle-fill') + ' me-1"></i>'
+                    + 'Resolusi foto dipilih: ' + probe.width + ' &times; ' + probe.height + ' px'
+                    + (isLandscape ? ' (Landscape — cocok)' : ' (Portrait — disarankan foto landscape 16:9 agar tidak terpotong)');
+            };
+            probe.src = e.target.result;
         };
         reader.readAsDataURL(input.files[0]);
     }
