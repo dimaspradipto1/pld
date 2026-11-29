@@ -90,9 +90,85 @@
                         </div>
                     </div>
 
-                    <!-- SECTION 2: NILAI UTAMA / PRINSIP LAYANAN -->
+                    <!-- SECTION 2: LANDASAN HUKUM & FILE BUKU PANDUAN (PDF) -->
                     <div class="border-bottom pb-3 mb-4">
-                        <h6 class="fw-bold text-primary mb-3"><i class="bi bi-award me-2"></i>2. Nilai Utama &amp; Prinsip Layanan PLD</h6>
+                        <h6 class="fw-bold text-primary mb-3"><i class="bi bi-file-earmark-pdf-fill me-2"></i>2. Landasan Hukum &amp; File Buku Panduan (PDF)</h6>
+
+                        <div class="row g-3 mb-3">
+                            <div class="col-md-8">
+                                <label for="judul_landasan_hukum" class="form-label fw-semibold">Judul Kotak Landasan Hukum</label>
+                                <input type="text" id="judul_landasan_hukum" name="judul_landasan_hukum"
+                                       class="form-control @error('judul_landasan_hukum') is-invalid @enderror"
+                                       value="{{ old('judul_landasan_hukum', $about->judul_landasan_hukum ?: 'Landasan Hukum & Buku Panduan Resmi (SK Rektor No. 967/UIS.R/SK/X/2025)') }}"
+                                       placeholder="Contoh: Landasan Hukum & Buku Panduan Resmi (SK Rektor No. 967/UIS.R/SK/X/2025)">
+                                @error('judul_landasan_hukum')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                            <div class="col-md-4">
+                                <label for="label_tombol_panduan" class="form-label fw-semibold">Label Tombol Unduh</label>
+                                <input type="text" id="label_tombol_panduan" name="label_tombol_panduan"
+                                       class="form-control @error('label_tombol_panduan') is-invalid @enderror"
+                                       value="{{ old('label_tombol_panduan', $about->label_tombol_panduan ?: 'Buku Panduan (PDF)') }}"
+                                       placeholder="Buku Panduan (PDF)">
+                                @error('label_tombol_panduan')
+                                    <div class="invalid-feedback">{{ $message }}</div>
+                                @enderror
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label for="deskripsi_landasan_hukum" class="form-label fw-semibold">Deskripsi Landasan Hukum</label>
+                            <textarea id="deskripsi_landasan_hukum" name="deskripsi_landasan_hukum" rows="3"
+                                      class="form-control @error('deskripsi_landasan_hukum') is-invalid @enderror"
+                                      placeholder="Tuliskan daftar dasar hukum / SK Rektor...">{{ old('deskripsi_landasan_hukum', $about->deskripsi_landasan_hukum ?: 'Berlandaskan UU No. 20/2003, UU No. 8/2016, Permenristekdikti No. 46/2017, Permendikbud No. 3/2020, SK Pembentukan PLD No. 574/UIS.R/PG/VIII/2025, dan Renstra PLD 2025–2030 No. 966/UIS.R/SK/X/2025.') }}</textarea>
+                            @error('deskripsi_landasan_hukum')
+                                <div class="invalid-feedback">{{ $message }}</div>
+                            @enderror
+                        </div>
+
+                        <div class="p-3 rounded border bg-light bg-opacity-50">
+                            <label for="file_panduan" class="form-label fw-semibold">
+                                <i class="bi bi-cloud-arrow-up text-primary me-1"></i> Unggah File Buku Panduan (PDF)
+                            </label>
+
+                            @if($about->panduan_url)
+                                <div class="mb-2 d-flex align-items-center justify-content-between flex-wrap gap-2 p-2 rounded bg-white border">
+                                    <div class="small">
+                                        <i class="bi bi-file-earmark-pdf-fill text-danger me-1"></i>
+                                        <strong>File Aktif:</strong>
+                                        <a href="{{ $about->panduan_url }}" target="_blank" rel="noopener noreferrer" class="fw-semibold text-decoration-underline">
+                                            {{ $about->file_panduan ? basename($about->file_panduan) : 'PANDUAN-DISABILITAS-UIS-2025.pdf (Bawaan)' }}
+                                        </a>
+                                    </div>
+                                    @if($about->file_panduan)
+                                        <div class="form-check m-0">
+                                            <input class="form-check-input" type="checkbox" id="remove_file_panduan" name="remove_file_panduan" value="1">
+                                            <label class="form-check-label text-danger small fw-semibold" for="remove_file_panduan">
+                                                Hapus file unggahan &amp; kembali ke bawaan
+                                            </label>
+                                        </div>
+                                    @endif
+                                </div>
+                            @endif
+
+                            <input type="file"
+                                   id="file_panduan"
+                                   name="file_panduan"
+                                   accept="application/pdf,.pdf"
+                                   class="form-control @error('file_panduan') is-invalid @enderror">
+                            <div class="form-text">
+                                Format: <strong>PDF</strong>. Maksimal <strong>20 MB</strong>. File ini akan otomatis digunakan pada tombol <strong>Buku Panduan (PDF)</strong> di halaman Tentang PLD UIS dan Layanan Utama.
+                            </div>
+                            @error('file_panduan')
+                                <div class="invalid-feedback d-block">{{ $message }}</div>
+                            @enderror
+                        </div>
+                    </div>
+
+                    <!-- SECTION 3: NILAI UTAMA / PRINSIP LAYANAN -->
+                    <div class="border-bottom pb-3 mb-4">
+                        <h6 class="fw-bold text-primary mb-3"><i class="bi bi-award me-2"></i>3. Nilai Utama &amp; Prinsip Layanan PLD</h6>
 
                         <div class="row mb-3">
                             <div class="col-md-6">

@@ -14,9 +14,14 @@ class AboutRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'judul_profil'       => ['nullable', 'string', 'max:255'],
-            'deskripsi_profil_1' => ['nullable', 'string'],
-            'deskripsi_profil_2' => ['nullable', 'string'],
+            'judul_profil'             => ['nullable', 'string', 'max:255'],
+            'deskripsi_profil_1'       => ['nullable', 'string'],
+            'deskripsi_profil_2'       => ['nullable', 'string'],
+            'judul_landasan_hukum'     => ['nullable', 'string', 'max:255'],
+            'deskripsi_landasan_hukum' => ['nullable', 'string'],
+            'label_tombol_panduan'     => ['nullable', 'string', 'max:100'],
+            'file_panduan'             => ['nullable', 'file', 'mimes:pdf', 'max:20480'],
+            'remove_file_panduan'      => ['nullable', 'boolean'],
             'visi'               => ['nullable', 'string'],
             'visi_judul' => ['nullable', 'string', 'max:255'],
             'visi_icon'  => ['nullable', 'string', 'max:255'],
@@ -43,7 +48,9 @@ class AboutRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'judul_profil.max' => 'Judul profil maksimal 255 karakter.',
+            'judul_profil.max'   => 'Judul profil maksimal 255 karakter.',
+            'file_panduan.mimes' => 'File Buku Panduan harus berformat PDF.',
+            'file_panduan.max'   => 'Ukuran File Buku Panduan maksimal 20 MB.',
             'judul_nilai.max' => 'Judul nilai utama maksimal 255 karakter.',
             'nilai_1_judul.max' => 'Judul nilai 1 maksimal 255 karakter.',
             'nilai_1_icon.max' => 'Icon nilai 1 maksimal 255 karakter.',

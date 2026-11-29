@@ -107,11 +107,16 @@
           Pelajari prosedur lengkap PMB Jalur Disabilitas, Orientasi Prakuliah, Pedoman Kelas Inklusif, Magang/KPM, hingga Wisuda. Layanan tatap muka di <strong>Gedung C Lantai 2 (14.00 – 20.00 WIB)</strong>.
         </p>
       </div>
+      @php
+        $aboutPanduan = \App\Models\About::first();
+        $layananPanduanUrl = $aboutPanduan?->panduan_url ?: asset('assets/docs/PANDUAN-DISABILITAS-UIS-2025.pdf');
+        $layananPanduanLabel = $aboutPanduan?->label_tombol_panduan ?: 'Unduh Panduan (PDF)';
+      @endphp
       <div class="flex-shrink-0 d-flex flex-wrap gap-2">
-        <a href="{{ asset('assets/docs/PANDUAN-DISABILITAS-UIS-2025.pdf') }}" target="_blank" rel="noopener noreferrer"
+        <a href="{{ $layananPanduanUrl }}" target="_blank" rel="noopener noreferrer"
            class="btn fw-semibold px-4 py-2 rounded-pill"
            style="background: #F2C14E; color: #173B65; border: none;">
-          <i class="bi bi-download me-1"></i> Unduh Panduan (PDF)
+          <i class="bi bi-download me-1"></i> {{ $layananPanduanLabel }}
         </a>
         <a href="{{ route('homepage.kontak') }}" class="btn fw-semibold px-4 py-2 rounded-pill"
            style="background: rgba(255,255,255,0.14); color: #FFFFFF; border: 1px solid rgba(255,255,255,0.35);">

@@ -49,6 +49,12 @@
           </div>
         @endif
 
+        @php
+          $panduanUrl = $about?->panduan_url ?: (file_exists(public_path('assets/docs/PANDUAN-DISABILITAS-UIS-2025.pdf')) ? asset('assets/docs/PANDUAN-DISABILITAS-UIS-2025.pdf') : null);
+          $judulLandasan = $about?->judul_landasan_hukum ?: 'Landasan Hukum & Buku Panduan Resmi (SK Rektor No. 967/UIS.R/SK/X/2025)';
+          $deskLandasan = $about?->deskripsi_landasan_hukum ?: 'Berlandaskan UU No. 20/2003, UU No. 8/2016, Permenristekdikti No. 46/2017, Permendikbud No. 3/2020, SK Pembentukan PLD No. 574/UIS.R/PG/VIII/2025, dan Renstra PLD 2025–2030 No. 966/UIS.R/SK/X/2025.';
+          $labelPanduan = $about?->label_tombol_panduan ?: 'Buku Panduan (PDF)';
+        @endphp
         <div class="p-4 rounded-4 mt-4 d-flex flex-column flex-lg-row align-items-lg-center justify-content-between gap-3"
              style="background: #EAF2FA; border: 1px solid #D5E4F3;">
           <div class="d-flex align-items-start gap-3">
@@ -56,18 +62,20 @@
               <i class="bi bi-file-earmark-pdf-fill"></i>
             </div>
             <div>
-              <h6 class="fw-bold mb-1" style="color: #173B65;">Landasan Hukum &amp; Buku Panduan Resmi (SK Rektor No. 967/UIS.R/SK/X/2025)</h6>
+              <h6 class="fw-bold mb-1" style="color: #173B65;">{{ $judulLandasan }}</h6>
               <p class="small mb-0" style="color: #263238; line-height: 1.6;">
-                Berlandaskan <strong>UU No. 20/2003</strong>, <strong>UU No. 8/2016</strong>, <strong>Permenristekdikti No. 46/2017</strong>, <strong>Permendikbud No. 3/2020</strong>, <strong>SK Pembentukan PLD No. 574/UIS.R/PG/VIII/2025</strong>, dan <strong>Renstra PLD 2025–2030 No. 966/UIS.R/SK/X/2025</strong>.
+                {{ $deskLandasan }}
               </p>
             </div>
           </div>
           <div class="flex-shrink-0 d-flex flex-wrap gap-2">
-            <a href="{{ asset('assets/docs/PANDUAN-DISABILITAS-UIS-2025.pdf') }}" target="_blank" rel="noopener noreferrer"
-               class="btn btn-sm fw-semibold rounded-pill px-4 py-2"
-               style="background: #168C83; color: #FFFFFF;">
-              <i class="bi bi-download me-1"></i> Buku Panduan (PDF)
-            </a>
+            @if($panduanUrl)
+              <a href="{{ $panduanUrl }}" target="_blank" rel="noopener noreferrer"
+                 class="btn btn-sm fw-semibold rounded-pill px-4 py-2"
+                 style="background: #168C83; color: #FFFFFF;">
+                <i class="bi bi-download me-1"></i> {{ $labelPanduan }}
+              </a>
+            @endif
             <a href="{{ route('homepage.visi-misi') }}" class="btn btn-sm fw-semibold rounded-pill px-4 py-2"
                style="background: #173B65; color: #FFFFFF;">
               <i class="bi bi-bullseye me-1"></i> Visi, Misi &amp; Tujuan
