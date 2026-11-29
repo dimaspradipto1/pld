@@ -486,18 +486,35 @@
       @if(isset($saranas) && $saranas->count())
         @foreach($saranas as $index => $sarana)
           <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="{{ 100 + ($index * 80) }}">
-            <div class="fasilitas-box h-100">
-              <div class="fasilitas-icon" style="background: #EAF2FA; color: #168C83; border: 1px solid #D5E4F3;">
-                <i class="bi {{ $sarana->icon ?? 'bi-universal-access-circle' }}"></i>
+            <a href="{{ route('homepage.fasilitas.detail', $sarana->id) }}" class="text-decoration-none d-block h-100">
+              <div class="fasilitas-box h-100 d-flex flex-column">
+                @if($sarana->image)
+                  <div class="mb-3 rounded-3 overflow-hidden" style="height: 165px; background: #EAF2FA;">
+                    <img src="{{ asset($sarana->image) }}" alt="{{ $sarana->nama }}" class="w-100 h-100" style="object-fit: cover;">
+                  </div>
+                @else
+                  <div class="fasilitas-icon" style="background: #EAF2FA; color: #168C83; border: 1px solid #D5E4F3;">
+                    <i class="bi {{ $sarana->icon ?? 'bi-universal-access-circle' }}"></i>
+                  </div>
+                @endif
+                <h4 class="fw-bold mb-2" style="font-size: 18px; color: #263238;">{{ $sarana->nama }}</h4>
+                <p class="small mb-3 flex-grow-1" style="color: #64748B; line-height: 1.65;">
+                  {{ \Illuminate\Support\Str::limit(trim(strip_tags(html_entity_decode($sarana->deskripsi ?? ''))), 130) ?: 'Fasilitas ramah disabilitas yang mendukung aksesibilitas dan kenyamanan proses belajar mahasiswa.' }}
+                </p>
+                <div class="small fw-semibold" style="color: #2563A6;">
+                  Lihat Detail <i class="bi bi-arrow-right ms-1"></i>
+                </div>
               </div>
-              <h4 class="fw-bold mb-2" style="font-size: 18px; color: #263238;">{{ $sarana->nama }}</h4>
-              <p class="small mb-0" style="color: #64748B; line-height: 1.65;">
-                {{ trim(strip_tags(html_entity_decode($sarana->deskripsi ?? ''))) ?: 'Fasilitas ramah disabilitas yang mendukung aksesibilitas dan kenyamanan proses belajar mahasiswa.' }}
-              </p>
-            </div>
+            </a>
           </div>
         @endforeach
       @endif
+    </div>
+
+    <div class="text-center mt-4 pt-2" data-aos="fade-up">
+      <a href="{{ route('homepage.fasilitas') }}" class="btn-outline-pld" style="font-size: 14px; padding: 10px 24px;">
+        <i class="bi bi-universal-access-circle me-1"></i> Lihat Semua Fasilitas Kampus
+      </a>
     </div>
   </div>
 </section>

@@ -57,7 +57,7 @@ Route::controller(FrontendController::class)->group(function () {
     Route::get('/layanan', 'layanan')->name('homepage.layanan');
     Route::get('/layanan/{id}', 'layananDetail')->name('homepage.layanan.detail');
     Route::get('/fasilitas', 'fasilitas')->name('homepage.fasilitas');
-    Route::get('/fasilitas/{slug}', 'fasilitasDetail')->name('homepage.fasilitas.detail');
+    Route::get('/fasilitas/{id}', 'fasilitasDetail')->name('homepage.fasilitas.detail');
     Route::get('/galeri', 'galeri')->name('homepage.galeri');
     Route::get('/galeri/{slug}', 'galeriDetail')->name('homepage.galeri.detail');
     Route::get('/prestasi-mahasiswa', 'prestasi')->name('homepage.prestasi');

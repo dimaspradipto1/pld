@@ -23,8 +23,12 @@ class SaranaDataTable extends DataTable
             ->addIndexColumn()
             ->addColumn('DT_RowIndex', '')
             ->addColumn('icon_preview', function (Sarana $sarana) {
-                if ($sarana->gambar) {
-                    return '<img src="' . e(asset($sarana->gambar)) . '" alt="" class="rounded border" style="width:70px;height:48px;object-fit:cover;">';
+                if ($sarana->image) {
+                    return '<div class="d-flex flex-column align-items-center gap-1">'
+                         . '<img src="' . asset($sarana->image) . '" alt="' . e($sarana->nama) . '" '
+                         . 'style="width:58px;height:42px;object-fit:cover;border-radius:8px;border:1px solid #e2e8f0;">'
+                         . '<span class="text-muted" style="font-size:11px;"><i class="bi ' . e($sarana->icon) . ' me-1"></i>Foto</span>'
+                         . '</div>';
                 }
                 return '<div style="font-size:26px;color:#168C83;">'
                      . '<i class="bi ' . e($sarana->icon) . '"></i>'
@@ -32,10 +36,7 @@ class SaranaDataTable extends DataTable
                      . '<span class="text-muted small">' . e($sarana->icon) . '</span>';
             })
             ->addColumn('nama', function (Sarana $sarana) {
-                $galeriCount = count($sarana->galeri_list);
-                return '<span class="fw-semibold">' . e($sarana->nama) . '</span>'
-                     . ($galeriCount ? '<br><span class="badge bg-light text-dark border mt-1"><i class="bi bi-images me-1"></i>' . $galeriCount . ' foto</span>' : '')
-                     . ($sarana->slug ? '<br><a href="' . route('homepage.fasilitas.detail', $sarana->slug) . '" target="_blank" class="small"><i class="bi bi-box-arrow-up-right me-1"></i>Lihat halaman</a>' : '');
+                return '<span class="fw-semibold">' . e($sarana->nama) . '</span>';
             })
             ->addColumn('deskripsi', function (Sarana $sarana) {
                 if (!$sarana->deskripsi) {
@@ -93,7 +94,7 @@ class SaranaDataTable extends DataTable
     public function query(Sarana $model): QueryBuilder
     {
         return $model->newQuery()
-            ->select(['id', 'icon', 'nama', 'slug', 'gambar', 'galeri', 'deskripsi', 'urutan', 'is_active'])
+            ->select(['id', 'icon', 'nama', 'deskripsi', 'image', 'urutan', 'is_active'])
             ->orderBy('urutan');
     }
 
@@ -131,8 +132,8 @@ class SaranaDataTable extends DataTable
                 ->orderable(false),
 
             Column::computed('icon_preview')
-                ->title('Gambar / Icon')
-                ->width('12%')
+                ->title('Foto / Icon')
+                ->width('13%')
                 ->addClass('text-center')
                 ->exportable(false)
                 ->printable(false),

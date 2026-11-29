@@ -261,6 +261,21 @@ class FrontendController extends Controller
         return view('layouts.frontend.layanan-detail', compact('layanan', 'layanans'));
     }
 
+    public function fasilitas()
+    {
+        \App\Models\Sarana::ensureColumns();
+        $saranas = \App\Models\Sarana::where('is_active', true)->orderBy('urutan')->orderBy('id')->get();
+        return view('layouts.frontend.fasilitas', compact('saranas'));
+    }
+
+    public function fasilitasDetail($id)
+    {
+        \App\Models\Sarana::ensureColumns();
+        $sarana  = \App\Models\Sarana::findOrFail($id);
+        $saranas = \App\Models\Sarana::where('is_active', true)->orderBy('urutan')->orderBy('id')->get();
+        return view('layouts.frontend.fasilitas-detail', compact('sarana', 'saranas'));
+    }
+
     public function galeri()
     {
         $galleries = \App\Models\Gallery::latest()->paginate(12);

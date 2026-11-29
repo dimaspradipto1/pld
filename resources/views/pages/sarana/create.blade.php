@@ -2,11 +2,11 @@
 
 @section('content')
 <div class="pagetitle">
-    <h1>Tambah Sarana & Fasilitas</h1>
+    <h1>Tambah Fasilitas &amp; Aksesibilitas</h1>
     <nav>
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
-            <li class="breadcrumb-item"><a href="{{ route('sarana.index') }}">Sarana & Fasilitas</a></li>
+            <li class="breadcrumb-item"><a href="{{ route('sarana.index') }}">Fasilitas &amp; Aksesibilitas</a></li>
             <li class="breadcrumb-item active">Tambah</li>
         </ol>
     </nav>
@@ -17,7 +17,7 @@
         <div class="card shadow-sm">
             <div class="card-header py-3">
                 <h5 class="mb-0 fw-semibold">
-                    <i class="bi bi-plus-circle-fill me-2 text-primary"></i>Form Tambah Sarana
+                    <i class="bi bi-plus-circle-fill me-2 text-primary"></i>Form Tambah Fasilitas &amp; Aksesibilitas
                 </h5>
             </div>
             <div class="card-body pt-4">
@@ -44,15 +44,15 @@
                             Bootstrap Icon Class <span class="text-danger">*</span>
                         </label>
                         <div class="input-group">
-                            <span class="input-group-text bg-light" id="icon-preview-box" style="font-size:22px;color:#56823D;min-width:52px;justify-content:center;">
-                                <i class="bi bi-building"></i>
+                            <span class="input-group-text bg-light" id="icon-preview-box" style="font-size:22px;color:#168C83;min-width:52px;justify-content:center;">
+                                <i class="bi bi-universal-access-circle"></i>
                             </span>
                             <input type="text"
                                    id="icon"
                                    name="icon"
                                    class="form-control @error('icon') is-invalid @enderror"
-                                   value="{{ old('icon', 'bi-building') }}"
-                                   placeholder="Contoh: bi-shield-check, bi-pc-display, bi-flask"
+                                   value="{{ old('icon', 'bi-universal-access-circle') }}"
+                                   placeholder="Contoh: bi-laptop, bi-shield-check, bi-book-half"
                                    oninput="updateIconPreview(this.value)">
                         </div>
                         <div class="form-text">
@@ -67,27 +67,64 @@
                     {{-- Nama Sarana --}}
                     <div class="mb-3">
                         <label for="nama" class="form-label fw-semibold">
-                            Nama Sarana / Fasilitas <span class="text-danger">*</span>
+                            Nama Fasilitas / Aksesibilitas <span class="text-danger">*</span>
                         </label>
                         <input type="text"
                                id="nama"
                                name="nama"
                                class="form-control @error('nama') is-invalid @enderror"
                                value="{{ old('nama') }}"
-                               placeholder="Contoh: Lab K3 & Higiene Industri">
+                               placeholder="Contoh: Resource Center & Komputer Asistif">
                         @error('nama')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
                     </div>
 
+                    {{-- Foto Utama --}}
+                    <div class="mb-3 p-3 rounded border bg-light bg-opacity-50">
+                        <label for="image" class="form-label fw-semibold">
+                            <i class="bi bi-image text-primary me-1"></i> Foto Utama Fasilitas (Thumbnail &amp; Halaman Detail)
+                        </label>
+                        <input type="file"
+                               id="image"
+                               name="image"
+                               accept="image/jpeg,image/png,image/webp"
+                               class="form-control @error('image') is-invalid @enderror"
+                               onchange="previewMainImage(this)">
+                        <div class="form-text">Format: JPG, JPEG, PNG, WebP. Maks: 20 MB. Foto akan tampil di halaman daftar &amp; detail fasilitas.</div>
+                        @error('image')
+                            <div class="invalid-feedback d-block">{{ $message }}</div>
+                        @enderror
+                    </div>
+
+                    {{-- Galeri Foto Tambahan --}}
+                    <div class="mb-3 p-3 rounded border bg-light bg-opacity-50">
+                        <div class="d-flex justify-content-between align-items-center mb-1">
+                            <label for="galeri_images" class="form-label fw-semibold mb-0">
+                                <i class="bi bi-images text-success me-1"></i> Galeri Foto Tambahan (Opsional)
+                            </label>
+                            <span class="badge bg-warning text-dark">Multi Upload</span>
+                        </div>
+                        <input type="file"
+                               id="galeri_images"
+                               name="galeri_images[]"
+                               accept="image/jpeg,image/png,image/webp"
+                               multiple
+                               class="form-control @error('galeri_images.*') is-invalid @enderror">
+                        <div class="form-text">Pilih beberapa foto sekaligus (tekan Ctrl / Shift) untuk ditampilkan di galeri halaman detail. Maks: 20 MB per gambar.</div>
+                        @error('galeri_images.*')
+                            <div class="invalid-feedback d-block">{{ $message }}</div>
+                        @enderror
+                    </div>
+
                     {{-- Deskripsi --}}
                     <div class="mb-3">
-                        <label for="deskripsi" class="form-label fw-semibold">Deskripsi Singkat (Kartu)</label>
+                        <label for="deskripsi" class="form-label fw-semibold">Deskripsi &amp; Detail Fasilitas</label>
                         <textarea id="deskripsi"
                                   name="deskripsi"
                                   class="form-control @error('deskripsi') is-invalid @enderror"
-                                  rows="4"
-                                  placeholder="Tuliskan keterangan detail sarana/fasilitas...">{{ old('deskripsi') }}</textarea>
+                                  rows="5"
+                                  placeholder="Tuliskan keterangan lengkap mengenai fasilitas, lokasi, dan cara pemanfaatannya...">{{ old('deskripsi') }}</textarea>
                         @error('deskripsi')
                             <div class="invalid-feedback">{{ $message }}</div>
                         @enderror
@@ -127,14 +164,12 @@
                     </div>
 
                     {{-- Tombol --}}
-                    @include('pages.sarana._detail-fields')
-
                     <div class="d-flex gap-2 mt-2">
                         <a href="{{ route('sarana.index') }}" class="btn btn-secondary">
                             <i class="bi bi-arrow-left me-1"></i> Batal
                         </a>
                         <button type="submit" class="btn btn-primary">
-                            <i class="bi bi-save me-1"></i> Simpan Sarana
+                            <i class="bi bi-save me-1"></i> Simpan Fasilitas
                         </button>
                     </div>
 
@@ -145,18 +180,23 @@
 
     {{-- Preview Card --}}
     <div class="col-lg-4 col-md-10 mt-4 mt-lg-0">
-        <div class="card shadow-sm border-0" style="background:linear-gradient(135deg,#f5eefa,#fff);">
+        <div class="card shadow-sm border-0" style="background:linear-gradient(135deg,#EAF2FA,#fff);">
             <div class="card-header bg-transparent border-0 pt-3">
                 <h6 class="fw-bold mb-0"><i class="bi bi-eye me-1 text-primary"></i> Preview Frontend</h6>
-                <small class="text-muted">Begini tampilan di website</small>
+                <small class="text-muted">Begini tampilan di halaman Fasilitas</small>
             </div>
             <div class="card-body pt-2">
-                <div class="p-3 rounded-3 border bg-white shadow-sm">
-                    <div id="prev-icon-wrap" style="width:50px;height:50px;border-radius:12px;background:rgba(86,130,61,.12);display:flex;align-items:center;justify-content:center;margin-bottom:14px;">
-                        <i id="prev-icon" class="bi bi-building" style="font-size:24px;color:#56823D;"></i>
+                <div class="rounded-3 border bg-white shadow-sm overflow-hidden">
+                    <div id="prev-img-wrap" style="display:none;height:160px;overflow:hidden;background:#EAF2FA;">
+                        <img id="prev-img" src="" alt="Preview" style="width:100%;height:100%;object-fit:cover;">
                     </div>
-                    <div id="prev-nama" class="fw-bold mb-1" style="font-size:15px;">Nama Sarana</div>
-                    <div id="prev-deskripsi" class="text-muted small" style="line-height:1.6;">Deskripsi sarana akan tampil di sini.</div>
+                    <div class="p-3">
+                        <div id="prev-icon-wrap" style="width:48px;height:48px;border-radius:12px;background:#EAF2FA;border:1px solid #D5E4F3;display:flex;align-items:center;justify-content:center;margin-bottom:12px;">
+                            <i id="prev-icon" class="bi bi-universal-access-circle" style="font-size:22px;color:#168C83;"></i>
+                        </div>
+                        <div id="prev-nama" class="fw-bold mb-1" style="font-size:15px;color:#263238;">Nama Fasilitas</div>
+                        <div id="prev-deskripsi" class="text-muted small" style="line-height:1.6;">Deskripsi fasilitas akan tampil di sini.</div>
+                    </div>
                 </div>
             </div>
         </div>
@@ -170,23 +210,37 @@ function updateIconPreview(val) {
     const cleanVal = val.trim();
     const box = document.getElementById('icon-preview-box');
     const prevIcon = document.getElementById('prev-icon');
-    const cls = cleanVal || 'bi-building';
+    const cls = cleanVal || 'bi-universal-access-circle';
     box.innerHTML = '<i class="bi ' + cls + '"></i>';
     prevIcon.className = 'bi ' + cls;
-    prevIcon.style.fontSize = '24px';
-    prevIcon.style.color = '#56823D';
+    prevIcon.style.fontSize = '22px';
+    prevIcon.style.color = '#168C83';
+}
+
+function previewMainImage(input) {
+    const wrap = document.getElementById('prev-img-wrap');
+    const img = document.getElementById('prev-img');
+    if (input.files && input.files[0]) {
+        const reader = new FileReader();
+        reader.onload = function (e) {
+            img.src = e.target.result;
+            wrap.style.display = 'block';
+        };
+        reader.readAsDataURL(input.files[0]);
+    } else {
+        wrap.style.display = 'none';
+        img.src = '';
+    }
 }
 
 document.addEventListener('DOMContentLoaded', function () {
     updateIconPreview(document.getElementById('icon').value);
 
-    // Live preview nama
     document.getElementById('nama').addEventListener('input', function () {
-        document.getElementById('prev-nama').textContent = this.value || 'Nama Sarana';
+        document.getElementById('prev-nama').textContent = this.value || 'Nama Fasilitas';
     });
-    // Live preview deskripsi
     document.getElementById('deskripsi').addEventListener('input', function () {
-        document.getElementById('prev-deskripsi').textContent = this.value || 'Deskripsi sarana akan tampil di sini.';
+        document.getElementById('prev-deskripsi').textContent = this.value || 'Deskripsi fasilitas akan tampil di sini.';
     });
 });
 </script>

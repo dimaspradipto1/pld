@@ -5,7 +5,6 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Facades\Schema;
-use Illuminate\Support\Str;
 
 class Sarana extends Model
 {
@@ -14,87 +13,42 @@ class Sarana extends Model
     protected $fillable = [
         'icon',
         'nama',
-        'slug',
         'deskripsi',
-        'konten',
-        'gambar',
-        'galeri',
+        'image',
+        'galeri_images',
         'urutan',
         'is_active',
     ];
 
     protected $casts = [
-        'is_active' => 'boolean',
-        'urutan'    => 'integer',
-        'galeri'    => 'array',
+        'is_active'     => 'boolean',
+        'urutan'        => 'integer',
+        'galeri_images' => 'array',
     ];
 
-    protected static function booted(): void
-    {
-        static::saving(function (Sarana $sarana) {
-            if (empty($sarana->slug) || $sarana->isDirty('nama')) {
-                $sarana->slug = static::uniqueSlug($sarana->nama, $sarana->id);
-            }
-        });
-    }
-
-    public static function uniqueSlug(?string $nama, $ignoreId = null): string
-    {
-        $base = Str::slug((string) $nama) ?: 'fasilitas';
-        $slug = $base;
-        $i = 2;
-        while (static::where('slug', $slug)->when($ignoreId, fn ($q) => $q->where('id', '!=', $ignoreId))->exists()) {
-            $slug = $base . '-' . $i++;
-        }
-        return $slug;
-    }
-
     /**
-     * Pastikan kolom detail (slug, konten, gambar, galeri) tersedia,
-     * termasuk di server yang belum menjalankan migrasi terbaru.
+     * Pastikan kolom image & galeri_images tersedia agar tidak terjadi error sebelum migrasi dijalankan.
      */
     public static function ensureColumns(): void
     {
         try {
-            if (!Schema::hasTable('saranas')) {
-                return;
+            if (Schema::hasTable('saranas')) {
+                $needsImage  = !Schema::hasColumn('saranas', 'image');
+                $needsGaleri = !Schema::hasColumn('saranas', 'galeri_images');
+                if ($needsImage || $needsGaleri) {
+                    Schema::table('saranas', function (Blueprint $table) use ($needsImage, $needsGaleri) {
+                        if ($needsImage) {
+                            $table->string('image')->nullable()->after('deskripsi');
+                        }
+                        if ($needsGaleri) {
+                            $table->json('galeri_images')->nullable()->after('image');
+                        }
+                    });
+                }
             }
-
-            $needsSlug = !Schema::hasColumn('saranas', 'slug');
-
-            Schema::table('saranas', function (Blueprint $table) use ($needsSlug) {
-                if ($needsSlug) {
-                    $table->string('slug')->nullable()->after('nama');
-                }
-                if (!Schema::hasColumn('saranas', 'konten')) {
-                    $table->longText('konten')->nullable()->after('deskripsi');
-                }
-                if (!Schema::hasColumn('saranas', 'gambar')) {
-                    $table->string('gambar')->nullable()->after('konten');
-                }
-                if (!Schema::hasColumn('saranas', 'galeri')) {
-                    $table->json('galeri')->nullable()->after('gambar');
-                }
-            });
-
-            // Isi slug untuk data lama yang belum punya slug
-            static::whereNull('slug')->orWhere('slug', '')->get()->each(function (Sarana $s) {
-                $s->slug = static::uniqueSlug($s->nama, $s->id);
-                $s->saveQuietly();
-            });
         } catch (\Throwable $e) {
-            // Ignore schema errors
+            // Abaikan error schema
         }
-    }
-
-    public function getRouteKeyName(): string
-    {
-        return 'id';
-    }
-
-    public function getGaleriListAttribute(): array
-    {
-        return array_values(array_filter((array) ($this->galeri ?? [])));
     }
 
     /**
