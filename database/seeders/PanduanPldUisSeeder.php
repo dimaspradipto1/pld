@@ -86,18 +86,18 @@ class PanduanPldUisSeeder extends Seeder
         Milestone::query()->delete();
         $milestones = [
             [
-                'tahun'     => 'Agu 2025',
-                'judul'     => 'Pembentukan Resmi Unit PLD UIS',
+                'tahun'     => 2025,
+                'judul'     => 'Agustus 2025 — Pembentukan Resmi Unit PLD UIS',
                 'deskripsi' => 'Universitas Ibnu Sina resmi membentuk Unit Pusat Layanan Disabilitas (PLD) berdasarkan SK Rektor Nomor: 574/UIS.R/PG/VIII/2025 sebagai unit pelaksana layanan pendidikan inklusif.',
             ],
             [
-                'tahun'     => 'Okt 2025',
-                'judul'     => 'Penetapan Renstra & Buku Panduan Disabilitas UIS',
-                'deskripsi' => 'Pada 10 Oktober 2025, Rektor UIS menetapkan Renstra PLD 2025–2030 (No. 966/UIS.R/SK/X/2025) dan Buku Panduan Disabilitas PLD UIS (No. 967/UIS.R/SK/X/2025), disertai pembangunan fasilitas Ramp, Jalur Khusus, dan Lift Disabilitas di Gedung C dan F.',
+                'tahun'     => 2025,
+                'judul'     => '10 Oktober 2025 — Penetapan Renstra & Buku Panduan Disabilitas UIS',
+                'deskripsi' => 'Rektor UIS menetapkan Renstra PLD 2025–2030 (No. 966/UIS.R/SK/X/2025) dan Buku Panduan Disabilitas PLD UIS (No. 967/UIS.R/SK/X/2025), disertai pembangunan fasilitas Ramp, Jalur Khusus, dan Lift Disabilitas di Gedung C dan F.',
             ],
             [
-                'tahun'     => '2026/2027',
-                'judul'     => 'Pembukaan Perdana PMB Jalur Disabilitas UIS',
+                'tahun'     => 2026,
+                'judul'     => 'TA 2026/2027 — Pembukaan Perdana PMB Jalur Disabilitas UIS',
                 'deskripsi' => 'Untuk pertama kalinya Universitas Ibnu Sina membuka Penerimaan Mahasiswa Baru (PMB) melalui jalur disabilitas, dilengkapi layanan pendampingan admisi, asesmen dukungan keluarga, orientasi prakuliah, kelas inklusif, magang/KPM, hingga wisuda aksesibel.',
             ],
         ];
