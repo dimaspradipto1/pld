@@ -12,6 +12,14 @@ use Yajra\DataTables\Services\DataTable;
 
 class VolunteerDataTable extends DataTable
 {
+    public string $mode = 'volunteer';
+
+    public function setMode(string $mode): self
+    {
+        $this->mode = $mode;
+        return $this;
+    }
+
     /**
      * Build the DataTable class.
      *
@@ -19,6 +27,8 @@ class VolunteerDataTable extends DataTable
      */
     public function dataTable(QueryBuilder $query): EloquentDataTable
     {
+        $isPermohonan = $this->mode === 'permohonan';
+
         return (new EloquentDataTable($query))
             ->addIndexColumn()
             ->addColumn('DT_RowIndex', '')
@@ -38,8 +48,13 @@ class VolunteerDataTable extends DataTable
                             <div><i class="bi bi-envelope text-primary me-1"></i><a href="mailto:' . e($v->email) . '">' . e($v->email) . '</a></div>
                         </div>';
             })
-            ->addColumn('keahlian', function (Volunteer $v) {
-                return '<span class="badge" style="background:#56823D; color:#fff;">' . e(\Illuminate\Support\Str::limit($v->keahlian ?: 'Umum', 35)) . '</span>';
+            ->addColumn('keahlian', function (Volunteer $v) use ($isPermohonan) {
+                $label = $v->keahlian ?: 'Umum';
+                if ($isPermohonan) {
+                    $label = trim(preg_replace('/^\[Permohonan Layanan\]\s*/i', '', $label));
+                    return '<span class="badge" style="background:#173B65; color:#fff;">' . e(\Illuminate\Support\Str::limit($label ?: 'Layanan PLD', 38)) . '</span>';
+                }
+                return '<span class="badge" style="background:#168C83; color:#fff;">' . e(\Illuminate\Support\Str::limit($label, 35)) . '</span>';
             })
             ->addColumn('status', function (Volunteer $v) {
                 if ($v->status === 'Diterima') {
@@ -53,17 +68,20 @@ class VolunteerDataTable extends DataTable
             ->addColumn('created_at', function (Volunteer $v) {
                 return '<span class="small text-muted">' . $v->created_at->format('d M Y, H:i') . '</span>';
             })
-            ->addColumn('action', function (Volunteer $v) {
+            ->addColumn('action', function (Volunteer $v) use ($isPermohonan) {
+                $confirmMsg = $isPermohonan
+                    ? 'Yakin ingin menghapus permohonan layanan ini?'
+                    : 'Yakin ingin menghapus data volunteer ini?';
                 $btn  = '<div class="d-flex justify-content-center align-items-center" style="gap:5px">';
                 $btn .= '<a href="' . route('volunteer.show', $v->id) . '"
                             class="btn btn-sm text-white"
-                            style="width:30px;height:30px;display:flex;align-items:center;justify-content:center;background:#56823D;"
+                            style="width:30px;height:30px;display:flex;align-items:center;justify-content:center;background:#173B65;"
                             title="Detail / Ubah Status">
                             <i class="bi bi-eye-fill" style="font-size:12px"></i>
                          </a>';
                 $btn .= '<form action="' . route('volunteer.destroy', $v->id) . '"
                                method="POST" class="m-0"
-                               data-confirm="Yakin ingin menghapus data relawan ini?">'
+                               data-confirm="' . $confirmMsg . '">'
                         . csrf_field() . method_field('DELETE')
                         . '<button type="submit"
                                    class="btn btn-sm btn-danger"
@@ -83,7 +101,18 @@ class VolunteerDataTable extends DataTable
      */
     public function query(Volunteer $model): QueryBuilder
     {
-        return $model->newQuery()->latest('id');
+        $query = $model->newQuery()->latest('id');
+
+        if ($this->mode === 'permohonan') {
+            $query->where('keahlian', 'like', '[Permohonan Layanan]%');
+        } else {
+            $query->where(function ($q) {
+                $q->whereNull('keahlian')
+                  ->orWhere('keahlian', 'not like', '[Permohonan Layanan]%');
+            });
+        }
+
+        return $query;
     }
 
     /**

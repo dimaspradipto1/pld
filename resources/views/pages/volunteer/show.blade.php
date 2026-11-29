@@ -6,7 +6,7 @@
     <nav>
         <ol class="breadcrumb">
             <li class="breadcrumb-item"><a href="{{ route('dashboard') }}">Home</a></li>
-            <li class="breadcrumb-item"><a href="{{ route('volunteer.index') }}">Permohonan &amp; Volunteer</a></li>
+            <li class="breadcrumb-item"><a href="{{ !empty($isPermohonan) ? route('permohonan.index') : route('volunteer.index') }}">{{ !empty($isPermohonan) ? 'Permohonan Layanan' : 'Pendaftar Volunteer' }}</a></li>
             <li class="breadcrumb-item active">Detail</li>
         </ol>
     </nav>
@@ -108,7 +108,7 @@
                     </button>
                 </form>
 
-                <a href="{{ route('volunteer.index') }}" class="btn btn-outline-secondary w-100">
+                <a href="{{ !empty($isPermohonan) ? route('permohonan.index') : route('volunteer.index') }}" class="btn btn-outline-secondary w-100">
                     <i class="bi bi-arrow-left me-1"></i> Kembali ke Daftar
                 </a>
             </div>

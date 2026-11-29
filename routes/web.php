@@ -178,6 +178,7 @@ Route::middleware(['auth', 'checkrole'])->group(function () {
     Route::resource('admin-program-kerja', ProgramKerjaController::class)
         ->parameters(['admin-program-kerja' => 'program_kerja'])
         ->names('program-kerja');
+    Route::get('admin-permohonan-layanan', [VolunteerController::class, 'permohonan'])->name('permohonan.index');
     Route::get('admin-volunteer', [VolunteerController::class, 'index'])->name('volunteer.index');
     Route::get('admin-volunteer/{volunteer}', [VolunteerController::class, 'show'])->name('volunteer.show');
     Route::patch('admin-volunteer/{volunteer}/status', [VolunteerController::class, 'updateStatus'])->name('volunteer.update-status');

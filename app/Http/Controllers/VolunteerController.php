@@ -10,12 +10,22 @@ class VolunteerController extends Controller
 {
     public function index(VolunteerDataTable $dataTable)
     {
-        return $dataTable->render('pages.volunteer.index');
+        return $dataTable->setMode('volunteer')->render('pages.volunteer.index', [
+            'mode' => 'volunteer',
+        ]);
+    }
+
+    public function permohonan(VolunteerDataTable $dataTable)
+    {
+        return $dataTable->setMode('permohonan')->render('pages.volunteer.index', [
+            'mode' => 'permohonan',
+        ]);
     }
 
     public function show(Volunteer $volunteer)
     {
-        return view('pages.volunteer.show', compact('volunteer'));
+        $isPermohonan = str_starts_with((string) $volunteer->keahlian, '[Permohonan Layanan]');
+        return view('pages.volunteer.show', compact('volunteer', 'isPermohonan'));
     }
 
     public function updateStatus(Request $request, Volunteer $volunteer)
@@ -28,12 +38,20 @@ class VolunteerController extends Controller
             'status' => $request->status,
         ]);
 
-        return redirect()->route('volunteer.show', $volunteer->id)->with('success', 'Status relawan berhasil diperbarui.');
+        alert()->success('Berhasil!', 'Status berhasil diperbarui.');
+
+        return redirect()->route('volunteer.show', $volunteer->id)->with('success', 'Status berhasil diperbarui.');
     }
 
     public function destroy(Volunteer $volunteer)
     {
+        $isPermohonan = str_starts_with((string) $volunteer->keahlian, '[Permohonan Layanan]');
         $volunteer->delete();
-        return redirect()->route('volunteer.index')->with('success', 'Data pendaftar volunteer berhasil dihapus.');
+
+        alert()->success('Berhasil!', $isPermohonan ? 'Permohonan layanan berhasil dihapus.' : 'Data pendaftar volunteer berhasil dihapus.');
+
+        return redirect()
+            ->route($isPermohonan ? 'permohonan.index' : 'volunteer.index')
+            ->with('success', $isPermohonan ? 'Permohonan layanan berhasil dihapus.' : 'Data pendaftar volunteer berhasil dihapus.');
     }
 }

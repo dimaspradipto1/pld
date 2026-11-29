@@ -31,18 +31,23 @@
 
           <!-- Layanan Utama -->
           <li class="nav-item">
-              <a class="nav-link {{ Route::is('layanan.*') || Route::is('volunteer.*') ? '' : 'collapsed' }}" data-bs-target="#layanan-nav" data-bs-toggle="collapse" href="#">
+              <a class="nav-link {{ Route::is('layanan.*') || Route::is('permohonan.*') || Route::is('volunteer.*') ? '' : 'collapsed' }}" data-bs-target="#layanan-nav" data-bs-toggle="collapse" href="#">
                   <i class="bi bi-person-check"></i><span>Layanan Utama</span><i class="bi bi-chevron-down ms-auto"></i>
               </a>
-              <ul id="layanan-nav" class="nav-content collapse {{ Route::is('layanan.*') || Route::is('volunteer.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
+              <ul id="layanan-nav" class="nav-content collapse {{ Route::is('layanan.*') || Route::is('permohonan.*') || Route::is('volunteer.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
                   <li>
                       <a href="{{ route('layanan.index') }}" class="{{ Route::is('layanan.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Empat Pilar Layanan Utama</span>
+                          <i class="bi bi-circle"></i><span>Layanan Utama PLD</span>
+                      </a>
+                  </li>
+                  <li>
+                      <a href="{{ route('permohonan.index') }}" class="{{ Route::is('permohonan.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Permohonan Layanan</span>
                       </a>
                   </li>
                   <li>
                       <a href="{{ route('volunteer.index') }}" class="{{ Route::is('volunteer.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Permohonan &amp; Volunteer</span>
+                          <i class="bi bi-circle"></i><span>Pendaftar Volunteer</span>
                       </a>
                   </li>
               </ul>
