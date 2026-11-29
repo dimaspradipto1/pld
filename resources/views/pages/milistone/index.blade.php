@@ -59,16 +59,24 @@
                                 @error('judul_sorotan')<div class="invalid-feedback">{{ $message }}</div>@enderror
                             </div>
 
+                            @php
+                                $combinedSejarah = old('paragraf_1');
+                                if ($combinedSejarah === null) {
+                                    $p1 = trim((string) ($setting->paragraf_1 ?? ''));
+                                    $p2 = trim((string) ($setting->paragraf_2 ?? ''));
+                                    if ($p1 !== '' && $p2 !== '') {
+                                        $p1Html = str_contains($p1, '<') ? $p1 : '<p>' . e($p1) . '</p>';
+                                        $p2Html = str_contains($p2, '<') ? $p2 : '<p>' . e($p2) . '</p>';
+                                        $combinedSejarah = $p1Html . "\n" . $p2Html;
+                                    } else {
+                                        $combinedSejarah = $p1 !== '' ? $p1 : $p2;
+                                    }
+                                }
+                            @endphp
                             <div class="col-12">
-                                <label class="form-label fw-semibold small text-dark">Paragraf 1 Sejarah Pembentukan <span class="text-danger">*</span></label>
-                                <textarea name="paragraf_1" rows="3" class="form-control form-control-sm @error('paragraf_1') is-invalid @enderror" required>{{ old('paragraf_1', $setting->paragraf_1 ?? '') }}</textarea>
-                                @error('paragraf_1')<div class="invalid-feedback">{{ $message }}</div>@enderror
-                            </div>
-
-                            <div class="col-12">
-                                <label class="form-label fw-semibold small text-dark">Paragraf 2 Dasar Hukum &amp; Komitmen</label>
-                                <textarea name="paragraf_2" rows="3" class="form-control form-control-sm @error('paragraf_2') is-invalid @enderror">{{ old('paragraf_2', $setting->paragraf_2 ?? '') }}</textarea>
-                                @error('paragraf_2')<div class="invalid-feedback">{{ $message }}</div>@enderror
+                                <label for="sejarah_deskripsi" class="form-label fw-semibold small text-dark">Deskripsi Sejarah Pembentukan <span class="text-danger">*</span></label>
+                                <textarea id="sejarah_deskripsi" name="paragraf_1" rows="6" class="form-control tinymce-editor @error('paragraf_1') is-invalid @enderror">{{ $combinedSejarah }}</textarea>
+                                @error('paragraf_1')<div class="invalid-feedback d-block">{{ $message }}</div>@enderror
                             </div>
                         </div>
                     </div>

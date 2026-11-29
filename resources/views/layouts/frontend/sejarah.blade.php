@@ -45,12 +45,20 @@
           @endif
         </h2>
         <div class="divider-line"></div>
-        <div class="section-desc" style="text-align: justify; line-height: 1.8; color: #4a5568;">
+        <div class="section-desc" style="text-align: justify; line-height: 1.8; color: #263238;">
           @if(!empty($sejarahSetting->paragraf_1))
-            <p>{{ trim(strip_tags(html_entity_decode($sejarahSetting->paragraf_1))) }}</p>
+            @if(str_contains($sejarahSetting->paragraf_1, '<'))
+              {!! $sejarahSetting->paragraf_1 !!}
+            @else
+              <p>{{ $sejarahSetting->paragraf_1 }}</p>
+            @endif
           @endif
           @if(!empty($sejarahSetting->paragraf_2))
-            <p class="mb-0">{{ trim(strip_tags(html_entity_decode($sejarahSetting->paragraf_2))) }}</p>
+            @if(str_contains($sejarahSetting->paragraf_2, '<'))
+              {!! $sejarahSetting->paragraf_2 !!}
+            @else
+              <p class="mb-0">{{ $sejarahSetting->paragraf_2 }}</p>
+            @endif
           @endif
         </div>
       </div>

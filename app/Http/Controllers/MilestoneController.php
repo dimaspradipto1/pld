@@ -31,8 +31,12 @@ class MilestoneController extends Controller
             'komitmen_deskripsi' => ['required', 'string'],
         ]);
 
+        $validated['paragraf_2'] = null;
+
         $setting = SejarahSetting::current();
         $setting->update($validated);
+
+        alert()->success('Berhasil!', 'Narasi Sejarah & Kartu Komitmen berhasil diperbarui.');
 
         return redirect()
             ->route('milestone.index')
