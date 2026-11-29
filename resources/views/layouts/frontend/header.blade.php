@@ -39,7 +39,7 @@
               @endforeach
               <li><hr class="dropdown-divider my-1"></li>
             @endif
-            <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.volunteer*') ? 'active' : '' }}" href="{{ route('homepage.volunteer') }}"><i class="bi bi-people-fill"></i> Relawan / Volunteer</a></li>
+            <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.volunteer*') ? 'active' : '' }}" href="{{ route('homepage.volunteer') }}"><i class="bi bi-people-fill"></i> Volunteer</a></li>
           </ul>
         </li>
 
