@@ -7,38 +7,12 @@
 @section('content')
 
 @php
-  // 1. VISI
-  $visiPoin = ($visiMisis['visi'] ?? collect())->pluck('isi')->filter();
-  if ($visiPoin->isEmpty()) {
-    $visiPoin = collect([
-      $about->visi ?? 'Menjadi Pusat Layanan Disabilitas yang unggul, adaptif, dan berdaya saing nasional dalam mewujudkan ekosistem pendidikan tinggi inklusif berlandaskan nilai kemanusiaan, kesetaraan, dan integritas moral.',
-    ]);
-  }
+  // 100% sinkron dengan data Admin (tabel visi_misis) — tanpa data dummy hardcoded
+  $visiPoin   = ($visiMisis['visi'] ?? collect())->pluck('isi')->filter()->values();
+  $misiPoin   = ($visiMisis['misi'] ?? collect())->pluck('isi')->filter()->values();
+  $tujuanPoin = ($visiMisis['tujuan'] ?? collect())->pluck('isi')->filter()->values();
 
-  // 2. MISI
-  $misiPoin = ($visiMisis['misi'] ?? collect())->pluck('isi')->filter();
-  if ($misiPoin->isEmpty()) {
-    $misiPoin = collect([
-      'Menyelenggarakan layanan pendampingan akademik, advokasi hak belajar, serta konseling psikososial yang profesional bagi mahasiswa disabilitas.',
-      'Mengembangkan sarana aksesibilitas fisik, teknologi asistif digital, dan akomodasi kurikulum ramah disabilitas.',
-      'Membangun budaya kampus inklusif melalui pelatihan Bahasa Isyarat Indonesia (BISINDO) dan penguatan relawan mahasiswa.',
-      'Menjalin kemitraan kolaboratif dengan komunitas disabilitas, pegiat Intelek Tuli, dunia usaha, dan instansi pemerintah guna memperluas kesempatan karier alumni.',
-    ]);
-  }
-
-  // 3. TUJUAN
-  $tujuanPoin = ($visiMisis['tujuan'] ?? collect())->pluck('isi')->filter();
-  if ($tujuanPoin->isEmpty()) {
-    $tujuanPoin = collect([
-      'Menjamin pemenuhan hak pendidikan tinggi dan akomodasi yang layak bagi seluruh mahasiswa penyandang disabilitas sesuai Permendikbudristek No. 48 Tahun 2023.',
-      'Meningkatkan kesiapan akademik, kemandirian belajar, dan kelulusan tepat waktu mahasiswa disabilitas di seluruh program studi Universitas Ibnu Sina.',
-      'Menumbuhkan kesadaran disabilitas dan kompetensi pengajaran inklusif di kalangan dosen, tenaga kependidikan, serta sivitas akademika.',
-      'Memperkuat jejaring inklusi antara perguruan tinggi, komunitas disabilitas, pemerintah daerah, dan dunia kerja.',
-    ]);
-  }
-
-  // 4. TATA NILAI
-  $rawTataNilai = ($visiMisis['tata_nilai'] ?? collect())->pluck('isi')->filter();
+  $rawTataNilai = ($visiMisis['tata_nilai'] ?? collect())->pluck('isi')->filter()->values();
   $tataNilaiIcons = [
     ['icon' => 'bi-universal-access-circle', 'bg' => '#EAF2FA', 'color' => '#173B65', 'accent' => '#2563A6'],
     ['icon' => 'bi-shield-check',            'bg' => '#E6F4F3', 'color' => '#168C83', 'accent' => '#168C83'],
@@ -49,24 +23,15 @@
   ];
 
   $tataNilaiItems = collect();
-  if ($rawTataNilai->isNotEmpty()) {
-    foreach ($rawTataNilai->values() as $idx => $raw) {
-      $clean = trim(strip_tags(html_entity_decode($raw)));
-      if (str_contains($clean, ':')) {
-        [$judul, $desc] = array_map('trim', explode(':', $clean, 2));
-      } else {
-        $judul = 'Tata Nilai ' . ($idx + 1);
-        $desc  = $clean;
-      }
-      $tataNilaiItems->push(['judul' => $judul, 'desc' => $desc]);
+  foreach ($rawTataNilai as $idx => $raw) {
+    $clean = trim(strip_tags(html_entity_decode($raw)));
+    if (str_contains($clean, ':')) {
+      [$judul, $desc] = array_map('trim', explode(':', $clean, 2));
+    } else {
+      $judul = 'Tata Nilai ' . ($idx + 1);
+      $desc  = $clean;
     }
-  } else {
-    $tataNilaiItems = collect([
-      ['judul' => 'Inklusivitas',       'desc' => 'Menjamin kesetaraan hak, kesempatan, dan partisipasi penuh bagi setiap mahasiswa tanpa diskriminasi.'],
-      ['judul' => 'Aksesibilitas',      'desc' => 'Menghadirkan layanan, ruang fisik, serta media pembelajaran yang mudah diakses seluruh ragam disabilitas.'],
-      ['judul' => 'Empati & Integritas','desc' => 'Melayani dengan kepekaan manusiawi, menjaga kerahasiaan data pribadi, serta menjunjung etika profesi.'],
-      ['judul' => 'Kemandirian',        'desc' => 'Memberdayakan potensi mahasiswa disabilitas agar tumbuh mandiri, percaya diri, dan siap berkarya.'],
-    ]);
+    $tataNilaiItems->push(['judul' => $judul, 'desc' => $desc]);
   }
 @endphp
 
@@ -236,88 +201,97 @@
       </p>
     </div>
 
-    <div class="vm-vision-card text-center mt-4" data-aos="fade-up" data-aos-delay="80">
-      <div class="position-relative" style="z-index: 1;">
-        <div class="vm-vision-badge mb-3">
-          <i class="bi bi-eye-fill"></i> Visi PLD UIS
-        </div>
-        @foreach($visiPoin as $v)
-          <p class="vm-vision-quote {{ !$loop->last ? 'mb-3' : 'mb-0' }}">
-            &ldquo;{{ trim(strip_tags(html_entity_decode($v))) }}&rdquo;
-          </p>
-        @endforeach
-        <div class="mt-4 d-flex justify-content-center">
-          <span style="display:inline-block;width:64px;height:3px;border-radius:99px;background:#F2C14E;"></span>
+    @if($visiPoin->isNotEmpty())
+      <div class="vm-vision-card text-center mt-4" data-aos="fade-up" data-aos-delay="80">
+        <div class="position-relative" style="z-index: 1;">
+          <div class="vm-vision-badge mb-3">
+            <i class="bi bi-eye-fill"></i> Visi PLD UIS
+          </div>
+          @foreach($visiPoin as $v)
+            <p class="vm-vision-quote {{ !$loop->last ? 'mb-3' : 'mb-0' }}">
+              &ldquo;{{ trim(strip_tags(html_entity_decode($v))) }}&rdquo;
+            </p>
+          @endforeach
+          <div class="mt-4 d-flex justify-content-center">
+            <span style="display:inline-block;width:64px;height:3px;border-radius:99px;background:#F2C14E;"></span>
+          </div>
         </div>
       </div>
-    </div>
+    @endif
   </div>
 </section>
 
 <!-- ═══════════════════════════════════════════════
-     BAGIAN 2: MISI & TUJUAN (2 KOLOM SEIMBANG)
+     BAGIAN 2: MISI & TUJUAN (SINKRON DENGAN ADMIN)
 ═══════════════════════════════════════════════ -->
+@if($misiPoin->isNotEmpty() || $tujuanPoin->isNotEmpty())
 <section class="section-bg-sand py-5">
   <div class="container py-2">
-    <div class="row g-4 align-items-stretch">
-      {{-- Kolom Kiri: MISI --}}
-      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="100">
-        <div class="vm-pillar-card misi-accent">
-          <div class="d-flex align-items-center gap-3 mb-4">
-            <div style="width: 54px; height: 54px; border-radius: 14px; background: #EAF2FA; color: #2563A6; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0;">
-              <i class="bi bi-rocket-takeoff-fill"></i>
-            </div>
-            <div>
-              <span class="text-uppercase fw-bold" style="font-size: 11px; letter-spacing: 0.9px; color: #2563A6;">Langkah Strategis</span>
-              <h3 class="fw-bold mb-0" style="color: #173B65; font-size: 22px;">Misi PLD UIS</h3>
-            </div>
-          </div>
-
-          <div>
-            @foreach($misiPoin->values() as $idx => $poin)
-              <div class="vm-list-item">
-                <span class="vm-num-badge">{{ str_pad($idx + 1, 2, '0', STR_PAD_LEFT) }}</span>
-                <p class="mb-0" style="color: #263238; font-size: 14.8px; line-height: 1.75; text-align: justify;">
-                  {{ trim(strip_tags(html_entity_decode($poin))) }}
-                </p>
+    <div class="row g-4 align-items-stretch justify-content-center">
+      {{-- Kolom Misi --}}
+      @if($misiPoin->isNotEmpty())
+        <div class="{{ $tujuanPoin->isNotEmpty() ? 'col-lg-6' : 'col-lg-10' }}" data-aos="fade-up" data-aos-delay="100">
+          <div class="vm-pillar-card misi-accent">
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <div style="width: 54px; height: 54px; border-radius: 14px; background: #EAF2FA; color: #2563A6; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0;">
+                <i class="bi bi-rocket-takeoff-fill"></i>
               </div>
-            @endforeach
+              <div>
+                <span class="text-uppercase fw-bold" style="font-size: 11px; letter-spacing: 0.9px; color: #2563A6;">Langkah Strategis</span>
+                <h3 class="fw-bold mb-0" style="color: #173B65; font-size: 22px;">Misi PLD UIS</h3>
+              </div>
+            </div>
+
+            <div>
+              @foreach($misiPoin as $idx => $poin)
+                <div class="vm-list-item">
+                  <span class="vm-num-badge">{{ str_pad($idx + 1, 2, '0', STR_PAD_LEFT) }}</span>
+                  <p class="mb-0" style="color: #263238; font-size: 14.8px; line-height: 1.75; text-align: justify;">
+                    {{ trim(strip_tags(html_entity_decode($poin))) }}
+                  </p>
+                </div>
+              @endforeach
+            </div>
           </div>
         </div>
-      </div>
+      @endif
 
-      {{-- Kolom Kanan: TUJUAN --}}
-      <div class="col-lg-6" data-aos="fade-up" data-aos-delay="180">
-        <div class="vm-pillar-card tujuan-accent">
-          <div class="d-flex align-items-center gap-3 mb-4">
-            <div style="width: 54px; height: 54px; border-radius: 14px; background: #E6F4F3; color: #168C83; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0;">
-              <i class="bi bi-bullseye"></i>
-            </div>
-            <div>
-              <span class="text-uppercase fw-bold" style="font-size: 11px; letter-spacing: 0.9px; color: #168C83;">Capaian &amp; Sasaran</span>
-              <h3 class="fw-bold mb-0" style="color: #173B65; font-size: 22px;">Tujuan PLD UIS</h3>
-            </div>
-          </div>
-
-          <div>
-            @foreach($tujuanPoin->values() as $poin)
-              <div class="vm-list-item">
-                <span class="vm-check-badge"><i class="bi bi-check2-circle"></i></span>
-                <p class="mb-0" style="color: #263238; font-size: 14.8px; line-height: 1.75; text-align: justify;">
-                  {{ trim(strip_tags(html_entity_decode($poin))) }}
-                </p>
+      {{-- Kolom Tujuan --}}
+      @if($tujuanPoin->isNotEmpty())
+        <div class="{{ $misiPoin->isNotEmpty() ? 'col-lg-6' : 'col-lg-10' }}" data-aos="fade-up" data-aos-delay="180">
+          <div class="vm-pillar-card tujuan-accent">
+            <div class="d-flex align-items-center gap-3 mb-4">
+              <div style="width: 54px; height: 54px; border-radius: 14px; background: #E6F4F3; color: #168C83; display: flex; align-items: center; justify-content: center; font-size: 24px; flex-shrink: 0;">
+                <i class="bi bi-bullseye"></i>
               </div>
-            @endforeach
+              <div>
+                <span class="text-uppercase fw-bold" style="font-size: 11px; letter-spacing: 0.9px; color: #168C83;">Capaian &amp; Sasaran</span>
+                <h3 class="fw-bold mb-0" style="color: #173B65; font-size: 22px;">Tujuan PLD UIS</h3>
+              </div>
+            </div>
+
+            <div>
+              @foreach($tujuanPoin as $poin)
+                <div class="vm-list-item">
+                  <span class="vm-check-badge"><i class="bi bi-check2-circle"></i></span>
+                  <p class="mb-0" style="color: #263238; font-size: 14.8px; line-height: 1.75; text-align: justify;">
+                    {{ trim(strip_tags(html_entity_decode($poin))) }}
+                  </p>
+                </div>
+              @endforeach
+            </div>
           </div>
         </div>
-      </div>
+      @endif
     </div>
   </div>
 </section>
+@endif
 
 <!-- ═══════════════════════════════════════════════
-     BAGIAN 3: TATA NILAI PLD UIS
+     BAGIAN 3: TATA NILAI PLD UIS (HANYA TAMPIL JIKA ADA DI ADMIN)
 ═══════════════════════════════════════════════ -->
+@if($tataNilaiItems->isNotEmpty())
 <section class="section-bg-white py-5">
   <div class="container py-2">
     <div class="text-center mb-5" data-aos="fade-up">
@@ -357,5 +331,6 @@
     </div>
   </div>
 </section>
+@endif
 
 @endsection
