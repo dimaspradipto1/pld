@@ -103,10 +103,6 @@
       <!-- RIGHT: Main Detail -->
       <div class="col-lg-8 order-1 order-lg-2" data-aos="fade-left">
         <div class="ld-content-card">
-          @if(!empty($maba->badge_label))
-            <span class="ld-badge"><i class="bi bi-patch-check-fill me-1"></i> {{ $maba->badge_label }}</span>
-          @endif
-
           <h2 class="fw-bold mb-3" style="color: #173B65;">{{ $maba->judul_utama ?: 'Layanan Mahasiswa Baru' }}</h2>
           <div class="divider-line mb-4"></div>
 
