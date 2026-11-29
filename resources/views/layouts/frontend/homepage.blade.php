@@ -234,7 +234,7 @@
   <div class="container py-2">
     <div class="text-center mb-5" data-aos="fade-up">
       <div class="section-label mx-auto"><i class="bi bi-person-raised-hand"></i> Layanan Pendidikan Inklusif</div>
-      <h2 class="section-title">Layanan Utama <em>PLD UIS</em></h2>
+      <h2 class="section-title">Layanan Inklusif <em>PLD UIS</em></h2>
       <div class="divider-line centered"></div>
       <p class="section-desc mx-auto">
         Mendukung mahasiswa penyandang disabilitas dalam seluruh rangkaian kegiatan akademik mulai dari penerimaan mahasiswa baru, masa prakuliah, kelas inklusif, magang &amp; KPM, hingga wisuda.

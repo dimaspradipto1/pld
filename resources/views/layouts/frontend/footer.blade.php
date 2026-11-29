@@ -39,7 +39,7 @@
       <div class="col-6 col-lg-2">
         <div class="footer-heading">Layanan &amp; Data</div>
         <ul class="footer-links">
-          <li><a href="{{ route('homepage.layanan') }}"><i class="bi bi-chevron-right"></i> Layanan Utama</a></li>
+          <li><a href="{{ route('homepage.layanan') }}"><i class="bi bi-chevron-right"></i> Layanan Inklusif</a></li>
           <li><a href="{{ route('homepage.program-kerja') }}"><i class="bi bi-chevron-right"></i> Program &amp; Kegiatan</a></li>
           <li><a href="{{ route('homepage.galeri') }}"><i class="bi bi-chevron-right"></i> Dokumentasi Kegiatan</a></li>
           <li><a href="{{ route('homepage.statistik-mahasiswa') }}"><i class="bi bi-chevron-right"></i> Data &amp; Statistik</a></li>

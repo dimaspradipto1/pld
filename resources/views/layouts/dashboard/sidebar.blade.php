@@ -29,15 +29,15 @@
               </a>
           </li>
 
-          <!-- Layanan Utama -->
+          <!-- Layanan Inklusif -->
           <li class="nav-item">
               <a class="nav-link {{ Route::is('layanan.*') || Route::is('permohonan.*') || Route::is('volunteer.*') ? '' : 'collapsed' }}" data-bs-target="#layanan-nav" data-bs-toggle="collapse" href="#">
-                  <i class="bi bi-person-check"></i><span>Layanan Utama</span><i class="bi bi-chevron-down ms-auto"></i>
+                  <i class="bi bi-person-check"></i><span>Layanan Inklusif</span><i class="bi bi-chevron-down ms-auto"></i>
               </a>
               <ul id="layanan-nav" class="nav-content collapse {{ Route::is('layanan.*') || Route::is('permohonan.*') || Route::is('volunteer.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
                   <li>
                       <a href="{{ route('layanan.index') }}" class="{{ Route::is('layanan.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Layanan Utama PLD</span>
+                          <i class="bi bi-circle"></i><span>Layanan Inklusif PLD</span>
                       </a>
                   </li>
                   <li>

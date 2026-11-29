@@ -23,10 +23,10 @@
           <a href="{{ route('homepage') }}" class="nav-link nav-link-custom {{ request()->routeIs('homepage') ? 'active' : '' }}">Beranda</a>
         </li>
 
-        <!-- 2. Layanan Utama Dropdown -->
+        <!-- 2. Layanan Inklusif Dropdown -->
         <li class="nav-item dropdown">
           <a class="nav-link nav-link-custom dropdown-toggle {{ request()->routeIs('homepage.layanan*') || request()->routeIs('homepage.volunteer*') ? 'active' : '' }}" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
-            Layanan Utama <i class="bi bi-chevron-down ms-1" style="font-size: 10px;"></i>
+            Layanan Inklusif <i class="bi bi-chevron-down ms-1" style="font-size: 10px;"></i>
           </a>
           <ul class="dropdown-menu dropdown-menu-custom">
             @if(isset($navProdis) && $navProdis->count() > 0)
