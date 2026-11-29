@@ -30,7 +30,7 @@
           </a>
           <ul class="dropdown-menu dropdown-menu-custom">
             @if(isset($navProdis) && $navProdis->count() > 0)
-              @foreach($navProdis->take(4) as $navLayanan)
+              @foreach($navProdis as $navLayanan)
                 <li>
                   <a class="dropdown-item dropdown-item-custom {{ request()->is('layanan/' . $navLayanan->id) ? 'active' : '' }}" href="{{ route('homepage.layanan.detail', $navLayanan->id) }}">
                     <i class="bi {{ $navLayanan->icon ?: 'bi-person-raised-hand' }}"></i> {{ $navLayanan->judul }}

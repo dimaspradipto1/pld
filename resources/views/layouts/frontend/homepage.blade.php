@@ -233,36 +233,40 @@
 <section class="section-bg-white py-5" id="layanan-utama">
   <div class="container py-2">
     <div class="text-center mb-5" data-aos="fade-up">
-      <div class="section-label mx-auto"><i class="bi bi-person-raised-hand"></i> Layanan Utama PLD</div>
-      <h2 class="section-title">Empat Pilar <em>Layanan Utama</em></h2>
+      <div class="section-label mx-auto"><i class="bi bi-person-raised-hand"></i> Layanan Pendidikan Inklusif</div>
+      <h2 class="section-title">Layanan Utama <em>PLD UIS</em></h2>
       <div class="divider-line centered"></div>
       <p class="section-desc mx-auto">
-        Layanan terstruktur untuk memastikan setiap mahasiswa disabilitas mendapatkan akomodasi yang layak, teknologi pendukung, serta pendampingan akademik dan psikososial.
+        Mendukung mahasiswa penyandang disabilitas dalam seluruh rangkaian kegiatan akademik mulai dari penerimaan mahasiswa baru, masa prakuliah, kelas inklusif, magang &amp; KPM, hingga wisuda.
       </p>
     </div>
 
-    <div class="row g-4">
+    <div class="row g-4 justify-content-center">
       @if(isset($layanans) && $layanans->count() > 0)
-        @foreach($layanans->take(4) as $index => $l)
+        @foreach($layanans as $index => $l)
           @php
-            $rincianItems = $l->rincian ? array_filter(array_map('trim', explode("\n", $l->rincian))) : [];
+            $rincianRaw = (string) ($l->rincian ?? '');
+            if (preg_match_all('/<li[^>]*>(.*?)<\/li>/si', $rincianRaw, $m) && !empty($m[1])) {
+                $rincianItems = array_values(array_filter(array_map(fn($x) => trim(strip_tags(html_entity_decode($x))), $m[1])));
+            } else {
+                $rincianItems = $rincianRaw ? array_filter(array_map('trim', explode("\n", strip_tags($rincianRaw)))) : [];
+            }
             $layananUrl = !empty($l->link) ? $l->link : route('homepage.layanan.detail', $l->id);
             $isExternal = !empty($l->link) && (str_starts_with($l->link, 'http://') || str_starts_with($l->link, 'https://'));
-            $badgeText = trim(strip_tags(html_entity_decode($l->dasar_hukum ?? 'Standar Layanan PLD')));
-            if (mb_strlen($badgeText) > 28) {
-                $fallbackBadges = [
-                    0 => 'Permendikbudristek 48/2023',
-                    1 => 'Standar PDDikti & SN-Dikti',
-                    2 => 'Standar Aksesibilitas Dikti',
-                    3 => 'UU 8/2016 & SOP PLD UIS',
-                ];
-                $badgeText = $fallbackBadges[$index] ?? \Illuminate\Support\Str::limit($badgeText, 26);
+            $badgeText = trim(strip_tags(html_entity_decode($l->dasar_hukum ?? 'Layanan PLD UIS')));
+            if (mb_strlen($badgeText) > 30) {
+                $badgeText = \Illuminate\Support\Str::limit($badgeText, 28);
             }
             $cleanDesc = trim(strip_tags(html_entity_decode($l->deskripsi ?? '')));
           @endphp
-          <div class="col-md-6 col-lg-3" data-aos="fade-up" data-aos-delay="{{ ($index + 1) * 100 }}">
+          <div class="col-md-6 col-lg-4" data-aos="fade-up" data-aos-delay="{{ ($index + 1) * 80 }}">
             <div class="prodi-card h-100 d-flex flex-column justify-content-between" style="padding: 24px 20px; border-radius: 18px; border: 1px solid #DCE7F3; border-top: 4px solid #2563A6; background: #FFFFFF; box-shadow: 0 6px 20px rgba(23, 59, 101, 0.05); overflow: hidden;">
               <div>
+                @if(!empty($l->image))
+                  <div class="mb-3 rounded-3 overflow-hidden" style="height: 155px; background: #EAF2FA;">
+                    <img src="{{ asset($l->image) }}" alt="{{ $l->judul }}" class="w-100 h-100" style="object-fit: cover;">
+                  </div>
+                @endif
                 <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
                   <div class="d-inline-flex align-items-center justify-content-center rounded-3 flex-shrink-0" style="width: 44px; height: 44px; background: #EAF2FA; color: #2563A6; font-size: 20px; border: 1px solid #D5E4F3;">
                     <i class="bi {{ $l->icon ?: 'bi-person-raised-hand' }}"></i>
@@ -274,7 +278,7 @@
                   @endif
                 </div>
 
-                <h3 class="prodi-title mb-2" style="font-size: 16.5px; font-weight: 800; color: #173B65; line-height: 1.35; min-height: 44px;">
+                <h3 class="prodi-title mb-2" style="font-size: 16.5px; font-weight: 800; color: #173B65; line-height: 1.35;">
                   {{ $l->judul }}
                 </h3>
                 <p class="mb-3" style="color: #64748B; font-size: 12.8px; line-height: 1.55; text-align: left; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; min-height: 59px;">
@@ -287,7 +291,7 @@
                       <i class="bi bi-check2-square me-1.5" style="font-size: 12px;"></i> Cakupan Layanan
                     </div>
                     <ul class="prodi-list mb-0" style="display: flex; flex-direction: column; gap: 7px;">
-                      @foreach(array_slice($rincianItems, 0, 4) as $point)
+                      @foreach(array_slice($rincianItems, 0, 3) as $point)
                         <li class="d-flex align-items-start gap-2" style="font-size: 12px; line-height: 1.4; color: #263238; margin: 0;">
                           <i class="bi bi-check-circle-fill flex-shrink-0" style="color: #168C83; font-size: 11.5px; margin-top: 2px;"></i>
                           <span>{{ \Illuminate\Support\Str::limit(trim(strip_tags(html_entity_decode($point))), 48) }}</span>

@@ -130,52 +130,22 @@ class PanduanPldUisSeeder extends Seeder
             VisiMisi::create($vm);
         }
 
-        // 5. LAYANAN UTAMA (4 Layanan Resmi sesuai Bab III Buku Panduan Disabilitas UIS 2025)
-        Layanan::query()->delete();
-        $layanans = [
-            [
-                'icon'        => 'bi-person-plus-fill',
-                'judul'       => 'Layanan Mahasiswa Baru (PMB)',
-                'dasar_hukum' => 'Bab III.A · PMB Jalur Disabilitas TA 2026/2027',
-                'link'        => null,
-                'deskripsi'   => '<p>Pada tahun akademik 2026/2027, Universitas Ibnu Sina (UIS) untuk pertama kalinya membuka penerimaan mahasiswa baru melalui <strong>Jalur Disabilitas</strong>. Setiap calon mahasiswa penyandang disabilitas berhak mendapatkan bantuan teknis dan akomodasi yang layak agar dapat mengikuti seluruh proses seleksi secara setara.</p>',
-                'rincian'     => "Pendampingan proses pendaftaran langkah demi langkah (pembayaran hingga pengisian formulir admisi daring)\nPenyediaan pendamping tes seleksi disesuaikan ragam disabilitas (Tuna Rungu, Tuna Daksa, Tuna Grahita)\nPenyelenggaraan Asesmen Dukungan Keluarga bersama wali pada hari tes TPA, Wawancara, dan Kesehatan\nPemetaan kebutuhan awal dan rencana akomodasi studi sejak diterima sebagai mahasiswa UIS",
-                'urutan'      => 1,
-                'aktif'       => true,
-            ],
-            [
-                'icon'        => 'bi-compass-fill',
-                'judul'       => 'Pendampingan Prakuliah (PKKMB)',
-                'dasar_hukum' => 'Bab III.B · Orientasi Kampus Inklusif',
-                'link'        => null,
-                'deskripsi'   => '<p>Untuk membantu adaptasi mahasiswa baru penyandang disabilitas terhadap lingkungan kampus, PLD UIS menyelenggarakan <strong>Orientasi Kampus Inklusif</strong> menjelang kegiatan Pengenalan Kehidupan Kampus bagi Mahasiswa Baru (PKKMB) Universitas Ibnu Sina.</p>',
-                'rincian'     => "Pengenalan hak mahasiswa disabilitas dan prosedur layanan resmi PLD UIS\nPengenalan rute aksesibel kampus (ramp, lift Gedung C & F, jalur khusus, titik kumpul)\nPelatihan tata cara pengajuan permohonan akomodasi dan kanal pengaduan\nSimulasi situasi kelas serta penyiapan Tim Pendamping Prakuliah paling lambat H-1 PKKMB",
-                'urutan'      => 2,
-                'aktif'       => true,
-            ],
-            [
-                'icon'        => 'bi-mortarboard-fill',
-                'judul'       => 'Layanan Kelas Inklusif & Evaluasi',
-                'dasar_hukum' => 'Bab III.C · Pedoman Pembelajaran Adaptif',
-                'link'        => null,
-                'deskripsi'   => '<p>PLD UIS memfasilitasi penyesuaian metode pembelajaran, tata ruang kelas, praktikum, serta evaluasi akademik bagi mahasiswa penyandang disabilitas (Tuna Rungu, Tuna Daksa, Tuna Grahita, Tunanetra, ASD, dan kesulitan belajar khusus) sesuai asesmen kebutuhan masing-masing.</p>',
-                'rincian'     => "Tuna Rungu: tempat duduk baris depan, satu pembicara bergiliran, instruksi tertulis & ringkasan materi, izin rekam suara, waktu tambahan kuis\nTuna Daksa: tata ruang ramah kursi roda, toleransi perpindahan kelas, adaptasi praktikum, pendamping pencatat, waktu tambahan & opsi ujian lisan\nTuna Grahita: instruksi langkah demi langkah, pemecahan tugas bertahap, contoh acuan, rubrik transparan, konsultasi rutin terjadwal\nKonsultasi & pelatihan pembelajaran inklusif bagi dosen dan tenaga kependidikan",
-                'urutan'      => 3,
-                'aktif'       => true,
-            ],
-            [
-                'icon'        => 'bi-award-fill',
-                'judul'       => 'Pendampingan Magang, KPM & Wisuda',
-                'dasar_hukum' => 'Bab III.D & E · Layanan Akhir Studi',
-                'link'        => null,
-                'deskripsi'   => '<p>PLD UIS memastikan mahasiswa penyandang disabilitas dapat mengikuti kegiatan <strong>Magang dan Kuliah Pengabdian Masyarakat (KPM)</strong> secara penuh serta menjalani prosesi <strong>Wisuda</strong> dengan aman, nyaman, dan aksesibel.</p>',
-                'rincian'     => "Penyelenggaraan FGD Orientasi Magang & KPM untuk memetakan kebutuhan lapangan\nKoordinasi bersama panitia KPM terkait pemilihan lokasi aksesibel, jarak, dan komposisi kelompok\nPendampingan administrasi dan konfirmasi kebutuhan akomodasi sejak awal pendaftaran wisuda\nAkses khusus hari Wisuda: jalur masuk, posisi duduk, akses naik-turun panggung, dan bantuan petugas Universitas/Fakultas",
-                'urutan'      => 4,
-                'aktif'       => true,
-            ],
-        ];
-        foreach ($layanans as $l) {
-            Layanan::create($l);
+        // 5. LAYANAN PENDIDIKAN INKLUSIF (5 Layanan Resmi sesuai Bab III A–E Buku Panduan Disabilitas UIS 2025)
+        Layanan::ensureColumns();
+        $existingLayanans = Layanan::orderBy('urutan')->orderBy('id')->get()->values();
+        $officialLayanans = \App\Http\Controllers\LayananController::officialDefaults();
+        $keptIds = [];
+        foreach ($officialLayanans as $idx => $l) {
+            if (isset($existingLayanans[$idx])) {
+                $existingLayanans[$idx]->update($l);
+                $keptIds[] = $existingLayanans[$idx]->id;
+            } else {
+                $created = Layanan::create($l);
+                $keptIds[] = $created->id;
+            }
+        }
+        if (!empty($keptIds)) {
+            Layanan::whereNotIn('id', $keptIds)->delete();
         }
 
         // 6. FASILITAS & AKSESIBILITAS KAMPUS (Sesuai Bab II.A Halaman 5-7 — pertahankan gambar yg sudah diupload jika ada)

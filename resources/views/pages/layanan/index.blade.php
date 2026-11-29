@@ -30,14 +30,14 @@
         <div class="alert alert-info d-flex align-items-start gap-3 shadow-sm rounded-3 mb-4" role="alert">
             <i class="bi bi-info-circle-fill fs-4 text-primary mt-1"></i>
             <div>
-                <h6 class="fw-bold mb-1">Pengaturan Layanan Utama PLD (Bagian 2 Beranda &amp; Menu Header)</h6>
+                <h6 class="fw-bold mb-1">Pengaturan Layanan Pendidikan Inklusif PLD UIS (Beranda, Dropdown Header &amp; Halaman Detail)</h6>
                 <p class="mb-0 small text-muted">
-                    Halaman ini digunakan untuk mengelola 4 pilar <strong>Layanan Utama PLD</strong> (<em>Pendampingan Mahasiswa, Asesmen Kebutuhan, Teknologi Asistif, serta Konsultasi dan Pengaduan</em>) yang tampil pada Bagian 2 Beranda dan menu dropdown Layanan Utama di Header.
+                    Susunan menu di bawah ini otomatis tampil sama persis di <strong>Dropdown Header Layanan Utama</strong>, <strong>Beranda</strong>, dan <strong>Sidebar Halaman Detail</strong> (<em>Layanan Mahasiswa Baru, Layanan Pendampingan Prakuliah, Layanan Kelas Inklusif, Layanan Pendampingan Magang dan KPM, Layanan Wisuda</em>). Setiap layanan mendukung upload <strong>Thumbnail</strong> dan <strong>Galeri Foto</strong>.
                 </p>
             </div>
         </div>
 
-        <form action="{{ route('layanan.update-all') }}" method="POST" id="form-prodi-settings">
+        <form action="{{ route('layanan.update-all') }}" method="POST" enctype="multipart/form-data" id="form-prodi-settings">
             @csrf
 
             <div class="card shadow-sm border-0 mb-4">
@@ -68,9 +68,14 @@
                                             {{ $prodi->judul }}
                                         </span>
                                     </div>
-                                    <button type="button" class="btn btn-link text-danger p-0 btn-remove-prodi" title="Hapus menu prodi ini">
-                                        <i class="bi bi-trash-fill"></i> Hapus
-                                    </button>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <a href="{{ route('homepage.layanan.detail', $prodi->id) }}" target="_blank" class="btn btn-sm btn-outline-primary py-0 px-2" style="font-size: 12px;">
+                                            <i class="bi bi-box-arrow-up-right me-1"></i>Lihat Detail
+                                        </a>
+                                        <button type="button" class="btn btn-link text-danger p-0 btn-remove-prodi" title="Hapus layanan ini">
+                                            <i class="bi bi-trash-fill"></i> Hapus
+                                        </button>
+                                    </div>
                                 </div>
 
                                 <div class="card-body pt-3 pb-3">
@@ -135,30 +140,88 @@
                                             </div>
                                         </div>
 
+                                        <!-- Thumbnail & Galeri Foto Layanan -->
+                                        <div class="col-md-6">
+                                            <div class="p-2 p-md-3 rounded border bg-white h-100">
+                                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-1">
+                                                    <label class="form-label fw-semibold small text-dark mb-0">
+                                                        <i class="bi bi-image text-primary me-1"></i>Thumbnail / Foto Utama
+                                                    </label>
+                                                    <span class="badge bg-info bg-opacity-10 text-primary border border-primary border-opacity-25" style="font-size: 10px;">
+                                                        1200 &times; 675 px (16:9)
+                                                    </span>
+                                                </div>
+                                                @if(!empty($prodi->image))
+                                                    <div class="mb-2 d-flex align-items-center gap-2 flex-wrap">
+                                                        <img src="{{ asset($prodi->image) }}" alt="{{ $prodi->judul }}" class="rounded border" style="height: 58px; width: 92px; object-fit: cover;">
+                                                        <div class="form-check m-0">
+                                                            <input class="form-check-input" type="checkbox" name="prodis[{{ $index }}][remove_image]" value="1" id="rm_img_{{ $index }}">
+                                                            <label class="form-check-label text-danger small" for="rm_img_{{ $index }}">Hapus foto</label>
+                                                        </div>
+                                                    </div>
+                                                @endif
+                                                <input type="file"
+                                                       name="prodis[{{ $index }}][image]"
+                                                       accept="image/jpeg,image/png,image/webp"
+                                                       class="form-control form-control-sm">
+                                                <div class="form-text" style="font-size: 11px;">JPG/PNG/WebP, maks 20 MB (landscape 16:9).</div>
+                                            </div>
+                                        </div>
+
+                                        <div class="col-md-6">
+                                            <div class="p-2 p-md-3 rounded border bg-white h-100">
+                                                <div class="d-flex justify-content-between align-items-center flex-wrap gap-1 mb-1">
+                                                    <label class="form-label fw-semibold small text-dark mb-0">
+                                                        <i class="bi bi-images text-success me-1"></i>Galeri Foto Layanan
+                                                    </label>
+                                                    <span class="badge bg-warning text-dark" style="font-size: 10px;">Multi Upload · 1200 &times; 800 px</span>
+                                                </div>
+                                                @if(is_array($prodi->galeri_images) && count($prodi->galeri_images) > 0)
+                                                    <div class="d-flex flex-wrap gap-2 mb-2">
+                                                        @foreach($prodi->galeri_images as $gIdx => $gImg)
+                                                            <div class="border rounded p-1 text-center bg-light" style="width: 72px;">
+                                                                <img src="{{ asset($gImg) }}" alt="Galeri" class="rounded mb-1" style="width: 100%; height: 42px; object-fit: cover;">
+                                                                <div class="form-check d-inline-flex align-items-center gap-1 m-0">
+                                                                    <input class="form-check-input m-0" type="checkbox" name="prodis[{{ $index }}][remove_galeri][]" value="{{ $gImg }}" id="rm_gal_{{ $index }}_{{ $gIdx }}">
+                                                                    <label class="form-check-label text-danger" style="font-size: 10px;" for="rm_gal_{{ $index }}_{{ $gIdx }}">Hapus</label>
+                                                                </div>
+                                                            </div>
+                                                        @endforeach
+                                                    </div>
+                                                @endif
+                                                <input type="file"
+                                                       name="prodis[{{ $index }}][galeri_images][]"
+                                                       accept="image/jpeg,image/png,image/webp"
+                                                       multiple
+                                                       class="form-control form-control-sm">
+                                                <div class="form-text" style="font-size: 11px;">Pilih beberapa foto sekaligus (Ctrl/Shift). Maks 20 MB/foto.</div>
+                                            </div>
+                                        </div>
+
                                         <!-- Deskripsi Singkat (TinyMCE) -->
                                         <div class="col-md-6">
                                             <label class="form-label fw-semibold small text-dark d-flex align-items-center justify-content-between">
-                                                <span><i class="bi bi-card-text text-primary me-1"></i>Deskripsi Singkat (Kartu Beranda)</span>
+                                                <span><i class="bi bi-card-text text-primary me-1"></i>Deskripsi Layanan</span>
                                                 <span class="badge bg-light text-muted border" style="font-size: 10px;">TinyMCE</span>
                                             </label>
                                             <textarea id="deskripsi_{{ $index }}"
                                                       name="prodis[{{ $index }}][deskripsi]"
                                                       class="form-control prodi-tinymce-deskripsi"
                                                       rows="4"
-                                                      placeholder="Ringkasan singkat tentang program studi...">{{ old("prodis.{$index}.deskripsi", $prodi->deskripsi) }}</textarea>
+                                                      placeholder="Ringkasan pengantar layanan...">{{ old("prodis.{$index}.deskripsi", $prodi->deskripsi) }}</textarea>
                                         </div>
 
-                                        <!-- Poin Keunggulan (TinyMCE) -->
+                                        <!-- Rincian & Pedoman Layanan (TinyMCE) -->
                                         <div class="col-md-6">
                                             <label class="form-label fw-semibold small text-dark d-flex align-items-center justify-content-between">
-                                                <span><i class="bi bi-award text-primary me-1"></i>Kompetensi / Poin Keunggulan</span>
+                                                <span><i class="bi bi-list-check text-primary me-1"></i>Rincian &amp; Pedoman Layanan</span>
                                                 <span class="badge bg-light text-muted border" style="font-size: 10px;">TinyMCE</span>
                                             </label>
                                             <textarea id="rincian_{{ $index }}"
                                                       name="prodis[{{ $index }}][rincian]"
                                                       class="form-control prodi-tinymce-rincian"
                                                       rows="4"
-                                                      placeholder="Poin-poin keunggulan atau kurikulum unggulan...">{{ old("prodis.{$index}.rincian", $prodi->rincian) }}</textarea>
+                                                      placeholder="Rincian tahapan, prosedur, atau pedoman layanan...">{{ old("prodis.{$index}.rincian", $prodi->rincian) }}</textarea>
                                         </div>
 
                                         <!-- SK / Akreditasi & Status -->
@@ -359,27 +422,47 @@ document.addEventListener('DOMContentLoaded', function () {
                         </div>
 
                         <div class="col-md-6">
+                            <div class="p-2 p-md-3 rounded border bg-white h-100">
+                                <label class="form-label fw-semibold small text-dark mb-1">
+                                    <i class="bi bi-image text-primary me-1"></i>Thumbnail / Foto Utama (1200 &times; 675 px)
+                                </label>
+                                <input type="file" name="prodis[${newIndex}][image]" accept="image/jpeg,image/png,image/webp" class="form-control form-control-sm">
+                                <div class="form-text" style="font-size: 11px;">JPG/PNG/WebP, maks 20 MB.</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <div class="p-2 p-md-3 rounded border bg-white h-100">
+                                <label class="form-label fw-semibold small text-dark mb-1">
+                                    <i class="bi bi-images text-success me-1"></i>Galeri Foto Layanan (Multi Upload)
+                                </label>
+                                <input type="file" name="prodis[${newIndex}][galeri_images][]" accept="image/jpeg,image/png,image/webp" multiple class="form-control form-control-sm">
+                                <div class="form-text" style="font-size: 11px;">Maks 20 MB per gambar.</div>
+                            </div>
+                        </div>
+
+                        <div class="col-md-6">
                             <label class="form-label fw-semibold small text-dark d-flex align-items-center justify-content-between">
-                                <span><i class="bi bi-card-text text-primary me-1"></i>Deskripsi Singkat (Kartu Beranda)</span>
+                                <span><i class="bi bi-card-text text-primary me-1"></i>Deskripsi Layanan</span>
                                 <span class="badge bg-light text-muted border" style="font-size: 10px;">TinyMCE</span>
                             </label>
                             <textarea id="deskripsi_${newIndex}"
                                       name="prodis[${newIndex}][deskripsi]"
                                       class="form-control prodi-tinymce-deskripsi"
                                       rows="4"
-                                      placeholder="Ringkasan singkat tentang program studi..."></textarea>
+                                      placeholder="Ringkasan pengantar layanan..."></textarea>
                         </div>
 
                         <div class="col-md-6">
                             <label class="form-label fw-semibold small text-dark d-flex align-items-center justify-content-between">
-                                <span><i class="bi bi-award text-primary me-1"></i>Kompetensi / Poin Keunggulan</span>
+                                <span><i class="bi bi-list-check text-primary me-1"></i>Rincian &amp; Pedoman Layanan</span>
                                 <span class="badge bg-light text-muted border" style="font-size: 10px;">TinyMCE</span>
                             </label>
                             <textarea id="rincian_${newIndex}"
                                       name="prodis[${newIndex}][rincian]"
                                       class="form-control prodi-tinymce-rincian"
                                       rows="4"
-                                      placeholder="Poin-poin keunggulan atau kurikulum unggulan..."></textarea>
+                                      placeholder="Rincian tahapan atau pedoman layanan..."></textarea>
                         </div>
 
                         <div class="col-md-7">

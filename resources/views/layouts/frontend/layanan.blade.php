@@ -51,6 +51,11 @@
         <div class="col-lg-6" data-aos="fade-up">
           <div class="layanan-card-box">
             <div>
+              @if(!empty($layanan->image))
+                <div class="mb-3 rounded-3 overflow-hidden" style="height: 185px; background: #EAF2FA;">
+                  <img src="{{ asset($layanan->image) }}" alt="{{ $layanan->judul }}" class="w-100 h-100" style="object-fit: cover;">
+                </div>
+              @endif
               <div class="layanan-card-head">
                 <div class="layanan-card-icon"><i class="bi {{ $layanan->icon }}"></i></div>
                 <div>
