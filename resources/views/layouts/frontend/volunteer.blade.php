@@ -6,11 +6,33 @@
 
 
 @section('content')
+@php
+  $vSetting = \App\Models\VolunteerSetting::current();
+  $manfaatCards = collect([1, 2, 3, 4])->map(function ($i) use ($vSetting) {
+      return [
+          'icon'  => $vSetting->{"manfaat_{$i}_icon"} ?: 'bi-star-fill',
+          'judul' => trim((string) ($vSetting->{"manfaat_{$i}_judul"} ?? '')),
+          'desc'  => trim((string) ($vSetting->{"manfaat_{$i}_deskripsi"} ?? '')),
+      ];
+  })->filter(fn ($c) => $c['judul'] !== '');
+  $colClass = match ($manfaatCards->count()) {
+      1 => 'col-md-8 col-lg-6',
+      2 => 'col-md-6',
+      3 => 'col-md-6 col-lg-4',
+      default => 'col-md-6 col-lg-3',
+  };
+@endphp
+
 <!-- Hero Section -->
 <section class="volunteer-hero">
   <div class="container">
     <div data-aos="fade-up">
-      <h1 class="volunteer-hero-title">Program Volunteer <em>Relawan Inklusif</em></h1>
+      <h1 class="volunteer-hero-title">
+        {{ $vSetting->hero_judul ?: 'Program Volunteer' }}
+        @if(!empty($vSetting->hero_sorotan))
+          <em>{{ $vSetting->hero_sorotan }}</em>
+        @endif
+      </h1>
       <div class="breadcrumb-custom">
         <a href="{{ route('homepage') }}"><i class="bi bi-house-fill me-1"></i>Beranda</a>
         <span>/</span>
@@ -27,54 +49,33 @@
   <div class="container">
     
     <div class="text-center max-w-700 mx-auto mb-5">
-      <span class="badge px-3 py-2 rounded-pill mb-2" style="background: var(--pld-purple-light); color: var(--pld-purple); font-weight: 700;">
-        <i class="bi bi-heart-fill text-danger me-1"></i> Mengapa Bergabung Bersama Kami?
-      </span>
-      <h2 class="fw-bold text-dark">Peran Mulia Bersama PLD UIS</h2>
-      <p class="text-muted">
-        Relawan PLD adalah sahabat belajar yang mendampingi mahasiswa disabilitas dalam aktivitas akademik dan kehidupan kampus sehari-hari.
-      </p>
+      @if(!empty($vSetting->badge_label))
+        <span class="badge px-3 py-2 rounded-pill mb-2" style="background: var(--pld-purple-light); color: var(--pld-purple); font-weight: 700;">
+          <i class="bi bi-heart-fill text-danger me-1"></i> {{ $vSetting->badge_label }}
+        </span>
+      @endif
+      <h2 class="fw-bold text-dark">{{ $vSetting->judul_utama ?: 'Peran Mulia Bersama PLD UIS' }}</h2>
+      @if(!empty($vSetting->deskripsi_utama))
+        <p class="text-muted">{{ $vSetting->deskripsi_utama }}</p>
+      @endif
     </div>
 
-    <!-- 4 Manfaat Cards -->
-    <div class="row g-4 mb-5">
-      <div class="col-md-6 col-lg-3">
-        <div class="benefit-card">
-          <div class="benefit-icon-box">
-            <i class="bi bi-journal-check"></i>
+    <!-- Manfaat Cards -->
+    @if($manfaatCards->isNotEmpty())
+      <div class="row g-4 mb-5 justify-content-center">
+        @foreach($manfaatCards as $card)
+          <div class="{{ $colClass }}">
+            <div class="benefit-card">
+              <div class="benefit-icon-box">
+                <i class="bi {{ $card['icon'] }}"></i>
+              </div>
+              <h5 class="fw-bold fs-6 text-dark mb-2">{{ $card['judul'] }}</h5>
+              <p class="small text-secondary mb-0">{{ $card['desc'] }}</p>
+            </div>
           </div>
-          <h5 class="fw-bold fs-6 text-dark mb-2">Pelatihan BISINDO & Etika</h5>
-          <p class="small text-secondary mb-0">Mendapatkan kursus intensif Bahasa Isyarat Indonesia dan pedoman etika interaksi inklusif berstandar nasional.</p>
-        </div>
+        @endforeach
       </div>
-      <div class="col-md-6 col-lg-3">
-        <div class="benefit-card">
-          <div class="benefit-icon-box">
-            <i class="bi bi-award-fill"></i>
-          </div>
-          <h5 class="fw-bold fs-6 text-dark mb-2">Sertifikat & SKPI Resmi</h5>
-          <p class="small text-secondary mb-0">Pengakuan resmi kontribusi sosial dari Rektorat UIS sebagai poin Surat Keterangan Pendamping Ijazah (SKPI).</p>
-        </div>
-      </div>
-      <div class="col-md-6 col-lg-3">
-        <div class="benefit-card">
-          <div class="benefit-icon-box">
-            <i class="bi bi-person-hearts"></i>
-          </div>
-          <h5 class="fw-bold fs-6 text-dark mb-2">Relasi & Empati Nyata</h5>
-          <p class="small text-secondary mb-0">Membangun kepedulian sosial, keterampilan komunikasi interpersonal, dan jejaring sahabat lintas fakultas.</p>
-        </div>
-      </div>
-      <div class="col-md-6 col-lg-3">
-        <div class="benefit-card">
-          <div class="benefit-icon-box">
-            <i class="bi bi-pencil-square"></i>
-          </div>
-          <h5 class="fw-bold fs-6 text-dark mb-2">Akomodasi & Jam Belajar</h5>
-          <p class="small text-secondary mb-0">Penyesuaian jadwal pendampingan yang fleksibel mengikuti jam luang dan jadwal kuliah relawan.</p>
-        </div>
-      </div>
-    </div>
+    @endif
 
     <!-- Form Pendaftaran -->
     <div class="row justify-content-center">
@@ -82,8 +83,10 @@
         <div class="form-register-card">
           
           <div class="text-center mb-4">
-            <h3 class="fw-bold text-dark">Formulir Pendaftaran Volunteer PLD</h3>
-            <p class="text-muted small">Lengkapi data diri Anda di bawah ini. Tim Pusat Layanan Disabilitas akan segera menghubungi Anda untuk tahap seleksi dan wawancara.</p>
+            <h3 class="fw-bold text-dark">{{ $vSetting->form_judul ?: 'Formulir Pendaftaran Volunteer PLD' }}</h3>
+            @if(!empty($vSetting->form_deskripsi))
+              <p class="text-muted small">{{ $vSetting->form_deskripsi }}</p>
+            @endif
           </div>
 
           @if(session('success'))

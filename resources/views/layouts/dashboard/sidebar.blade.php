@@ -46,8 +46,13 @@
                       </a>
                   </li>
                   <li>
-                      <a href="{{ route('volunteer.index') }}" class="{{ Route::is('volunteer.*') ? 'active' : '' }}">
+                      <a href="{{ route('volunteer.index') }}" class="{{ Route::is('volunteer.index') || Route::is('volunteer.show') ? 'active' : '' }}">
                           <i class="bi bi-circle"></i><span>Pendaftar Volunteer</span>
+                      </a>
+                  </li>
+                  <li>
+                      <a href="{{ route('volunteer.settings') }}" class="{{ Route::is('volunteer.settings*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Konten Halaman Volunteer</span>
                       </a>
                   </li>
               </ul>

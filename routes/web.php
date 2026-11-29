@@ -180,6 +180,8 @@ Route::middleware(['auth', 'checkrole'])->group(function () {
         ->names('program-kerja');
     Route::get('admin-permohonan-layanan', [VolunteerController::class, 'permohonan'])->name('permohonan.index');
     Route::get('admin-volunteer', [VolunteerController::class, 'index'])->name('volunteer.index');
+    Route::get('admin-volunteer-konten', [VolunteerController::class, 'settings'])->name('volunteer.settings');
+    Route::post('admin-volunteer-konten', [VolunteerController::class, 'updateSettings'])->name('volunteer.settings.update');
     Route::get('admin-volunteer/{volunteer}', [VolunteerController::class, 'show'])->name('volunteer.show');
     Route::patch('admin-volunteer/{volunteer}/status', [VolunteerController::class, 'updateStatus'])->name('volunteer.update-status');
     Route::delete('admin-volunteer/{volunteer}', [VolunteerController::class, 'destroy'])->name('volunteer.destroy');
