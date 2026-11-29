@@ -61,8 +61,14 @@
                 <span>Layanan Kelas Inklusif</span>
               </a>
             </li>
+            <li>
+              <a href="{{ route('homepage.layanan-magang') }}" class="ld-sidebar-link">
+                <i class="bi bi-briefcase-fill"></i>
+                <span>Layanan Pendampingan Magang dan KPM</span>
+              </a>
+            </li>
             @foreach($layanans as $item)
-              @if(!in_array(strtolower(trim($item->judul)), ['layanan mahasiswa baru', 'layanan pendampingan prakuliah', 'layanan kelas inklusif'], true))
+              @if(!in_array(strtolower(trim($item->judul)), ['layanan mahasiswa baru', 'layanan pendampingan prakuliah', 'layanan kelas inklusif', 'layanan pendampingan magang dan kpm'], true))
                 <li>
                   <a href="{{ route('homepage.layanan.detail', $item->id) }}" class="ld-sidebar-link">
                     <i class="bi {{ $item->icon ?: 'bi-person-raised-hand' }}"></i>

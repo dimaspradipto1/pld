@@ -18,6 +18,7 @@ use App\Http\Controllers\SaranaController;
 use App\Http\Controllers\TestimonialController;
 use App\Http\Controllers\LayananController;
 use App\Http\Controllers\LayananKelasInklusifController;
+use App\Http\Controllers\LayananMagangKpmController;
 use App\Http\Controllers\LayananMahasiswaBaruController;
 use App\Http\Controllers\LayananPrakuliahController;
 use App\Http\Controllers\StrukturOrganisasiController;
@@ -61,6 +62,7 @@ Route::controller(FrontendController::class)->group(function () {
     Route::get('/layanan-mahasiswa-baru', 'layananMahasiswaBaru')->name('homepage.layanan-maba');
     Route::get('/layanan-pendampingan-prakuliah', 'layananPrakuliah')->name('homepage.layanan-prakuliah');
     Route::get('/layanan-kelas-inklusif', 'layananKelasInklusif')->name('homepage.layanan-kelas');
+    Route::get('/layanan-pendampingan-magang-kpm', 'layananMagangKpm')->name('homepage.layanan-magang');
     Route::get('/layanan/{id}', 'layananDetail')->name('homepage.layanan.detail');
     Route::get('/fasilitas', 'fasilitas')->name('homepage.fasilitas');
     Route::get('/fasilitas/{id}', 'fasilitasDetail')->name('homepage.fasilitas.detail');
@@ -190,6 +192,8 @@ Route::middleware(['auth', 'checkrole'])->group(function () {
     Route::post('admin-layanan-pendampingan-prakuliah', [LayananPrakuliahController::class, 'update'])->name('layanan-prakuliah.update');
     Route::get('admin-layanan-kelas-inklusif', [LayananKelasInklusifController::class, 'index'])->name('layanan-kelas.index');
     Route::post('admin-layanan-kelas-inklusif', [LayananKelasInklusifController::class, 'update'])->name('layanan-kelas.update');
+    Route::get('admin-layanan-magang-kpm', [LayananMagangKpmController::class, 'index'])->name('layanan-magang.index');
+    Route::post('admin-layanan-magang-kpm', [LayananMagangKpmController::class, 'update'])->name('layanan-magang.update');
     Route::get('admin-permohonan-layanan', [VolunteerController::class, 'permohonan'])->name('permohonan.index');
     Route::get('admin-volunteer', [VolunteerController::class, 'index'])->name('volunteer.index');
     Route::get('admin-volunteer-konten', [VolunteerController::class, 'settings'])->name('volunteer.settings');

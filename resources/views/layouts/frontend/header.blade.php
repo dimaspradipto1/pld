@@ -44,9 +44,14 @@
                 <i class="bi bi-mortarboard-fill"></i> Layanan Kelas Inklusif
               </a>
             </li>
+            <li>
+              <a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.layanan-magang') ? 'active' : '' }}" href="{{ route('homepage.layanan-magang') }}">
+                <i class="bi bi-briefcase-fill"></i> Layanan Pendampingan Magang dan KPM
+              </a>
+            </li>
             @if(isset($navProdis) && $navProdis->count() > 0)
               @foreach($navProdis as $navLayanan)
-                @if(!in_array(strtolower(trim($navLayanan->judul)), ['layanan mahasiswa baru', 'layanan pendampingan prakuliah', 'layanan kelas inklusif'], true))
+                @if(!in_array(strtolower(trim($navLayanan->judul)), ['layanan mahasiswa baru', 'layanan pendampingan prakuliah', 'layanan kelas inklusif', 'layanan pendampingan magang dan kpm'], true))
                   <li>
                     <a class="dropdown-item dropdown-item-custom {{ request()->is('layanan/' . $navLayanan->id) ? 'active' : '' }}" href="{{ route('homepage.layanan.detail', $navLayanan->id) }}">
                       <i class="bi {{ $navLayanan->icon ?: 'bi-person-raised-hand' }}"></i> {{ $navLayanan->judul }}

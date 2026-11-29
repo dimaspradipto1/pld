@@ -31,10 +31,10 @@
 
           <!-- Layanan Inklusif -->
           <li class="nav-item">
-              <a class="nav-link {{ Route::is('layanan-maba.*') || Route::is('layanan-prakuliah.*') || Route::is('layanan-kelas.*') || Route::is('layanan.*') || Route::is('permohonan.*') ? '' : 'collapsed' }}" data-bs-target="#layanan-nav" data-bs-toggle="collapse" href="#">
+              <a class="nav-link {{ Route::is('layanan-maba.*') || Route::is('layanan-prakuliah.*') || Route::is('layanan-kelas.*') || Route::is('layanan-magang.*') || Route::is('layanan.*') || Route::is('permohonan.*') ? '' : 'collapsed' }}" data-bs-target="#layanan-nav" data-bs-toggle="collapse" href="#">
                   <i class="bi bi-person-check"></i><span>Layanan Inklusif</span><i class="bi bi-chevron-down ms-auto"></i>
               </a>
-              <ul id="layanan-nav" class="nav-content collapse {{ Route::is('layanan-maba.*') || Route::is('layanan-prakuliah.*') || Route::is('layanan-kelas.*') || Route::is('layanan.*') || Route::is('permohonan.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
+              <ul id="layanan-nav" class="nav-content collapse {{ Route::is('layanan-maba.*') || Route::is('layanan-prakuliah.*') || Route::is('layanan-kelas.*') || Route::is('layanan-magang.*') || Route::is('layanan.*') || Route::is('permohonan.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
                   <li>
                       <a href="{{ route('layanan-maba.index') }}" class="{{ Route::is('layanan-maba.*') ? 'active' : '' }}">
                           <i class="bi bi-circle"></i><span>Layanan Mahasiswa Baru</span>
@@ -48,6 +48,11 @@
                   <li>
                       <a href="{{ route('layanan-kelas.index') }}" class="{{ Route::is('layanan-kelas.*') ? 'active' : '' }}">
                           <i class="bi bi-circle"></i><span>Layanan Kelas Inklusif</span>
+                      </a>
+                  </li>
+                  <li>
+                      <a href="{{ route('layanan-magang.index') }}" class="{{ Route::is('layanan-magang.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Layanan Magang &amp; KPM</span>
                       </a>
                   </li>
                   <li>
