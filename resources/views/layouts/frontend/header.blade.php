@@ -29,16 +29,23 @@
             Layanan Inklusif <i class="bi bi-chevron-down ms-1" style="font-size: 10px;"></i>
           </a>
           <ul class="dropdown-menu dropdown-menu-custom">
+            <li>
+              <a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.layanan-maba') ? 'active' : '' }}" href="{{ route('homepage.layanan-maba') }}">
+                <i class="bi bi-person-plus-fill"></i> Layanan Mahasiswa Baru
+              </a>
+            </li>
             @if(isset($navProdis) && $navProdis->count() > 0)
               @foreach($navProdis as $navLayanan)
-                <li>
-                  <a class="dropdown-item dropdown-item-custom {{ request()->is('layanan/' . $navLayanan->id) ? 'active' : '' }}" href="{{ route('homepage.layanan.detail', $navLayanan->id) }}">
-                    <i class="bi {{ $navLayanan->icon ?: 'bi-person-raised-hand' }}"></i> {{ $navLayanan->judul }}
-                  </a>
-                </li>
+                @if(strtolower(trim($navLayanan->judul)) !== 'layanan mahasiswa baru')
+                  <li>
+                    <a class="dropdown-item dropdown-item-custom {{ request()->is('layanan/' . $navLayanan->id) ? 'active' : '' }}" href="{{ route('homepage.layanan.detail', $navLayanan->id) }}">
+                      <i class="bi {{ $navLayanan->icon ?: 'bi-person-raised-hand' }}"></i> {{ $navLayanan->judul }}
+                    </a>
+                  </li>
+                @endif
               @endforeach
-              <li><hr class="dropdown-divider my-1"></li>
             @endif
+            <li><hr class="dropdown-divider my-1"></li>
             <li><a class="dropdown-item dropdown-item-custom {{ request()->routeIs('homepage.volunteer*') ? 'active' : '' }}" href="{{ route('homepage.volunteer') }}"><i class="bi bi-people-fill"></i> Volunteer</a></li>
           </ul>
         </li>

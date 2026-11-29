@@ -17,6 +17,7 @@ use App\Http\Controllers\FeatureController;
 use App\Http\Controllers\SaranaController;
 use App\Http\Controllers\TestimonialController;
 use App\Http\Controllers\LayananController;
+use App\Http\Controllers\LayananMahasiswaBaruController;
 use App\Http\Controllers\StrukturOrganisasiController;
 use App\Http\Controllers\PartnerController;
 use App\Http\Controllers\VisiMisiController;
@@ -55,6 +56,7 @@ Route::controller(FrontendController::class)->group(function () {
     Route::get('/pedoman-akademik', 'pedomanAkademik')->name('homepage.pedoman-akademik');
     Route::get('/sistem-akademik', 'sistemAkademik')->name('homepage.sistem-akademik');
     Route::get('/layanan', 'layanan')->name('homepage.layanan');
+    Route::get('/layanan-mahasiswa-baru', 'layananMahasiswaBaru')->name('homepage.layanan-maba');
     Route::get('/layanan/{id}', 'layananDetail')->name('homepage.layanan.detail');
     Route::get('/fasilitas', 'fasilitas')->name('homepage.fasilitas');
     Route::get('/fasilitas/{id}', 'fasilitasDetail')->name('homepage.fasilitas.detail');
@@ -178,6 +180,8 @@ Route::middleware(['auth', 'checkrole'])->group(function () {
     Route::resource('admin-program-kerja', ProgramKerjaController::class)
         ->parameters(['admin-program-kerja' => 'program_kerja'])
         ->names('program-kerja');
+    Route::get('admin-layanan-mahasiswa-baru', [LayananMahasiswaBaruController::class, 'index'])->name('layanan-maba.index');
+    Route::post('admin-layanan-mahasiswa-baru', [LayananMahasiswaBaruController::class, 'update'])->name('layanan-maba.update');
     Route::get('admin-permohonan-layanan', [VolunteerController::class, 'permohonan'])->name('permohonan.index');
     Route::get('admin-volunteer', [VolunteerController::class, 'index'])->name('volunteer.index');
     Route::get('admin-volunteer-konten', [VolunteerController::class, 'settings'])->name('volunteer.settings');

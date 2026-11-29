@@ -261,6 +261,13 @@ class FrontendController extends Controller
         return view('layouts.frontend.layanan-detail', compact('layanan', 'layanans'));
     }
 
+    public function layananMahasiswaBaru()
+    {
+        $maba     = \App\Models\LayananMahasiswaBaru::current();
+        $layanans = \App\Models\Layanan::where('aktif', true)->orderBy('urutan')->get();
+        return view('layouts.frontend.layanan-mahasiswa-baru', compact('maba', 'layanans'));
+    }
+
     public function fasilitas()
     {
         \App\Models\Sarana::ensureColumns();
