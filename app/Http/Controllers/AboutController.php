@@ -44,9 +44,11 @@ class AboutController extends Controller
     {
         $about->update($request->validated());
 
+        alert()->success('Berhasil!', 'Data Tentang PLD UIS berhasil diperbarui.');
+
         return redirect()
             ->route('about.index')
-            ->with('success', 'Data Profil Tentang Kami berhasil diperbarui.');
+            ->with('success', 'Data Tentang PLD UIS berhasil diperbarui.');
     }
 
     public function destroy(About $about): RedirectResponse
