@@ -38,8 +38,10 @@
                     </div>
                 @endif
 
-                <form action="{{ route('layanan-prakuliah.update') }}" method="POST" enctype="multipart/form-data">
+                <form id="form-layanan-prakuliah" action="{{ route('layanan-prakuliah.update') }}" method="POST" enctype="multipart/form-data">
                     @csrf
+                    <input type="hidden" name="deskripsi_pengantar_b64" id="deskripsi_pengantar_b64">
+                    <input type="hidden" name="konten_lengkap_b64" id="konten_lengkap_b64">
 
                     {{-- 1. HEADER & JUDUL --}}
                     <div class="border-bottom pb-3 mb-4">
@@ -155,4 +157,21 @@
         </div>
     </div>
 </div>
+
+<script>
+document.getElementById('form-layanan-prakuliah').addEventListener('submit', function () {
+    if (typeof tinymce !== 'undefined') { tinymce.triggerSave(); }
+    const enc = (str) => btoa(unescape(encodeURIComponent(str || '')));
+    const f1 = document.getElementById('deskripsi_pengantar');
+    const f2 = document.getElementById('konten_lengkap');
+    if (f1) {
+        document.getElementById('deskripsi_pengantar_b64').value = enc(f1.value);
+        f1.removeAttribute('name');
+    }
+    if (f2) {
+        document.getElementById('konten_lengkap_b64').value = enc(f2.value);
+        f2.removeAttribute('name');
+    }
+});
+</script>
 @endsection

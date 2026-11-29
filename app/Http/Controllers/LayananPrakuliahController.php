@@ -18,6 +18,19 @@ class LayananPrakuliahController extends Controller
 
     public function update(Request $request): RedirectResponse
     {
+        if ($request->filled('deskripsi_pengantar_b64')) {
+            $decoded = base64_decode((string) $request->input('deskripsi_pengantar_b64'), true);
+            if ($decoded !== false) {
+                $request->merge(['deskripsi_pengantar' => $decoded]);
+            }
+        }
+        if ($request->filled('konten_lengkap_b64')) {
+            $decoded = base64_decode((string) $request->input('konten_lengkap_b64'), true);
+            if ($decoded !== false) {
+                $request->merge(['konten_lengkap' => $decoded]);
+            }
+        }
+
         $validated = $request->validate([
             'hero_judul'          => ['required', 'string', 'max:150'],
             'hero_sorotan'        => ['nullable', 'string', 'max:150'],
