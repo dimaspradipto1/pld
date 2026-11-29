@@ -55,6 +55,16 @@
               </a>
               <ul id="profil-nav" class="nav-content collapse {{ Route::is('milestone.*') || Route::is('visimisi.*') || Route::is('struktur-organisasi.*') || Route::is('sambutan-dekan.*') || Route::is('about.*') ? 'show' : '' }}" data-bs-parent="#sidebar-nav">
                   <li>
+                      <a href="{{ route('about.index') }}" class="{{ Route::is('about.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Tentang PLD UIS</span>
+                      </a>
+                  </li>
+                  <li>
+                      <a href="{{ route('sambutan-dekan.index') }}" class="{{ Route::is('sambutan-dekan.*') ? 'active' : '' }}">
+                          <i class="bi bi-circle"></i><span>Sambutan Pimpinan PLD</span>
+                      </a>
+                  </li>
+                  <li>
                       <a href="{{ route('milestone.index') }}" class="{{ Route::is('milestone.*') ? 'active' : '' }}">
                           <i class="bi bi-circle"></i><span>Sejarah Pembentukan</span>
                       </a>
@@ -67,16 +77,6 @@
                   <li>
                       <a href="{{ route('struktur-organisasi.index') }}" class="{{ Route::is('struktur-organisasi.*') ? 'active' : '' }}">
                           <i class="bi bi-circle"></i><span>Struktur Organisasi</span>
-                      </a>
-                  </li>
-                  <li>
-                      <a href="{{ route('sambutan-dekan.index') }}" class="{{ Route::is('sambutan-dekan.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Sambutan Pimpinan PLD</span>
-                      </a>
-                  </li>
-                  <li>
-                      <a href="{{ route('about.index') }}" class="{{ Route::is('about.*') ? 'active' : '' }}">
-                          <i class="bi bi-circle"></i><span>Tentang PLD UIS</span>
                       </a>
                   </li>
               </ul>

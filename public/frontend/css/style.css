@@ -350,6 +350,17 @@
       color: var(--pld-orange);
     }
 
+    .dropdown-item-custom.active,
+    .dropdown-item-custom:active {
+      background: #173B65 !important;
+      color: #FFFFFF !important;
+    }
+
+    .dropdown-item-custom.active i,
+    .dropdown-item-custom:active i {
+      color: #FFFFFF !important;
+    }
+
     .navbar-toggler {
       border: 1.5px solid var(--pld-orange, #F2C14E) !important;
       padding: 6px 10px;
