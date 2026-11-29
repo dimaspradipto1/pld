@@ -289,6 +289,13 @@ class FrontendController extends Controller
         return view('layouts.frontend.layanan-magang-kpm', compact('magang', 'layanans'));
     }
 
+    public function layananWisuda()
+    {
+        $wisuda   = \App\Models\LayananWisuda::current();
+        $layanans = \App\Models\Layanan::where('aktif', true)->orderBy('urutan')->get();
+        return view('layouts.frontend.layanan-wisuda', compact('wisuda', 'layanans'));
+    }
+
     public function fasilitas()
     {
         \App\Models\Sarana::ensureColumns();
