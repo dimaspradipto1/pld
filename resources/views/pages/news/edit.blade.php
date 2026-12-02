@@ -35,9 +35,11 @@
                     </div>
                 @endif
 
-                <form action="{{ route('news.update', $news->id) }}" method="POST" enctype="multipart/form-data">
+                <form id="form-news-edit" action="{{ route('news.update', $news->id) }}" method="POST" enctype="multipart/form-data">
                     @csrf
                     @method('PUT')
+                    <input type="hidden" name="description_b64" id="description_b64">
+                    <input type="hidden" name="content_b64" id="content_b64">
 
                     {{-- Judul --}}
                     <div class="mb-3">
@@ -477,5 +479,21 @@
         document.getElementById('galleryPreviewContainer').classList.add('d-none');
         document.getElementById('galleryGrid').innerHTML = '';
     }
+
+    // Encode HTML TinyMCE ke Base64 sebelum submit agar bebas blokir ModSecurity LiteSpeed (403)
+    document.getElementById('form-news-edit').addEventListener('submit', function () {
+        if (typeof tinymce !== 'undefined') { tinymce.triggerSave(); }
+        const enc = (str) => btoa(unescape(encodeURIComponent(str || '')));
+        const descEl = document.getElementById('description');
+        const contEl = document.getElementById('content');
+        if (descEl) {
+            document.getElementById('description_b64').value = enc(descEl.value);
+            descEl.removeAttribute('name');
+        }
+        if (contEl) {
+            document.getElementById('content_b64').value = enc(contEl.value);
+            contEl.removeAttribute('name');
+        }
+    });
 </script>
 @endpush

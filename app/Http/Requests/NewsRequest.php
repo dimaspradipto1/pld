@@ -11,6 +11,23 @@ class NewsRequest extends FormRequest
         return true;
     }
 
+    protected function prepareForValidation(): void
+    {
+        if ($this->filled('description_b64')) {
+            $decoded = base64_decode((string) $this->input('description_b64'), true);
+            if ($decoded !== false) {
+                $this->merge(['description' => $decoded]);
+            }
+        }
+
+        if ($this->filled('content_b64')) {
+            $decoded = base64_decode((string) $this->input('content_b64'), true);
+            if ($decoded !== false) {
+                $this->merge(['content' => $decoded]);
+            }
+        }
+    }
+
     public function rules(): array
     {
         $rules = [

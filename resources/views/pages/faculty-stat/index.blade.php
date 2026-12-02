@@ -71,77 +71,97 @@
                         <div class="row g-3">
                             {{-- 1. Mahasiswa Terlayani --}}
                             <div class="col-sm-6 col-md-3">
-                                <div class="p-3 rounded-3 text-center h-100" style="background: #EAF2FA; border: 1px solid #D5E4F3;">
-                                    <i class="bi bi-people-fill fs-3 mb-2 d-block" style="color: #173B65;"></i>
-                                    <label for="total_mahasiswa" class="form-label fw-bold small mb-1" style="color: #173B65;">Mahasiswa Terlayani</label>
-                                    <div class="text-muted mb-2" style="font-size: 11px;">Mahasiswa Disabilitas Aktif</div>
-                                    <input type="number"
-                                           id="total_mahasiswa"
-                                           name="total_mahasiswa"
-                                           class="form-control text-center fw-bold fs-5 @error('total_mahasiswa') is-invalid @enderror"
-                                           value="{{ old('total_mahasiswa', $facultyStat->total_mahasiswa) }}"
-                                           min="0"
-                                           required>
-                                    @error('total_mahasiswa')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
+                                <div class="p-3 rounded-3 text-center h-100 d-flex flex-column justify-content-between" style="background: #EAF2FA; border: 1px solid #D5E4F3;">
+                                    <div class="mb-2">
+                                        <i class="bi bi-people-fill fs-4 mb-1 d-block" style="color: #173B65;"></i>
+                                        <label for="total_mahasiswa" class="form-label fw-bold mb-1 d-block" style="color: #173B65; font-size: 13px; line-height: 1.3;">Mahasiswa Terlayani</label>
+                                        <div class="text-muted" style="font-size: 11px; line-height: 1.35;">Mahasiswa Disabilitas Aktif</div>
+                                    </div>
+                                    <div>
+                                        <input type="number"
+                                               id="total_mahasiswa"
+                                               name="total_mahasiswa"
+                                               class="form-control form-control-sm text-center fw-bold @error('total_mahasiswa') is-invalid @enderror"
+                                               style="font-size: 17px; padding: 6px 10px;"
+                                               value="{{ old('total_mahasiswa', $facultyStat->total_mahasiswa) }}"
+                                               min="0"
+                                               required>
+                                        @error('total_mahasiswa')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                    </div>
                                 </div>
                             </div>
 
                             {{-- 2. Kategori Dukungan --}}
                             <div class="col-sm-6 col-md-3">
-                                <div class="p-3 rounded-3 text-center h-100" style="background: #E6F4F3; border: 1px solid #C7E8E5;">
-                                    <i class="bi bi-heart-pulse-fill fs-3 mb-2 d-block" style="color: #168C83;"></i>
-                                    <label for="total_alumni" class="form-label fw-bold small mb-1" style="color: #173B65;">Kategori Dukungan</label>
-                                    <div class="text-muted mb-2" style="font-size: 11px;">Kategori Akomodasi</div>
-                                    <input type="number"
-                                           id="total_alumni"
-                                           name="total_alumni"
-                                           class="form-control text-center fw-bold fs-5 @error('total_alumni') is-invalid @enderror"
-                                           value="{{ old('total_alumni', $facultyStat->total_alumni ?: 5) }}"
-                                           min="0"
-                                           required>
-                                    @error('total_alumni')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
+                                <div class="p-3 rounded-3 text-center h-100 d-flex flex-column justify-content-between" style="background: #E6F4F3; border: 1px solid #C7E8E5;">
+                                    <div class="mb-2">
+                                        <i class="bi bi-heart-pulse-fill fs-4 mb-1 d-block" style="color: #168C83;"></i>
+                                        <label for="total_alumni" class="form-label fw-bold mb-1 d-block" style="color: #173B65; font-size: 13px; line-height: 1.3;">Kategori Dukungan</label>
+                                        <div class="text-muted" style="font-size: 11px; line-height: 1.35;">Kategori Akomodasi</div>
+                                    </div>
+                                    <div>
+                                        <input type="number"
+                                               id="total_alumni"
+                                               name="total_alumni"
+                                               class="form-control form-control-sm text-center fw-bold @error('total_alumni') is-invalid @enderror"
+                                               style="font-size: 17px; padding: 6px 10px;"
+                                               value="{{ old('total_alumni', $facultyStat->total_alumni ?: 5) }}"
+                                               min="0"
+                                               required>
+                                        @error('total_alumni')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                    </div>
                                 </div>
                             </div>
 
                             {{-- 3. Sebaran Program --}}
                             <div class="col-sm-6 col-md-3">
-                                <div class="p-3 rounded-3 text-center h-100" style="background: #FEF9EC; border: 1px solid #F7E3B5;">
-                                    <i class="bi bi-mortarboard-fill fs-3 mb-2 d-block" style="color: #173B65;"></i>
-                                    <label for="jumlah_prodi" class="form-label fw-bold small mb-1" style="color: #173B65;">Sebaran Program</label>
-                                    <div class="text-muted mb-2" style="font-size: 11px;">Program Studi Inklusif</div>
-                                    <input type="number"
-                                           id="jumlah_prodi"
-                                           name="jumlah_prodi"
-                                           class="form-control text-center fw-bold fs-5 @error('jumlah_prodi') is-invalid @enderror"
-                                           value="{{ old('jumlah_prodi', $facultyStat->jumlah_prodi ?: 6) }}"
-                                           min="0"
-                                           required>
-                                    @error('jumlah_prodi')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
+                                <div class="p-3 rounded-3 text-center h-100 d-flex flex-column justify-content-between" style="background: #FEF9EC; border: 1px solid #F7E3B5;">
+                                    <div class="mb-2">
+                                        <i class="bi bi-mortarboard-fill fs-4 mb-1 d-block" style="color: #173B65;"></i>
+                                        <label for="jumlah_prodi" class="form-label fw-bold mb-1 d-block" style="color: #173B65; font-size: 13px; line-height: 1.3;">Sebaran Program</label>
+                                        <div class="text-muted" style="font-size: 11px; line-height: 1.35;">Program Studi Inklusif</div>
+                                    </div>
+                                    <div>
+                                        <input type="number"
+                                               id="jumlah_prodi"
+                                               name="jumlah_prodi"
+                                               class="form-control form-control-sm text-center fw-bold @error('jumlah_prodi') is-invalid @enderror"
+                                               style="font-size: 17px; padding: 6px 10px;"
+                                               value="{{ old('jumlah_prodi', $facultyStat->jumlah_prodi ?: 6) }}"
+                                               min="0"
+                                               required>
+                                        @error('jumlah_prodi')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                    </div>
                                 </div>
                             </div>
 
                             {{-- 4. Jumlah Pendamping / Relawan --}}
                             <div class="col-sm-6 col-md-3">
-                                <div class="p-3 rounded-3 text-center h-100" style="background: #EAF2FA; border: 1px solid #D5E4F3;">
-                                    <i class="bi bi-person-check-fill fs-3 mb-2 d-block" style="color: #2563A6;"></i>
-                                    <label for="total_dosen" class="form-label fw-bold small mb-1" style="color: #173B65;">Jumlah Pendamping</label>
-                                    <div class="text-muted mb-2" style="font-size: 11px;">Pendamping &amp; Relawan</div>
-                                    <input type="number"
-                                           id="total_dosen"
-                                           name="total_dosen"
-                                           class="form-control text-center fw-bold fs-5 @error('total_dosen') is-invalid @enderror"
-                                           value="{{ old('total_dosen', $facultyStat->total_dosen ?: 18) }}"
-                                           min="0"
-                                           required>
-                                    @error('total_dosen')
-                                        <div class="invalid-feedback">{{ $message }}</div>
-                                    @enderror
+                                <div class="p-3 rounded-3 text-center h-100 d-flex flex-column justify-content-between" style="background: #EAF2FA; border: 1px solid #D5E4F3;">
+                                    <div class="mb-2">
+                                        <i class="bi bi-person-check-fill fs-4 mb-1 d-block" style="color: #2563A6;"></i>
+                                        <label for="total_dosen" class="form-label fw-bold mb-1 d-block" style="color: #173B65; font-size: 13px; line-height: 1.3;">Jumlah Pendamping</label>
+                                        <div class="text-muted" style="font-size: 11px; line-height: 1.35;">Pendamping &amp; Relawan</div>
+                                    </div>
+                                    <div>
+                                        <input type="number"
+                                               id="total_dosen"
+                                               name="total_dosen"
+                                               class="form-control form-control-sm text-center fw-bold @error('total_dosen') is-invalid @enderror"
+                                               style="font-size: 17px; padding: 6px 10px;"
+                                               value="{{ old('total_dosen', $facultyStat->total_dosen ?: 18) }}"
+                                               min="0"
+                                               required>
+                                        @error('total_dosen')
+                                            <div class="invalid-feedback">{{ $message }}</div>
+                                        @enderror
+                                    </div>
                                 </div>
                             </div>
                         </div>
